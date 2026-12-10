@@ -117,6 +117,10 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         short_windows_through (str | Unset): ShortWindowsThrough is, on the listing, the newest second of the mint's
             trades its 1m, 5m and 1h windows count, read with them: a trade of a
             later second is not in those windows. nil on the detail page.
+        sniper_pct (float | Unset): SniperPct is the share of circulating supply the mint's snipers hold, in
+            percent (0..100), off the same holder-stats plane as Top10Pct — the
+            figure the risk card's sniper cohort reads. nil until the plane has
+            measured the mint's sniper cohort.
         stats (PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset):
         supply (str | Unset): Supply is the on-chain total supply (decimal string, raw
             smallest units); nil until the enricher has decoded the mint account.
@@ -198,6 +202,7 @@ class PulsightInternalCoreDomainAggregatorMintRow:
     risk_verdict: str | Unset = UNSET
     sell_count: int | Unset = UNSET
     short_windows_through: str | Unset = UNSET
+    sniper_pct: float | Unset = UNSET
     stats: PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset = UNSET
     supply: str | Unset = UNSET
     swap_count: int | Unset = UNSET
@@ -299,6 +304,8 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         sell_count = self.sell_count
 
         short_windows_through = self.short_windows_through
+
+        sniper_pct = self.sniper_pct
 
         stats: dict[str, Any] | Unset = UNSET
         if not isinstance(self.stats, Unset):
@@ -405,6 +412,8 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             field_dict["sell_count"] = sell_count
         if short_windows_through is not UNSET:
             field_dict["short_windows_through"] = short_windows_through
+        if sniper_pct is not UNSET:
+            field_dict["sniper_pct"] = sniper_pct
         if stats is not UNSET:
             field_dict["stats"] = stats
         if supply is not UNSET:
@@ -595,6 +604,8 @@ class PulsightInternalCoreDomainAggregatorMintRow:
 
         short_windows_through = d.pop("short_windows_through", UNSET)
 
+        sniper_pct = d.pop("sniper_pct", UNSET)
+
         _stats = d.pop("stats", UNSET)
         stats: PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset
         if isinstance(_stats, Unset):
@@ -680,6 +691,7 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             risk_verdict=risk_verdict,
             sell_count=sell_count,
             short_windows_through=short_windows_through,
+            sniper_pct=sniper_pct,
             stats=stats,
             supply=supply,
             swap_count=swap_count,
