@@ -25,6 +25,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_usecases_backtest_backtest_summary import (
         PulsightInternalCoreUsecasesBacktestBacktestSummary,
     )
+    from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
+        PulsightInternalCoreUsecasesBacktestExecutionCosts,
+    )
     from ..models.pulsight_internal_core_usecases_backtest_token_scope import (
         PulsightInternalCoreUsecasesBacktestTokenScope,
     )
@@ -39,6 +42,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
     Attributes:
         created_at (str | Unset):
         error (str | Unset):
+        execution_costs (PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset):
         finished_at (str | Unset):
         id (str | Unset):
         latency_slots (int | Unset):
@@ -64,6 +68,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
 
     created_at: str | Unset = UNSET
     error: str | Unset = UNSET
+    execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset = UNSET
     finished_at: str | Unset = UNSET
     id: str | Unset = UNSET
     latency_slots: int | Unset = UNSET
@@ -91,6 +96,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         created_at = self.created_at
 
         error = self.error
+
+        execution_costs: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.execution_costs, Unset):
+            execution_costs = self.execution_costs.to_dict()
 
         finished_at = self.finished_at
 
@@ -153,6 +162,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
             field_dict["created_at"] = created_at
         if error is not UNSET:
             field_dict["error"] = error
+        if execution_costs is not UNSET:
+            field_dict["execution_costs"] = execution_costs
         if finished_at is not UNSET:
             field_dict["finished_at"] = finished_at
         if id is not UNSET:
@@ -206,6 +217,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         from ..models.pulsight_internal_core_usecases_backtest_backtest_summary import (
             PulsightInternalCoreUsecasesBacktestBacktestSummary,
         )
+        from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
+            PulsightInternalCoreUsecasesBacktestExecutionCosts,
+        )
         from ..models.pulsight_internal_core_usecases_backtest_token_scope import (
             PulsightInternalCoreUsecasesBacktestTokenScope,
         )
@@ -214,6 +228,17 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         created_at = d.pop("created_at", UNSET)
 
         error = d.pop("error", UNSET)
+
+        _execution_costs = d.pop("execution_costs", UNSET)
+        execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset
+        if isinstance(_execution_costs, Unset):
+            execution_costs = UNSET
+        else:
+            execution_costs = (
+                PulsightInternalCoreUsecasesBacktestExecutionCosts.from_dict(
+                    _execution_costs
+                )
+            )
 
         finished_at = d.pop("finished_at", UNSET)
 
@@ -294,6 +319,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         pulsight_internal_core_usecases_backtest_backtest_record = cls(
             created_at=created_at,
             error=error,
+            execution_costs=execution_costs,
             finished_at=finished_at,
             id=id,
             latency_slots=latency_slots,

@@ -82,6 +82,14 @@ def raise_for_response(response: httpx.Response) -> None:
     raise APIError(response.status_code, response.text)
 
 
+def _error_for_status(status_code: int, body: bytes) -> Optional[PulsightError]:
+    try:
+        raise_for_response(httpx.Response(status_code, content=body))
+    except PulsightError as err:
+        return err
+    return None
+
+
 def retry_after(response: httpx.Response) -> float:
     """Seconds from the Retry-After header (0.0 when absent/unparseable)."""
     raw = response.headers.get("Retry-After")

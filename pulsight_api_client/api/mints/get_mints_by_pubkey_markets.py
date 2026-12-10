@@ -6,6 +6,8 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.get_mints_by_pubkey_markets_order import GetMintsByPubkeyMarketsOrder
+from ...models.get_mints_by_pubkey_markets_sort import GetMintsByPubkeyMarketsSort
 from ...models.internal_adapters_primary_http_handler_error_response import (
     InternalAdaptersPrimaryHttpHandlerErrorResponse,
 )
@@ -19,6 +21,13 @@ def _get_kwargs(
     pubkey: str,
     *,
     window: str | Unset = UNSET,
+    include_idle: bool | Unset = UNSET,
+    sort: GetMintsByPubkeyMarketsSort | Unset = UNSET,
+    order: GetMintsByPubkeyMarketsOrder | Unset = UNSET,
+    limit: int | Unset = UNSET,
+    offset: int | Unset = UNSET,
+    q: str | Unset = UNSET,
+    pool: list[str] | Unset = UNSET,
     min_tax: float | Unset = UNSET,
     max_tax: float | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -26,6 +35,32 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["window"] = window
+
+    params["include_idle"] = include_idle
+
+    json_sort: str | Unset = UNSET
+    if not isinstance(sort, Unset):
+        json_sort = sort.value
+
+    params["sort"] = json_sort
+
+    json_order: str | Unset = UNSET
+    if not isinstance(order, Unset):
+        json_order = order.value
+
+    params["order"] = json_order
+
+    params["limit"] = limit
+
+    params["offset"] = offset
+
+    params["q"] = q
+
+    json_pool: list[str] | Unset = UNSET
+    if not isinstance(pool, Unset):
+        json_pool = pool
+
+    params["pool"] = json_pool
 
     params["min_tax"] = min_tax
 
@@ -104,6 +139,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     window: str | Unset = UNSET,
+    include_idle: bool | Unset = UNSET,
+    sort: GetMintsByPubkeyMarketsSort | Unset = UNSET,
+    order: GetMintsByPubkeyMarketsOrder | Unset = UNSET,
+    limit: int | Unset = UNSET,
+    offset: int | Unset = UNSET,
+    q: str | Unset = UNSET,
+    pool: list[str] | Unset = UNSET,
     min_tax: float | Unset = UNSET,
     max_tax: float | Unset = UNSET,
 ) -> Response[
@@ -115,14 +157,24 @@ def sync_detailed(
      Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
     window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
     tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default
-    market may be absent from short-window listings, so resolve defaults from `window=all`. Every row
-    carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee);
-    `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
+    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
+    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
+    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
+    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
+    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
+    share of every market's volume. Without `limit` the response holds every market the filters keep.
 
     Args:
         pubkey (str):
         window (str | Unset):
+        include_idle (bool | Unset):
+        sort (GetMintsByPubkeyMarketsSort | Unset):
+        order (GetMintsByPubkeyMarketsOrder | Unset):
+        limit (int | Unset):
+        offset (int | Unset):
+        q (str | Unset):
+        pool (list[str] | Unset):
         min_tax (float | Unset):
         max_tax (float | Unset):
 
@@ -137,6 +189,13 @@ def sync_detailed(
     kwargs = _get_kwargs(
         pubkey=pubkey,
         window=window,
+        include_idle=include_idle,
+        sort=sort,
+        order=order,
+        limit=limit,
+        offset=offset,
+        q=q,
+        pool=pool,
         min_tax=min_tax,
         max_tax=max_tax,
     )
@@ -153,6 +212,13 @@ def sync(
     *,
     client: AuthenticatedClient,
     window: str | Unset = UNSET,
+    include_idle: bool | Unset = UNSET,
+    sort: GetMintsByPubkeyMarketsSort | Unset = UNSET,
+    order: GetMintsByPubkeyMarketsOrder | Unset = UNSET,
+    limit: int | Unset = UNSET,
+    offset: int | Unset = UNSET,
+    q: str | Unset = UNSET,
+    pool: list[str] | Unset = UNSET,
     min_tax: float | Unset = UNSET,
     max_tax: float | Unset = UNSET,
 ) -> (
@@ -165,14 +231,24 @@ def sync(
      Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
     window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
     tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default
-    market may be absent from short-window listings, so resolve defaults from `window=all`. Every row
-    carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee);
-    `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
+    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
+    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
+    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
+    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
+    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
+    share of every market's volume. Without `limit` the response holds every market the filters keep.
 
     Args:
         pubkey (str):
         window (str | Unset):
+        include_idle (bool | Unset):
+        sort (GetMintsByPubkeyMarketsSort | Unset):
+        order (GetMintsByPubkeyMarketsOrder | Unset):
+        limit (int | Unset):
+        offset (int | Unset):
+        q (str | Unset):
+        pool (list[str] | Unset):
         min_tax (float | Unset):
         max_tax (float | Unset):
 
@@ -188,6 +264,13 @@ def sync(
         pubkey=pubkey,
         client=client,
         window=window,
+        include_idle=include_idle,
+        sort=sort,
+        order=order,
+        limit=limit,
+        offset=offset,
+        q=q,
+        pool=pool,
         min_tax=min_tax,
         max_tax=max_tax,
     ).parsed
@@ -198,6 +281,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     window: str | Unset = UNSET,
+    include_idle: bool | Unset = UNSET,
+    sort: GetMintsByPubkeyMarketsSort | Unset = UNSET,
+    order: GetMintsByPubkeyMarketsOrder | Unset = UNSET,
+    limit: int | Unset = UNSET,
+    offset: int | Unset = UNSET,
+    q: str | Unset = UNSET,
+    pool: list[str] | Unset = UNSET,
     min_tax: float | Unset = UNSET,
     max_tax: float | Unset = UNSET,
 ) -> Response[
@@ -209,14 +299,24 @@ async def asyncio_detailed(
      Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
     window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
     tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default
-    market may be absent from short-window listings, so resolve defaults from `window=all`. Every row
-    carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee);
-    `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
+    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
+    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
+    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
+    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
+    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
+    share of every market's volume. Without `limit` the response holds every market the filters keep.
 
     Args:
         pubkey (str):
         window (str | Unset):
+        include_idle (bool | Unset):
+        sort (GetMintsByPubkeyMarketsSort | Unset):
+        order (GetMintsByPubkeyMarketsOrder | Unset):
+        limit (int | Unset):
+        offset (int | Unset):
+        q (str | Unset):
+        pool (list[str] | Unset):
         min_tax (float | Unset):
         max_tax (float | Unset):
 
@@ -231,6 +331,13 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         pubkey=pubkey,
         window=window,
+        include_idle=include_idle,
+        sort=sort,
+        order=order,
+        limit=limit,
+        offset=offset,
+        q=q,
+        pool=pool,
         min_tax=min_tax,
         max_tax=max_tax,
     )
@@ -245,6 +352,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     window: str | Unset = UNSET,
+    include_idle: bool | Unset = UNSET,
+    sort: GetMintsByPubkeyMarketsSort | Unset = UNSET,
+    order: GetMintsByPubkeyMarketsOrder | Unset = UNSET,
+    limit: int | Unset = UNSET,
+    offset: int | Unset = UNSET,
+    q: str | Unset = UNSET,
+    pool: list[str] | Unset = UNSET,
     min_tax: float | Unset = UNSET,
     max_tax: float | Unset = UNSET,
 ) -> (
@@ -257,14 +371,24 @@ async def asyncio(
      Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
     window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
     tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to. An idle default
-    market may be absent from short-window listings, so resolve defaults from `window=all`. Every row
-    carries the `tax` a trade of the mint pays on that pool (its swap fee plus the mint's transfer fee);
-    `min_tax`/`max_tax` filter on it, and `sol_volume_share` stays a share of every market's volume.
+    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
+    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
+    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
+    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
+    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
+    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
+    share of every market's volume. Without `limit` the response holds every market the filters keep.
 
     Args:
         pubkey (str):
         window (str | Unset):
+        include_idle (bool | Unset):
+        sort (GetMintsByPubkeyMarketsSort | Unset):
+        order (GetMintsByPubkeyMarketsOrder | Unset):
+        limit (int | Unset):
+        offset (int | Unset):
+        q (str | Unset):
+        pool (list[str] | Unset):
         min_tax (float | Unset):
         max_tax (float | Unset):
 
@@ -281,6 +405,13 @@ async def asyncio(
             pubkey=pubkey,
             client=client,
             window=window,
+            include_idle=include_idle,
+            sort=sort,
+            order=order,
+            limit=limit,
+            offset=offset,
+            q=q,
+            pool=pool,
             min_tax=min_tax,
             max_tax=max_tax,
         )

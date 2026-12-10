@@ -8,6 +8,7 @@ class PulsightInternalCoreUsecasesBacktestDeclineReason(StrEnum):
     DECLINE_INSUFFICIENT_BALANCE = "insufficient_balance"
     DECLINE_MAX_BUYS_PER_POSITION = "max_buys_per_position"
     DECLINE_NON_SOL_QUOTE = "non_sol_quote"
+    DECLINE_NOT_LANDED = "not_landed"
     DECLINE_NO_BRACKET = "no_bracket"
     DECLINE_POOL_NOT_SIMULATED = "pool_not_simulated"
     DECLINE_RATE_LIMITED = "rate_limited"

@@ -23,6 +23,8 @@ class PulsightInternalCoreDomainStrategyRecord:
     """
     Attributes:
         created_at (str | Unset):
+        created_by (str | Unset): CreatedBy is "automation" on a strategy an automated service wrote for
+            its owner; absent on a strategy the owner wrote or has since edited.
         def_ (PulsightInternalCoreDomainStrategyStrategyDef | Unset):
         deleted_at (str | Unset):
         description (str | Unset):
@@ -33,6 +35,7 @@ class PulsightInternalCoreDomainStrategyRecord:
     """
 
     created_at: str | Unset = UNSET
+    created_by: str | Unset = UNSET
     def_: PulsightInternalCoreDomainStrategyStrategyDef | Unset = UNSET
     deleted_at: str | Unset = UNSET
     description: str | Unset = UNSET
@@ -44,6 +47,8 @@ class PulsightInternalCoreDomainStrategyRecord:
 
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at
+
+        created_by = self.created_by
 
         def_: dict[str, Any] | Unset = UNSET
         if not isinstance(self.def_, Unset):
@@ -66,6 +71,8 @@ class PulsightInternalCoreDomainStrategyRecord:
         field_dict.update({})
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if created_by is not UNSET:
+            field_dict["created_by"] = created_by
         if def_ is not UNSET:
             field_dict["def"] = def_
         if deleted_at is not UNSET:
@@ -92,6 +99,8 @@ class PulsightInternalCoreDomainStrategyRecord:
         d = dict(src_dict)
         created_at = d.pop("created_at", UNSET)
 
+        created_by = d.pop("created_by", UNSET)
+
         _def_ = d.pop("def", UNSET)
         def_: PulsightInternalCoreDomainStrategyStrategyDef | Unset
         if isinstance(_def_, Unset):
@@ -113,6 +122,7 @@ class PulsightInternalCoreDomainStrategyRecord:
 
         pulsight_internal_core_domain_strategy_record = cls(
             created_at=created_at,
+            created_by=created_by,
             def_=def_,
             deleted_at=deleted_at,
             description=description,

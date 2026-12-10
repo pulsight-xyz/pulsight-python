@@ -16,6 +16,9 @@ from ..models.pulsight_internal_core_domain_strategy_venue_id import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
+        PulsightInternalCoreUsecasesBacktestExecutionCosts,
+    )
     from ..models.pulsight_internal_core_usecases_backtest_time_range import (
         PulsightInternalCoreUsecasesBacktestTimeRange,
     )
@@ -31,6 +34,7 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestRequest")
 class PulsightInternalCoreUsecasesBacktestBacktestRequest:
     """
     Attributes:
+        execution_costs (PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset):
         latency_slots (int | Unset): LatencySlots is the copy-fill landing latency in slots (blocks),
             0..MaxLatencySlots. 0 (default) keeps the zero-latency model: a copy
             fills at the target's own post-swap price with slippage charged as a
@@ -63,6 +67,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
         venue (PulsightInternalCoreDomainStrategyVenueID | Unset):
     """
 
+    execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset = UNSET
     latency_slots: int | Unset = UNSET
     native_reserve_pct: float | Unset = UNSET
     per_pool: bool | Unset = UNSET
@@ -76,6 +81,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        execution_costs: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.execution_costs, Unset):
+            execution_costs = self.execution_costs.to_dict()
+
         latency_slots = self.latency_slots
 
         native_reserve_pct = self.native_reserve_pct
@@ -107,6 +116,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if execution_costs is not UNSET:
+            field_dict["execution_costs"] = execution_costs
         if latency_slots is not UNSET:
             field_dict["latency_slots"] = latency_slots
         if native_reserve_pct is not UNSET:
@@ -132,6 +143,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
+            PulsightInternalCoreUsecasesBacktestExecutionCosts,
+        )
         from ..models.pulsight_internal_core_usecases_backtest_time_range import (
             PulsightInternalCoreUsecasesBacktestTimeRange,
         )
@@ -140,6 +154,17 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
         )
 
         d = dict(src_dict)
+        _execution_costs = d.pop("execution_costs", UNSET)
+        execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset
+        if isinstance(_execution_costs, Unset):
+            execution_costs = UNSET
+        else:
+            execution_costs = (
+                PulsightInternalCoreUsecasesBacktestExecutionCosts.from_dict(
+                    _execution_costs
+                )
+            )
+
         latency_slots = d.pop("latency_slots", UNSET)
 
         native_reserve_pct = d.pop("native_reserve_pct", UNSET)
@@ -183,6 +208,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
             venue = PulsightInternalCoreDomainStrategyVenueID(_venue)
 
         pulsight_internal_core_usecases_backtest_backtest_request = cls(
+            execution_costs=execution_costs,
             latency_slots=latency_slots,
             native_reserve_pct=native_reserve_pct,
             per_pool=per_pool,

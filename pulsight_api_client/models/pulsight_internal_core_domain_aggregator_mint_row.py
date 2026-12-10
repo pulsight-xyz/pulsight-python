@@ -34,6 +34,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_domain_aggregator_mint_trader_quality import (
         PulsightInternalCoreDomainAggregatorMintTraderQuality,
     )
+    from ..models.pulsight_internal_core_domain_aggregator_price_sparkline_grid import (
+        PulsightInternalCoreDomainAggregatorPriceSparklineGrid,
+    )
     from ..models.pulsight_internal_core_domain_aggregator_tax import (
         PulsightInternalCoreDomainAggregatorTax,
     )
@@ -84,11 +87,20 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             nil with AuthoritiesObservedAt set = renounced; nil with
             AuthoritiesObservedAt nil = unknown (not yet observed).
         name (str | Unset):
-        price_sparkline (list[float] | Unset): PriceSparkline is the mint's last-24h price shape: the USD closes of
-            its dominant pool at 15-minute buckets, oldest→newest, at most
-            priceSparklineMaxPoints values rounded to 6 significant digits. Only
-            buckets that traded appear. It is a SHAPE (the client normalises to
-            its own min/max), not a price read. Omitted below 2 points.
+        price_basis_pool (str | Unset): PriceBasisPool is the pool behind PriceUsd, MarketCapUsd and the
+            windows' pool depth: the mint's reference pool, which a live leg has to
+            trade on to move them. nil when the mint has no priced reference pool.
+        price_sparkline (list[float] | Unset): PriceSparkline is the mint's recent price shape in USD per whole token,
+            oldest→newest, rounded to 6 significant digits: a SHAPE the client
+            normalises to its own min/max, not a price read. On the listing each
+            value is the mint's close at the end of one bucket of the regular grid
+            PriceSparklineGrid describes — the stamped USD price of its latest
+            priced trade on any of its pools, the rule the windows' price change
+            closes on — over the last 96 buckets or since its first traded bucket,
+            an outlier or a bucket with no trade carrying the previous close; on
+            the token page, the default market's closes of every traded minute of
+            the last 24h, at most 96. Omitted below 2 points.
+        price_sparkline_grid (PulsightInternalCoreDomainAggregatorPriceSparklineGrid | Unset):
         price_usd (float | Unset): PriceUsd is the stored latest price per WHOLE token in USD (the
             reference pool's per-raw-unit stamp scaled by the mint's decimals);
             nil when the mint has no priced reference pool or unknown decimals.
@@ -102,6 +114,9 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             nil only if scoring was skipped.
         risk_verdict (str | Unset):
         sell_count (int | Unset):
+        short_windows_through (str | Unset): ShortWindowsThrough is, on the listing, the newest second of the mint's
+            trades its 1m, 5m and 1h windows count, read with them: a trade of a
+            later second is not in those windows. nil on the detail page.
         stats (PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset):
         supply (str | Unset): Supply is the on-chain total supply (decimal string, raw
             smallest units); nil until the enricher has decoded the mint account.
@@ -109,7 +124,10 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         swap_count (int | Unset): Activity counts. On the listing they count the `?hours` gate the page
             was filtered on, off the board row's gate counters; on the detail page
             SwapCount, BuyCount and SellCount are lifetime and TraderCount is 0.
-            MarketsCount is the number of pools the mint trades in.
+            MarketsCount is the number of pools the mint trades in. LastTradeTS is
+            the mint's newest trade the row counts: on the listing, its board
+            generation's, which the counts, the 24h window, TotalFeesSol and the
+            price fields include and a later trade is not in.
         symbol (str | Unset):
         tax (PulsightInternalCoreDomainAggregatorTax | Unset):
         tipped_share_pct (float | Unset): TippedSharePct — share of the mint's trades whose transaction paid a
@@ -170,11 +188,16 @@ class PulsightInternalCoreDomainAggregatorMintRow:
     mint: str | Unset = UNSET
     mint_authority: str | Unset = UNSET
     name: str | Unset = UNSET
+    price_basis_pool: str | Unset = UNSET
     price_sparkline: list[float] | Unset = UNSET
+    price_sparkline_grid: (
+        PulsightInternalCoreDomainAggregatorPriceSparklineGrid | Unset
+    ) = UNSET
     price_usd: float | Unset = UNSET
     risk_score: int | Unset = UNSET
     risk_verdict: str | Unset = UNSET
     sell_count: int | Unset = UNSET
+    short_windows_through: str | Unset = UNSET
     stats: PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset = UNSET
     supply: str | Unset = UNSET
     swap_count: int | Unset = UNSET
@@ -257,9 +280,15 @@ class PulsightInternalCoreDomainAggregatorMintRow:
 
         name = self.name
 
+        price_basis_pool = self.price_basis_pool
+
         price_sparkline: list[float] | Unset = UNSET
         if not isinstance(self.price_sparkline, Unset):
             price_sparkline = self.price_sparkline
+
+        price_sparkline_grid: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.price_sparkline_grid, Unset):
+            price_sparkline_grid = self.price_sparkline_grid.to_dict()
 
         price_usd = self.price_usd
 
@@ -268,6 +297,8 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         risk_verdict = self.risk_verdict
 
         sell_count = self.sell_count
+
+        short_windows_through = self.short_windows_through
 
         stats: dict[str, Any] | Unset = UNSET
         if not isinstance(self.stats, Unset):
@@ -358,8 +389,12 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             field_dict["mint_authority"] = mint_authority
         if name is not UNSET:
             field_dict["name"] = name
+        if price_basis_pool is not UNSET:
+            field_dict["price_basis_pool"] = price_basis_pool
         if price_sparkline is not UNSET:
             field_dict["price_sparkline"] = price_sparkline
+        if price_sparkline_grid is not UNSET:
+            field_dict["price_sparkline_grid"] = price_sparkline_grid
         if price_usd is not UNSET:
             field_dict["price_usd"] = price_usd
         if risk_score is not UNSET:
@@ -368,6 +403,8 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             field_dict["risk_verdict"] = risk_verdict
         if sell_count is not UNSET:
             field_dict["sell_count"] = sell_count
+        if short_windows_through is not UNSET:
+            field_dict["short_windows_through"] = short_windows_through
         if stats is not UNSET:
             field_dict["stats"] = stats
         if supply is not UNSET:
@@ -426,6 +463,9 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         )
         from ..models.pulsight_internal_core_domain_aggregator_mint_trader_quality import (
             PulsightInternalCoreDomainAggregatorMintTraderQuality,
+        )
+        from ..models.pulsight_internal_core_domain_aggregator_price_sparkline_grid import (
+            PulsightInternalCoreDomainAggregatorPriceSparklineGrid,
         )
         from ..models.pulsight_internal_core_domain_aggregator_tax import (
             PulsightInternalCoreDomainAggregatorTax,
@@ -528,7 +568,22 @@ class PulsightInternalCoreDomainAggregatorMintRow:
 
         name = d.pop("name", UNSET)
 
+        price_basis_pool = d.pop("price_basis_pool", UNSET)
+
         price_sparkline = cast(list[float], d.pop("price_sparkline", UNSET))
+
+        _price_sparkline_grid = d.pop("price_sparkline_grid", UNSET)
+        price_sparkline_grid: (
+            PulsightInternalCoreDomainAggregatorPriceSparklineGrid | Unset
+        )
+        if isinstance(_price_sparkline_grid, Unset):
+            price_sparkline_grid = UNSET
+        else:
+            price_sparkline_grid = (
+                PulsightInternalCoreDomainAggregatorPriceSparklineGrid.from_dict(
+                    _price_sparkline_grid
+                )
+            )
 
         price_usd = d.pop("price_usd", UNSET)
 
@@ -537,6 +592,8 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         risk_verdict = d.pop("risk_verdict", UNSET)
 
         sell_count = d.pop("sell_count", UNSET)
+
+        short_windows_through = d.pop("short_windows_through", UNSET)
 
         _stats = d.pop("stats", UNSET)
         stats: PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset
@@ -615,11 +672,14 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             mint=mint,
             mint_authority=mint_authority,
             name=name,
+            price_basis_pool=price_basis_pool,
             price_sparkline=price_sparkline,
+            price_sparkline_grid=price_sparkline_grid,
             price_usd=price_usd,
             risk_score=risk_score,
             risk_verdict=risk_verdict,
             sell_count=sell_count,
+            short_windows_through=short_windows_through,
             stats=stats,
             supply=supply,
             swap_count=swap_count,

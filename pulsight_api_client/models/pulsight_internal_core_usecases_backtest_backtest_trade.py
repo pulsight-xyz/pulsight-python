@@ -23,6 +23,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
     """
     Attributes:
         backtest_id (str | Unset):
+        base_fee_sol (float | Unset): BaseFeeSol is the network fee this fill's transaction paid per
+            signature, folded out of realized PnL like FeeSol.
         fee_sol (float | Unset):
         idx (int | Unset):
         landing_drift_bps (float | Unset): LandingDriftBps is the ADVERSE-signed price drift this copy actually
@@ -45,6 +47,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
             the magnitude is recorded either way.
         price_per_token (float | Unset):
         realized_pnl_sol (float | Unset):
+        rent_sol (float | Unset): RentSol is the account rent this fill moved out of the cash: the token
+            account's on the buy that opens a position, plus the WSOL account's on
+            the run's first buy; negative on the sale that closes the position, when
+            the token account's rent comes back. Locked capital, never P&L.
         side (PulsightInternalCoreUsecasesBacktestSide | Unset):
         sol_amount (float | Unset):
         source (PulsightInternalCoreUsecasesBacktestTradeSource | Unset):
@@ -64,6 +70,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
     """
 
     backtest_id: str | Unset = UNSET
+    base_fee_sol: float | Unset = UNSET
     fee_sol: float | Unset = UNSET
     idx: int | Unset = UNSET
     landing_drift_bps: float | Unset = UNSET
@@ -74,6 +81,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
     price_impact_pct: float | Unset = UNSET
     price_per_token: float | Unset = UNSET
     realized_pnl_sol: float | Unset = UNSET
+    rent_sol: float | Unset = UNSET
     side: PulsightInternalCoreUsecasesBacktestSide | Unset = UNSET
     sol_amount: float | Unset = UNSET
     source: PulsightInternalCoreUsecasesBacktestTradeSource | Unset = UNSET
@@ -88,6 +96,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
 
     def to_dict(self) -> dict[str, Any]:
         backtest_id = self.backtest_id
+
+        base_fee_sol = self.base_fee_sol
 
         fee_sol = self.fee_sol
 
@@ -108,6 +118,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
         price_per_token = self.price_per_token
 
         realized_pnl_sol = self.realized_pnl_sol
+
+        rent_sol = self.rent_sol
 
         side: str | Unset = UNSET
         if not isinstance(self.side, Unset):
@@ -138,6 +150,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
         field_dict.update({})
         if backtest_id is not UNSET:
             field_dict["backtest_id"] = backtest_id
+        if base_fee_sol is not UNSET:
+            field_dict["base_fee_sol"] = base_fee_sol
         if fee_sol is not UNSET:
             field_dict["fee_sol"] = fee_sol
         if idx is not UNSET:
@@ -158,6 +172,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
             field_dict["price_per_token"] = price_per_token
         if realized_pnl_sol is not UNSET:
             field_dict["realized_pnl_sol"] = realized_pnl_sol
+        if rent_sol is not UNSET:
+            field_dict["rent_sol"] = rent_sol
         if side is not UNSET:
             field_dict["side"] = side
         if sol_amount is not UNSET:
@@ -186,6 +202,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
         d = dict(src_dict)
         backtest_id = d.pop("backtest_id", UNSET)
 
+        base_fee_sol = d.pop("base_fee_sol", UNSET)
+
         fee_sol = d.pop("fee_sol", UNSET)
 
         idx = d.pop("idx", UNSET)
@@ -205,6 +223,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
         price_per_token = d.pop("price_per_token", UNSET)
 
         realized_pnl_sol = d.pop("realized_pnl_sol", UNSET)
+
+        rent_sol = d.pop("rent_sol", UNSET)
 
         _side = d.pop("side", UNSET)
         side: PulsightInternalCoreUsecasesBacktestSide | Unset
@@ -238,6 +258,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
 
         pulsight_internal_core_usecases_backtest_backtest_trade = cls(
             backtest_id=backtest_id,
+            base_fee_sol=base_fee_sol,
             fee_sol=fee_sol,
             idx=idx,
             landing_drift_bps=landing_drift_bps,
@@ -248,6 +269,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
             price_impact_pct=price_impact_pct,
             price_per_token=price_per_token,
             realized_pnl_sol=realized_pnl_sol,
+            rent_sol=rent_sol,
             side=side,
             sol_amount=sol_amount,
             source=source,

@@ -16,6 +16,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_usecases_backtest_backtest_position import (
         PulsightInternalCoreUsecasesBacktestBacktestPosition,
     )
+    from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
+        PulsightInternalCoreUsecasesBacktestExecutionCosts,
+    )
 
 
 T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestSummary")
@@ -25,10 +28,17 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestSummary")
 class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     """
     Attributes:
+        ata_rent_locked_sol (float | Unset): AtaRentLockedSol is the token-account rent still locked at the end of the
+            run: one deposit per position left open. Never P&L — it comes back when
+            the position closes.
         avg_landing_drift_bps (float | Unset): AvgLandingDriftBps is the mean ADVERSE-signed drift (bps) actually
             crossed by the run's FILLED copies — what latency cost on the fills that
             went through (reverted ones are excluded; their cost shows as
             RevertFeesSol + missed entries). Nil when the run had no landing fills.
+        base_fees_paid_sol (float | Unset): BaseFeesPaidSol is the network fee per signature every fill and every
+            reverted fill paid, folded out of realized PnL like priority fees.
+        buys_not_landed (int | Unset): BuysNotLanded counts the buys sent that did not land, by the run's
+            execution_costs failure rates (`not_landed` declines on the buy side).
         capital_model (PulsightInternalCoreUsecasesBacktestCapitalModel | Unset):
         capital_required_sol (float | Unset): CapitalRequiredSol is the starting balance that would have kept the cash
             at or above zero along the same fills: max(StartingBalanceSol,
@@ -59,9 +69,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             target's swap and our simulated landing. Unlike CopiesSkippedUnpriced
             this is an EXECUTION OUTCOME, not a coverage gap — the data was fine,
             the market moved, and a real transaction would have landed and reverted.
-            Each revert still pays its tip + priority fee (folded into
-            FeesPaidSol/TipsPaidSol and broken out in RevertFeesSol). Only possible
-            on latency_slots > 0 runs. Additive JSONB field — old rows decode as 0.
+            Each revert still pays its priority fee and base fee (folded into
+            FeesPaidSol and BaseFeesPaidSol and broken out in RevertFeesSol). Only
+            possible on latency_slots > 0 runs. Additive JSONB field — old rows
+            decode as 0.
         copies_skipped_non_sol_quote (int | Unset): CopiesSkippedNonSolQuote is the part of CopiesSkippedUnpriced whose
             cause is the pool's quote: the target swapped in a USDC-, USDT- or
             token-quoted pool whose leg carries no SOL price, so there is no route
@@ -104,6 +115,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             counts in CopiesDeclined instead. Additive JSONB field — old rows decode
             as 0.
         ending_balance_sol (float | Unset):
+        execution_costs (PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset):
         exits_at_fallback_mark (int | Unset): ExitsAtFallbackMark counts signal-driven exits whose triggering swap
             could not be priced (no SOL price on the leg, or no honest post-swap
             price) and that filled anyway on the run's own market: at the last mark
@@ -140,6 +152,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             under unlimited_capital, negative means the run spent SOL the starting
             balance never had.
         native_reserve_pct (float | Unset): NativeReservePct echoes the run's native reserve (req.NativeReservePct).
+        not_landed_fees_sol (float | Unset): NotLandedFeesSol is the priority fee and base fee total the transactions
+            that failed on chain burned. Already included in FeesPaidSol and
+            BaseFeesPaidSol.
         our_avg_price_impact_pct (float | Unset): Price-impact rollups, in percent of mid. "Our*" averages over every
             simulated trade that had a pool snapshot; "Target*" averages over the
             copy trades that mirrored a target swap 1:1 (same timestamp). Zero when
@@ -168,18 +183,19 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             until the first candle closes, so a run records 0; a non-zero value is a
             run from before that rule. Additive JSONB field — old rows decode as 0.
         realized_pnl_sol (float | Unset):
-        revert_fees_sol (float | Unset): RevertFeesSol is the tip + priority-fee total burned by CopiesReverted
-            fills — money spent on txs that opened or closed nothing. Already
-            included in FeesPaidSol/TipsPaidSol; broken out so the cost of a
-            too-tight slippage setting is visible on its own. NOT walked into
-            MaxDrawdownSol (the drawdown walk only sees trade rows) — a documented
-            approximation.
+        revert_fees_sol (float | Unset): RevertFeesSol is the priority fee and base fee total burned by
+            CopiesReverted fills — money spent on txs that opened or closed nothing,
+            their tips rolling back. Already included in FeesPaidSol and
+            BaseFeesPaidSol; broken out so the cost of a too-tight slippage setting
+            is visible on its own.
         roi_pct (float | Unset):
         scope_exits_unpriced (int | Unset): ScopeExitsUnpriced counts the forced closes an `on_retire: sell` policy
             could not fill because nothing had priced the token yet when it left
             the selection: the position stays open, its exits keep firing, and
             whatever is left at the end is marked in HeldPositions. Additive JSONB
             field — old rows decode as 0.
+        sells_not_landed (int | Unset): SellsNotLanded counts the sales sent that did not land, every resend
+            included (`not_landed` declines on the sell side).
         simulation_assumptions (list[str] | Unset): SimulationAssumptions is free-text notes about which real-world
             cost components the simulator did NOT model (route hops, MEV,
             partial fills, pre-trade gas estimation, etc.). Rendered
@@ -198,9 +214,14 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         warnings (list[str] | Unset): Warnings are caveats about this run's own inputs, such as a token
             selection that stopped at its candidate cap. Additive JSONB field.
         wins (int | Unset):
+        wsol_rent_sol (float | Unset): WsolRentSol is the WSOL account's rent the run's first buy locked; 0
+            when the run bought nothing.
     """
 
+    ata_rent_locked_sol: float | Unset = UNSET
     avg_landing_drift_bps: float | Unset = UNSET
+    base_fees_paid_sol: float | Unset = UNSET
+    buys_not_landed: int | Unset = UNSET
     capital_model: PulsightInternalCoreUsecasesBacktestCapitalModel | Unset = UNSET
     capital_required_sol: float | Unset = UNSET
     cash_declined_buys: int | Unset = UNSET
@@ -214,6 +235,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     copies_skipped_unpriced: int | Unset = UNSET
     emit_buys_declined: int | Unset = UNSET
     ending_balance_sol: float | Unset = UNSET
+    execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset = UNSET
     exits_at_fallback_mark: int | Unset = UNSET
     exits_unmarked: int | Unset = UNSET
     fees_paid_sol: float | Unset = UNSET
@@ -226,6 +248,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     max_drawdown_sol: float | Unset = UNSET
     min_cash_sol: float | Unset = UNSET
     native_reserve_pct: float | Unset = UNSET
+    not_landed_fees_sol: float | Unset = UNSET
     our_avg_price_impact_pct: float | Unset = UNSET
     our_median_price_impact_pct: float | Unset = UNSET
     per_pool: bool | Unset = UNSET
@@ -236,6 +259,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     revert_fees_sol: float | Unset = UNSET
     roi_pct: float | Unset = UNSET
     scope_exits_unpriced: int | Unset = UNSET
+    sells_not_landed: int | Unset = UNSET
     simulation_assumptions: list[str] | Unset = UNSET
     starting_balance_sol: float | Unset = UNSET
     target_avg_price_impact_pct: float | Unset = UNSET
@@ -247,10 +271,17 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     unrealized_pnl_sol: float | Unset = UNSET
     warnings: list[str] | Unset = UNSET
     wins: int | Unset = UNSET
+    wsol_rent_sol: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        ata_rent_locked_sol = self.ata_rent_locked_sol
+
         avg_landing_drift_bps = self.avg_landing_drift_bps
+
+        base_fees_paid_sol = self.base_fees_paid_sol
+
+        buys_not_landed = self.buys_not_landed
 
         capital_model: str | Unset = UNSET
         if not isinstance(self.capital_model, Unset):
@@ -280,6 +311,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         ending_balance_sol = self.ending_balance_sol
 
+        execution_costs: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.execution_costs, Unset):
+            execution_costs = self.execution_costs.to_dict()
+
         exits_at_fallback_mark = self.exits_at_fallback_mark
 
         exits_unmarked = self.exits_unmarked
@@ -305,6 +340,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         native_reserve_pct = self.native_reserve_pct
 
+        not_landed_fees_sol = self.not_landed_fees_sol
+
         our_avg_price_impact_pct = self.our_avg_price_impact_pct
 
         our_median_price_impact_pct = self.our_median_price_impact_pct
@@ -324,6 +361,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         roi_pct = self.roi_pct
 
         scope_exits_unpriced = self.scope_exits_unpriced
+
+        sells_not_landed = self.sells_not_landed
 
         simulation_assumptions: list[str] | Unset = UNSET
         if not isinstance(self.simulation_assumptions, Unset):
@@ -351,11 +390,19 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         wins = self.wins
 
+        wsol_rent_sol = self.wsol_rent_sol
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if ata_rent_locked_sol is not UNSET:
+            field_dict["ata_rent_locked_sol"] = ata_rent_locked_sol
         if avg_landing_drift_bps is not UNSET:
             field_dict["avg_landing_drift_bps"] = avg_landing_drift_bps
+        if base_fees_paid_sol is not UNSET:
+            field_dict["base_fees_paid_sol"] = base_fees_paid_sol
+        if buys_not_landed is not UNSET:
+            field_dict["buys_not_landed"] = buys_not_landed
         if capital_model is not UNSET:
             field_dict["capital_model"] = capital_model
         if capital_required_sol is not UNSET:
@@ -384,6 +431,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             field_dict["emit_buys_declined"] = emit_buys_declined
         if ending_balance_sol is not UNSET:
             field_dict["ending_balance_sol"] = ending_balance_sol
+        if execution_costs is not UNSET:
+            field_dict["execution_costs"] = execution_costs
         if exits_at_fallback_mark is not UNSET:
             field_dict["exits_at_fallback_mark"] = exits_at_fallback_mark
         if exits_unmarked is not UNSET:
@@ -404,6 +453,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             field_dict["min_cash_sol"] = min_cash_sol
         if native_reserve_pct is not UNSET:
             field_dict["native_reserve_pct"] = native_reserve_pct
+        if not_landed_fees_sol is not UNSET:
+            field_dict["not_landed_fees_sol"] = not_landed_fees_sol
         if our_avg_price_impact_pct is not UNSET:
             field_dict["our_avg_price_impact_pct"] = our_avg_price_impact_pct
         if our_median_price_impact_pct is not UNSET:
@@ -424,6 +475,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             field_dict["roi_pct"] = roi_pct
         if scope_exits_unpriced is not UNSET:
             field_dict["scope_exits_unpriced"] = scope_exits_unpriced
+        if sells_not_landed is not UNSET:
+            field_dict["sells_not_landed"] = sells_not_landed
         if simulation_assumptions is not UNSET:
             field_dict["simulation_assumptions"] = simulation_assumptions
         if starting_balance_sol is not UNSET:
@@ -448,6 +501,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             field_dict["warnings"] = warnings
         if wins is not UNSET:
             field_dict["wins"] = wins
+        if wsol_rent_sol is not UNSET:
+            field_dict["wsol_rent_sol"] = wsol_rent_sol
 
         return field_dict
 
@@ -456,9 +511,18 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         from ..models.pulsight_internal_core_usecases_backtest_backtest_position import (
             PulsightInternalCoreUsecasesBacktestBacktestPosition,
         )
+        from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
+            PulsightInternalCoreUsecasesBacktestExecutionCosts,
+        )
 
         d = dict(src_dict)
+        ata_rent_locked_sol = d.pop("ata_rent_locked_sol", UNSET)
+
         avg_landing_drift_bps = d.pop("avg_landing_drift_bps", UNSET)
+
+        base_fees_paid_sol = d.pop("base_fees_paid_sol", UNSET)
+
+        buys_not_landed = d.pop("buys_not_landed", UNSET)
 
         _capital_model = d.pop("capital_model", UNSET)
         capital_model: PulsightInternalCoreUsecasesBacktestCapitalModel | Unset
@@ -495,6 +559,17 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         ending_balance_sol = d.pop("ending_balance_sol", UNSET)
 
+        _execution_costs = d.pop("execution_costs", UNSET)
+        execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset
+        if isinstance(_execution_costs, Unset):
+            execution_costs = UNSET
+        else:
+            execution_costs = (
+                PulsightInternalCoreUsecasesBacktestExecutionCosts.from_dict(
+                    _execution_costs
+                )
+            )
+
         exits_at_fallback_mark = d.pop("exits_at_fallback_mark", UNSET)
 
         exits_unmarked = d.pop("exits_unmarked", UNSET)
@@ -528,6 +603,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         native_reserve_pct = d.pop("native_reserve_pct", UNSET)
 
+        not_landed_fees_sol = d.pop("not_landed_fees_sol", UNSET)
+
         our_avg_price_impact_pct = d.pop("our_avg_price_impact_pct", UNSET)
 
         our_median_price_impact_pct = d.pop("our_median_price_impact_pct", UNSET)
@@ -547,6 +624,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         roi_pct = d.pop("roi_pct", UNSET)
 
         scope_exits_unpriced = d.pop("scope_exits_unpriced", UNSET)
+
+        sells_not_landed = d.pop("sells_not_landed", UNSET)
 
         simulation_assumptions = cast(list[str], d.pop("simulation_assumptions", UNSET))
 
@@ -570,8 +649,13 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         wins = d.pop("wins", UNSET)
 
+        wsol_rent_sol = d.pop("wsol_rent_sol", UNSET)
+
         pulsight_internal_core_usecases_backtest_backtest_summary = cls(
+            ata_rent_locked_sol=ata_rent_locked_sol,
             avg_landing_drift_bps=avg_landing_drift_bps,
+            base_fees_paid_sol=base_fees_paid_sol,
+            buys_not_landed=buys_not_landed,
             capital_model=capital_model,
             capital_required_sol=capital_required_sol,
             cash_declined_buys=cash_declined_buys,
@@ -585,6 +669,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             copies_skipped_unpriced=copies_skipped_unpriced,
             emit_buys_declined=emit_buys_declined,
             ending_balance_sol=ending_balance_sol,
+            execution_costs=execution_costs,
             exits_at_fallback_mark=exits_at_fallback_mark,
             exits_unmarked=exits_unmarked,
             fees_paid_sol=fees_paid_sol,
@@ -595,6 +680,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             max_drawdown_sol=max_drawdown_sol,
             min_cash_sol=min_cash_sol,
             native_reserve_pct=native_reserve_pct,
+            not_landed_fees_sol=not_landed_fees_sol,
             our_avg_price_impact_pct=our_avg_price_impact_pct,
             our_median_price_impact_pct=our_median_price_impact_pct,
             per_pool=per_pool,
@@ -605,6 +691,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             revert_fees_sol=revert_fees_sol,
             roi_pct=roi_pct,
             scope_exits_unpriced=scope_exits_unpriced,
+            sells_not_landed=sells_not_landed,
             simulation_assumptions=simulation_assumptions,
             starting_balance_sol=starting_balance_sol,
             target_avg_price_impact_pct=target_avg_price_impact_pct,
@@ -616,6 +703,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             unrealized_pnl_sol=unrealized_pnl_sol,
             warnings=warnings,
             wins=wins,
+            wsol_rent_sol=wsol_rent_sol,
         )
 
         pulsight_internal_core_usecases_backtest_backtest_summary.additional_properties = d

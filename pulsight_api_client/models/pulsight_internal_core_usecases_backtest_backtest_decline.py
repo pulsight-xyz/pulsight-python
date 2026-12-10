@@ -26,6 +26,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
     """
     Attributes:
         backtest_id (str | Unset):
+        base_fee_sol (float | Unset): BaseFeeSol is the network fee per signature a `reverted` fill's
+            transaction still paid (already inside the summary's base_fees_paid_sol).
         detail (str | Unset): Detail is a short human-readable specific for the reason (the cap
             that was full, the drift that tripped the gate, …).
         fee_sol (float | Unset): FeeSol + TipSol are non-zero only on `reverted`: the priority fee and
@@ -49,6 +51,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
     """
 
     backtest_id: str | Unset = UNSET
+    base_fee_sol: float | Unset = UNSET
     detail: str | Unset = UNSET
     fee_sol: float | Unset = UNSET
     idx: int | Unset = UNSET
@@ -67,6 +70,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
 
     def to_dict(self) -> dict[str, Any]:
         backtest_id = self.backtest_id
+
+        base_fee_sol = self.base_fee_sol
 
         detail = self.detail
 
@@ -107,6 +112,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
         field_dict.update({})
         if backtest_id is not UNSET:
             field_dict["backtest_id"] = backtest_id
+        if base_fee_sol is not UNSET:
+            field_dict["base_fee_sol"] = base_fee_sol
         if detail is not UNSET:
             field_dict["detail"] = detail
         if fee_sol is not UNSET:
@@ -142,6 +149,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backtest_id = d.pop("backtest_id", UNSET)
+
+        base_fee_sol = d.pop("base_fee_sol", UNSET)
 
         detail = d.pop("detail", UNSET)
 
@@ -188,6 +197,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
 
         pulsight_internal_core_usecases_backtest_backtest_decline = cls(
             backtest_id=backtest_id,
+            base_fee_sol=base_fee_sol,
             detail=detail,
             fee_sol=fee_sol,
             idx=idx,
