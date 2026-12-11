@@ -7,6 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.pulsight_internal_core_domain_tokenview_scope import (
+    PulsightInternalCoreDomainTokenviewScope,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -27,6 +30,7 @@ class PulsightInternalCoreDomainTokenviewFilter:
         id (str | Unset):
         is_default (bool | Unset):
         name (str | Unset):
+        scope (PulsightInternalCoreDomainTokenviewScope | Unset):
         updated_at (str | Unset):
         user_id (str | Unset):
     """
@@ -36,6 +40,7 @@ class PulsightInternalCoreDomainTokenviewFilter:
     id: str | Unset = UNSET
     is_default: bool | Unset = UNSET
     name: str | Unset = UNSET
+    scope: PulsightInternalCoreDomainTokenviewScope | Unset = UNSET
     updated_at: str | Unset = UNSET
     user_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -52,6 +57,10 @@ class PulsightInternalCoreDomainTokenviewFilter:
         is_default = self.is_default
 
         name = self.name
+
+        scope: str | Unset = UNSET
+        if not isinstance(self.scope, Unset):
+            scope = self.scope.value
 
         updated_at = self.updated_at
 
@@ -70,6 +79,8 @@ class PulsightInternalCoreDomainTokenviewFilter:
             field_dict["is_default"] = is_default
         if name is not UNSET:
             field_dict["name"] = name
+        if scope is not UNSET:
+            field_dict["scope"] = scope
         if updated_at is not UNSET:
             field_dict["updated_at"] = updated_at
         if user_id is not UNSET:
@@ -101,6 +112,13 @@ class PulsightInternalCoreDomainTokenviewFilter:
 
         name = d.pop("name", UNSET)
 
+        _scope = d.pop("scope", UNSET)
+        scope: PulsightInternalCoreDomainTokenviewScope | Unset
+        if isinstance(_scope, Unset):
+            scope = UNSET
+        else:
+            scope = PulsightInternalCoreDomainTokenviewScope(_scope)
+
         updated_at = d.pop("updated_at", UNSET)
 
         user_id = d.pop("user_id", UNSET)
@@ -111,6 +129,7 @@ class PulsightInternalCoreDomainTokenviewFilter:
             id=id,
             is_default=is_default,
             name=name,
+            scope=scope,
             updated_at=updated_at,
             user_id=user_id,
         )

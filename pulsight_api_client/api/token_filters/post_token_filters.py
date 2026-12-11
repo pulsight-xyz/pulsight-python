@@ -11,15 +11,15 @@ from ...models.internal_adapters_primary_http_handler_error_response import (
 from ...models.pulsight_internal_core_domain_tokenview_filter import (
     PulsightInternalCoreDomainTokenviewFilter,
 )
-from ...models.pulsight_internal_core_ports_input_filter_create_request import (
-    PulsightInternalCorePortsInputFilterCreateRequest,
+from ...models.pulsight_internal_core_ports_input_token_filter_create_request import (
+    PulsightInternalCorePortsInputTokenFilterCreateRequest,
 )
 from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: PulsightInternalCorePortsInputFilterCreateRequest,
+    body: PulsightInternalCorePortsInputTokenFilterCreateRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -101,17 +101,18 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: PulsightInternalCorePortsInputFilterCreateRequest,
+    body: PulsightInternalCorePortsInputTokenFilterCreateRequest,
 ) -> Response[
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainTokenviewFilter
 ]:
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user.
+     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
+    one pulse column. The plan's saved-filter cap and the single default are per surface.
 
     Args:
-        body (PulsightInternalCorePortsInputFilterCreateRequest):
+        body (PulsightInternalCorePortsInputTokenFilterCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,7 +136,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    body: PulsightInternalCorePortsInputFilterCreateRequest,
+    body: PulsightInternalCorePortsInputTokenFilterCreateRequest,
 ) -> (
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainTokenviewFilter
@@ -143,10 +144,11 @@ def sync(
 ):
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user.
+     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
+    one pulse column. The plan's saved-filter cap and the single default are per surface.
 
     Args:
-        body (PulsightInternalCorePortsInputFilterCreateRequest):
+        body (PulsightInternalCorePortsInputTokenFilterCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,17 +167,18 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: PulsightInternalCorePortsInputFilterCreateRequest,
+    body: PulsightInternalCorePortsInputTokenFilterCreateRequest,
 ) -> Response[
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainTokenviewFilter
 ]:
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user.
+     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
+    one pulse column. The plan's saved-filter cap and the single default are per surface.
 
     Args:
-        body (PulsightInternalCorePortsInputFilterCreateRequest):
+        body (PulsightInternalCorePortsInputTokenFilterCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -197,7 +200,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: PulsightInternalCorePortsInputFilterCreateRequest,
+    body: PulsightInternalCorePortsInputTokenFilterCreateRequest,
 ) -> (
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainTokenviewFilter
@@ -205,10 +208,11 @@ async def asyncio(
 ):
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user.
+     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
+    one pulse column. The plan's saved-filter cap and the single default are per surface.
 
     Args:
-        body (PulsightInternalCorePortsInputFilterCreateRequest):
+        body (PulsightInternalCorePortsInputTokenFilterCreateRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

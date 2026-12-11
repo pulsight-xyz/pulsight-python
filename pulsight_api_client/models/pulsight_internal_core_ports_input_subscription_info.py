@@ -38,6 +38,7 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
             only for an active TierEnterprise user (from their custom entitlement)
             so the plan page can render the negotiated plan instead of a tier card.
         limits (PulsightInternalCorePortsInputPlanLimitsRead | Unset):
+        paid_tier (PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset):
         pending_at (str | Unset): PendingAt is when the scheduled change takes effect: the end of the paid
             period.
         pending_tier (PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset):
@@ -55,6 +56,7 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
     is_active: bool | Unset = UNSET
     label: str | Unset = UNSET
     limits: PulsightInternalCorePortsInputPlanLimitsRead | Unset = UNSET
+    paid_tier: PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset = UNSET
     pending_at: str | Unset = UNSET
     pending_tier: PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset = UNSET
     price_usd: float | Unset = UNSET
@@ -79,6 +81,10 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
         limits: dict[str, Any] | Unset = UNSET
         if not isinstance(self.limits, Unset):
             limits = self.limits.to_dict()
+
+        paid_tier: str | Unset = UNSET
+        if not isinstance(self.paid_tier, Unset):
+            paid_tier = self.paid_tier.value
 
         pending_at = self.pending_at
 
@@ -117,6 +123,8 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
             field_dict["label"] = label
         if limits is not UNSET:
             field_dict["limits"] = limits
+        if paid_tier is not UNSET:
+            field_dict["paid_tier"] = paid_tier
         if pending_at is not UNSET:
             field_dict["pending_at"] = pending_at
         if pending_tier is not UNSET:
@@ -163,6 +171,15 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
         else:
             limits = PulsightInternalCorePortsInputPlanLimitsRead.from_dict(_limits)
 
+        _paid_tier = d.pop("paid_tier", UNSET)
+        paid_tier: PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset
+        if isinstance(_paid_tier, Unset):
+            paid_tier = UNSET
+        else:
+            paid_tier = PulsightInternalCoreDomainSubscriptionSubscriptionTier(
+                _paid_tier
+            )
+
         pending_at = d.pop("pending_at", UNSET)
 
         _pending_tier = d.pop("pending_tier", UNSET)
@@ -203,6 +220,7 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
             is_active=is_active,
             label=label,
             limits=limits,
+            paid_tier=paid_tier,
             pending_at=pending_at,
             pending_tier=pending_tier,
             price_usd=price_usd,
