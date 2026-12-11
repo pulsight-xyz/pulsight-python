@@ -5,8 +5,8 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.internal_adapters_primary_http_handler_error_response import (
-    InternalAdaptersPrimaryHttpHandlerErrorResponse,
+from ...models.internal_adapters_primary_http_handler_backtest_submit_error_response import (
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse,
 )
 from ...models.pulsight_internal_core_usecases_backtest_backtest_record import (
     PulsightInternalCoreUsecasesBacktestBacktestRecord,
@@ -42,7 +42,7 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> (
-    InternalAdaptersPrimaryHttpHandlerErrorResponse
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
     | PulsightInternalCoreUsecasesBacktestBacktestRecord
     | None
 ):
@@ -54,18 +54,40 @@ def _parse_response(
         return response_202
 
     if response.status_code == 400:
-        response_400 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
-            response.json()
+        response_400 = (
+            InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse.from_dict(
+                response.json()
+            )
         )
 
         return response_400
 
+    if response.status_code == 402:
+        response_402 = (
+            InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse.from_dict(
+                response.json()
+            )
+        )
+
+        return response_402
+
     if response.status_code == 404:
-        response_404 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
-            response.json()
+        response_404 = (
+            InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse.from_dict(
+                response.json()
+            )
         )
 
         return response_404
+
+    if response.status_code == 429:
+        response_429 = (
+            InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse.from_dict(
+                response.json()
+            )
+        )
+
+        return response_429
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -76,7 +98,7 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[
-    InternalAdaptersPrimaryHttpHandlerErrorResponse
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
     | PulsightInternalCoreUsecasesBacktestBacktestRecord
 ]:
     return Response(
@@ -93,7 +115,7 @@ def sync_detailed(
     body: PulsightInternalCoreUsecasesBacktestBacktestRequest,
     idempotency_key: str | Unset = UNSET,
 ) -> Response[
-    InternalAdaptersPrimaryHttpHandlerErrorResponse
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
     | PulsightInternalCoreUsecasesBacktestBacktestRecord
 ]:
     """Submit Backtest
@@ -107,7 +129,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InternalAdaptersPrimaryHttpHandlerErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord]
+        Response[InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord]
     """
 
     kwargs = _get_kwargs(
@@ -128,7 +150,7 @@ def sync(
     body: PulsightInternalCoreUsecasesBacktestBacktestRequest,
     idempotency_key: str | Unset = UNSET,
 ) -> (
-    InternalAdaptersPrimaryHttpHandlerErrorResponse
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
     | PulsightInternalCoreUsecasesBacktestBacktestRecord
     | None
 ):
@@ -143,7 +165,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InternalAdaptersPrimaryHttpHandlerErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord
+        InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord
     """
 
     return sync_detailed(
@@ -159,7 +181,7 @@ async def asyncio_detailed(
     body: PulsightInternalCoreUsecasesBacktestBacktestRequest,
     idempotency_key: str | Unset = UNSET,
 ) -> Response[
-    InternalAdaptersPrimaryHttpHandlerErrorResponse
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
     | PulsightInternalCoreUsecasesBacktestBacktestRecord
 ]:
     """Submit Backtest
@@ -173,7 +195,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[InternalAdaptersPrimaryHttpHandlerErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord]
+        Response[InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord]
     """
 
     kwargs = _get_kwargs(
@@ -192,7 +214,7 @@ async def asyncio(
     body: PulsightInternalCoreUsecasesBacktestBacktestRequest,
     idempotency_key: str | Unset = UNSET,
 ) -> (
-    InternalAdaptersPrimaryHttpHandlerErrorResponse
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse
     | PulsightInternalCoreUsecasesBacktestBacktestRecord
     | None
 ):
@@ -207,7 +229,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        InternalAdaptersPrimaryHttpHandlerErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord
+        InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse | PulsightInternalCoreUsecasesBacktestBacktestRecord
     """
 
     return (

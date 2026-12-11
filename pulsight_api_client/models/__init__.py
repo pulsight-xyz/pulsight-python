@@ -20,6 +20,9 @@ from .internal_adapters_primary_http_handler_backtest_settings_response import (
 from .internal_adapters_primary_http_handler_backtest_settings_response_max_window_secs import (
     InternalAdaptersPrimaryHttpHandlerBacktestSettingsResponseMaxWindowSecs,
 )
+from .internal_adapters_primary_http_handler_backtest_submit_error_response import (
+    InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse,
+)
 from .internal_adapters_primary_http_handler_best_run_ref import (
     InternalAdaptersPrimaryHttpHandlerBestRunRef,
 )
@@ -215,6 +218,15 @@ from .pulsight_internal_core_domain_aggregator_mint_migration import (
 from .pulsight_internal_core_domain_aggregator_mint_row import (
     PulsightInternalCoreDomainAggregatorMintRow,
 )
+from .pulsight_internal_core_domain_aggregator_mint_selection_stats import (
+    PulsightInternalCoreDomainAggregatorMintSelectionStats,
+)
+from .pulsight_internal_core_domain_aggregator_mint_selection_trader import (
+    PulsightInternalCoreDomainAggregatorMintSelectionTrader,
+)
+from .pulsight_internal_core_domain_aggregator_mint_selection_traders import (
+    PulsightInternalCoreDomainAggregatorMintSelectionTraders,
+)
 from .pulsight_internal_core_domain_aggregator_mint_stats_by_window import (
     PulsightInternalCoreDomainAggregatorMintStatsByWindow,
 )
@@ -286,6 +298,9 @@ from .pulsight_internal_core_domain_aggregator_risk_report import (
 )
 from .pulsight_internal_core_domain_aggregator_safety_event import (
     PulsightInternalCoreDomainAggregatorSafetyEvent,
+)
+from .pulsight_internal_core_domain_aggregator_selection_activity import (
+    PulsightInternalCoreDomainAggregatorSelectionActivity,
 )
 from .pulsight_internal_core_domain_aggregator_service_dominance_row import (
     PulsightInternalCoreDomainAggregatorServiceDominanceRow,
@@ -610,6 +625,7 @@ __all__ = (
     "GetTradersWindow",
     "InternalAdaptersPrimaryHttpHandlerBacktestSettingsResponse",
     "InternalAdaptersPrimaryHttpHandlerBacktestSettingsResponseMaxWindowSecs",
+    "InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse",
     "InternalAdaptersPrimaryHttpHandlerBestRunRef",
     "InternalAdaptersPrimaryHttpHandlerConfluencePreviewRequest",
     "InternalAdaptersPrimaryHttpHandlerDashboardStats",
@@ -675,6 +691,9 @@ __all__ = (
     "PulsightInternalCoreDomainAggregatorMintMatchedPool",
     "PulsightInternalCoreDomainAggregatorMintMigration",
     "PulsightInternalCoreDomainAggregatorMintRow",
+    "PulsightInternalCoreDomainAggregatorMintSelectionStats",
+    "PulsightInternalCoreDomainAggregatorMintSelectionTrader",
+    "PulsightInternalCoreDomainAggregatorMintSelectionTraders",
     "PulsightInternalCoreDomainAggregatorMintStatsByWindow",
     "PulsightInternalCoreDomainAggregatorMintTraderQuality",
     "PulsightInternalCoreDomainAggregatorMintTraderRow",
@@ -699,6 +718,7 @@ __all__ = (
     "PulsightInternalCoreDomainAggregatorRiskLevel",
     "PulsightInternalCoreDomainAggregatorRiskReport",
     "PulsightInternalCoreDomainAggregatorSafetyEvent",
+    "PulsightInternalCoreDomainAggregatorSelectionActivity",
     "PulsightInternalCoreDomainAggregatorServiceDominanceRow",
     "PulsightInternalCoreDomainAggregatorTax",
     "PulsightInternalCoreDomainAggregatorTaxPart",

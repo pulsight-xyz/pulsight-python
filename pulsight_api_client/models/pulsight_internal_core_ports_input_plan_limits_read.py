@@ -24,6 +24,9 @@ class PulsightInternalCorePortsInputPlanLimitsRead:
     Attributes:
         can_use_tag_event_filters (bool | Unset):
         can_view_full_data (bool | Unset):
+        max_concurrent_backtests (int | Unset): MaxConcurrentBacktests caps the account's backtest runs pending or
+            running at once, 0 meaning unlimited. It carries the per-tier
+            `tier_plan_limits` override, not the compiled-in default.
         max_filters (int | Unset):
         max_strategies (int | Unset): MaxStrategies is the strategy cap, 0 meaning UNLIMITED (see
             subscription.PlanLimits.MaxStrategies). It carries the per-tier
@@ -43,6 +46,7 @@ class PulsightInternalCorePortsInputPlanLimitsRead:
 
     can_use_tag_event_filters: bool | Unset = UNSET
     can_view_full_data: bool | Unset = UNSET
+    max_concurrent_backtests: int | Unset = UNSET
     max_filters: int | Unset = UNSET
     max_strategies: int | Unset = UNSET
     max_webhooks: int | Unset = UNSET
@@ -59,6 +63,8 @@ class PulsightInternalCorePortsInputPlanLimitsRead:
         can_use_tag_event_filters = self.can_use_tag_event_filters
 
         can_view_full_data = self.can_view_full_data
+
+        max_concurrent_backtests = self.max_concurrent_backtests
 
         max_filters = self.max_filters
 
@@ -89,6 +95,8 @@ class PulsightInternalCorePortsInputPlanLimitsRead:
             field_dict["can_use_tag_event_filters"] = can_use_tag_event_filters
         if can_view_full_data is not UNSET:
             field_dict["can_view_full_data"] = can_view_full_data
+        if max_concurrent_backtests is not UNSET:
+            field_dict["max_concurrent_backtests"] = max_concurrent_backtests
         if max_filters is not UNSET:
             field_dict["max_filters"] = max_filters
         if max_strategies is not UNSET:
@@ -123,6 +131,8 @@ class PulsightInternalCorePortsInputPlanLimitsRead:
 
         can_view_full_data = d.pop("can_view_full_data", UNSET)
 
+        max_concurrent_backtests = d.pop("max_concurrent_backtests", UNSET)
+
         max_filters = d.pop("max_filters", UNSET)
 
         max_strategies = d.pop("max_strategies", UNSET)
@@ -155,6 +165,7 @@ class PulsightInternalCorePortsInputPlanLimitsRead:
         pulsight_internal_core_ports_input_plan_limits_read = cls(
             can_use_tag_event_filters=can_use_tag_event_filters,
             can_view_full_data=can_view_full_data,
+            max_concurrent_backtests=max_concurrent_backtests,
             max_filters=max_filters,
             max_strategies=max_strategies,
             max_webhooks=max_webhooks,

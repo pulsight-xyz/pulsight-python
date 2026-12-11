@@ -53,6 +53,10 @@ def sync_detailed(
 ) -> Response[Any]:
     """Cancel Backtest
 
+     Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run
+    cancelled before its token selection resolves is refunded the credits it was charged; one cancelled
+    later keeps its price. Idempotent.
+
     Args:
         id (str):
 
@@ -81,6 +85,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 ) -> Response[Any]:
     """Cancel Backtest
+
+     Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run
+    cancelled before its token selection resolves is refunded the credits it was charged; one cancelled
+    later keeps its price. Idempotent.
 
     Args:
         id (str):

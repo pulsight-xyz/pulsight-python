@@ -20,13 +20,10 @@ class PulsightInternalCoreUsecasesBacktestTokenScope:
     """
     Attributes:
         kind (PulsightInternalCoreUsecasesBacktestTokenScopeKind | Unset):
-        max_mints (int | Unset): MaxMints — on a Strategy scope this is STAMPED BY THE RUNNER at submit
-            (from the def's Universe node / mirror default) so the tick-budget and
-            credit math have a mint bound; requests don't set it. Legacy kinds
-            carried it on the wire. (The other legacy payload fields — trader,
-            window, include/exclude filters — were dropped 2026-07-28 with the
-            standalone resolution path; unknown keys on old persisted rows are
-            ignored on decode, so tolerant reads are unaffected.)
+        max_mints (int | Unset): MaxMints is the strategy scope's token slot cap, stamped by the runner
+            at submit from the def's concurrency cap so the tick budget and the
+            credit hold have a token bound; requests don't set it. Legacy kinds
+            carried it on the wire.
         mint (str | Unset): SingleMint
         mints (list[str] | Unset): Mints
         pool (str | Unset): Pool optionally pins a SingleMint run to one specific market (the AMM

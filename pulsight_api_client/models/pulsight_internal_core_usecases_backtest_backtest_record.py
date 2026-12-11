@@ -41,6 +41,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
     """
     Attributes:
         created_at (str | Unset):
+        credits_charged (int | Unset): CreditsCharged is what the run costs in api credits: the hold debited at
+            submit, lowered to the run's price once its token selection resolves,
+            and 0 once a failed run is refunded. Absent on a run that was not
+            metered.
         error (str | Unset):
         execution_costs (PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset):
         finished_at (str | Unset):
@@ -67,6 +71,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
     """
 
     created_at: str | Unset = UNSET
+    credits_charged: int | Unset = UNSET
     error: str | Unset = UNSET
     execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset = UNSET
     finished_at: str | Unset = UNSET
@@ -94,6 +99,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
 
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at
+
+        credits_charged = self.credits_charged
 
         error = self.error
 
@@ -160,6 +167,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         field_dict.update({})
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if credits_charged is not UNSET:
+            field_dict["credits_charged"] = credits_charged
         if error is not UNSET:
             field_dict["error"] = error
         if execution_costs is not UNSET:
@@ -226,6 +235,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
 
         d = dict(src_dict)
         created_at = d.pop("created_at", UNSET)
+
+        credits_charged = d.pop("credits_charged", UNSET)
 
         error = d.pop("error", UNSET)
 
@@ -318,6 +329,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
 
         pulsight_internal_core_usecases_backtest_backtest_record = cls(
             created_at=created_at,
+            credits_charged=credits_charged,
             error=error,
             execution_costs=execution_costs,
             finished_at=finished_at,
