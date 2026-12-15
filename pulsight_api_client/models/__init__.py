@@ -567,6 +567,9 @@ from .pulsight_internal_core_usecases_backtest_capital_model import (
 from .pulsight_internal_core_usecases_backtest_decline_reason import (
     PulsightInternalCoreUsecasesBacktestDeclineReason,
 )
+from .pulsight_internal_core_usecases_backtest_edge_stats import (
+    PulsightInternalCoreUsecasesBacktestEdgeStats,
+)
 from .pulsight_internal_core_usecases_backtest_equity_curve import (
     PulsightInternalCoreUsecasesBacktestEquityCurve,
 )
@@ -824,6 +827,7 @@ __all__ = (
     "PulsightInternalCoreUsecasesBacktestBacktestTrade",
     "PulsightInternalCoreUsecasesBacktestCapitalModel",
     "PulsightInternalCoreUsecasesBacktestDeclineReason",
+    "PulsightInternalCoreUsecasesBacktestEdgeStats",
     "PulsightInternalCoreUsecasesBacktestEquityCurve",
     "PulsightInternalCoreUsecasesBacktestEquityPoint",
     "PulsightInternalCoreUsecasesBacktestExecutionCosts",

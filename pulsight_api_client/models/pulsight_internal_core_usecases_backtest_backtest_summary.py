@@ -16,6 +16,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_usecases_backtest_backtest_position import (
         PulsightInternalCoreUsecasesBacktestBacktestPosition,
     )
+    from ..models.pulsight_internal_core_usecases_backtest_edge_stats import (
+        PulsightInternalCoreUsecasesBacktestEdgeStats,
+    )
     from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
         PulsightInternalCoreUsecasesBacktestExecutionCosts,
     )
@@ -103,6 +106,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             mostly-skipped run reads as "not enough data" instead of quietly looking
             like a thin strategy — or worse, than being filled at a fictional price
             and looking profitable. Additive JSONB field — old rows decode as 0.
+        edge (PulsightInternalCoreUsecasesBacktestEdgeStats | Unset):
         emit_buys_declined (int | Unset): EmitBuysDeclined counts the candle closes on which an Emit buy whose
             rule held was refused by a rule or the run's cash — sizing,
             max_buys_per_open_position, exposure cap, bracket placement, rate limit,
@@ -233,6 +237,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     copies_skipped_non_sol_quote: int | Unset = UNSET
     copies_skipped_pool_not_simulated: int | Unset = UNSET
     copies_skipped_unpriced: int | Unset = UNSET
+    edge: PulsightInternalCoreUsecasesBacktestEdgeStats | Unset = UNSET
     emit_buys_declined: int | Unset = UNSET
     ending_balance_sol: float | Unset = UNSET
     execution_costs: PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset = UNSET
@@ -306,6 +311,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         copies_skipped_pool_not_simulated = self.copies_skipped_pool_not_simulated
 
         copies_skipped_unpriced = self.copies_skipped_unpriced
+
+        edge: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.edge, Unset):
+            edge = self.edge.to_dict()
 
         emit_buys_declined = self.emit_buys_declined
 
@@ -427,6 +436,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             )
         if copies_skipped_unpriced is not UNSET:
             field_dict["copies_skipped_unpriced"] = copies_skipped_unpriced
+        if edge is not UNSET:
+            field_dict["edge"] = edge
         if emit_buys_declined is not UNSET:
             field_dict["emit_buys_declined"] = emit_buys_declined
         if ending_balance_sol is not UNSET:
@@ -511,6 +522,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         from ..models.pulsight_internal_core_usecases_backtest_backtest_position import (
             PulsightInternalCoreUsecasesBacktestBacktestPosition,
         )
+        from ..models.pulsight_internal_core_usecases_backtest_edge_stats import (
+            PulsightInternalCoreUsecasesBacktestEdgeStats,
+        )
         from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
             PulsightInternalCoreUsecasesBacktestExecutionCosts,
         )
@@ -554,6 +568,13 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         )
 
         copies_skipped_unpriced = d.pop("copies_skipped_unpriced", UNSET)
+
+        _edge = d.pop("edge", UNSET)
+        edge: PulsightInternalCoreUsecasesBacktestEdgeStats | Unset
+        if isinstance(_edge, Unset):
+            edge = UNSET
+        else:
+            edge = PulsightInternalCoreUsecasesBacktestEdgeStats.from_dict(_edge)
 
         emit_buys_declined = d.pop("emit_buys_declined", UNSET)
 
@@ -667,6 +688,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             copies_skipped_non_sol_quote=copies_skipped_non_sol_quote,
             copies_skipped_pool_not_simulated=copies_skipped_pool_not_simulated,
             copies_skipped_unpriced=copies_skipped_unpriced,
+            edge=edge,
             emit_buys_declined=emit_buys_declined,
             ending_balance_sol=ending_balance_sol,
             execution_costs=execution_costs,
