@@ -1,6 +1,9 @@
 # pulsight (Python)
 
-Official Python client for the [Pulsight](https://pulsight.xyz) public API.
+Official Python client for the [Pulsight](https://pulsight.xyz)
+[Solana Data API](https://pulsight.xyz/solana-data-api) and
+[Datastream](https://pulsight.xyz/solana-datastream): wallet PnL and leaderboards, tokens,
+candles, swaps and backtests, plus the live WebSocket stream.
 
 📦 **[pypi.org/project/pulsight](https://pypi.org/project/pulsight/)** — `pip install pulsight`
 
