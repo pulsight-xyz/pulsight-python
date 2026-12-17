@@ -447,6 +447,9 @@ from .pulsight_internal_core_domain_tokenview_filter_filters import (
 from .pulsight_internal_core_domain_tokenview_scope import (
     PulsightInternalCoreDomainTokenviewScope,
 )
+from .pulsight_internal_core_domain_trader_account_counts import (
+    PulsightInternalCoreDomainTraderAccountCounts,
+)
 from .pulsight_internal_core_domain_trader_filter import (
     PulsightInternalCoreDomainTraderFilter,
 )
@@ -799,6 +802,7 @@ __all__ = (
     "PulsightInternalCoreDomainTokenviewFilter",
     "PulsightInternalCoreDomainTokenviewFilterFilters",
     "PulsightInternalCoreDomainTokenviewScope",
+    "PulsightInternalCoreDomainTraderAccountCounts",
     "PulsightInternalCoreDomainTraderFilter",
     "PulsightInternalCoreDomainTraderFilterFilters",
     "PulsightInternalCoreDomainTraderMoneyTraitValue",

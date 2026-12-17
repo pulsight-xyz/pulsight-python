@@ -16,6 +16,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_domain_aggregator_trader_period_stats_row import (
         PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow,
     )
+    from ..models.pulsight_internal_core_domain_trader_account_counts import (
+        PulsightInternalCoreDomainTraderAccountCounts,
+    )
     from ..models.pulsight_internal_core_domain_trader_similarity import (
         PulsightInternalCoreDomainTraderSimilarity,
     )
@@ -31,6 +34,7 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesTraderTraderListItem")
 class PulsightInternalCoreUsecasesTraderTraderListItem:
     """
     Attributes:
+        account_counts (PulsightInternalCoreDomainTraderAccountCounts | Unset):
         arb_tx_ratio_1d (float | Unset):
         arb_tx_ratio_30d (float | Unset):
         arb_tx_ratio_7d (float | Unset):
@@ -293,6 +297,7 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         winrate_all_usd (float | Unset):
     """
 
+    account_counts: PulsightInternalCoreDomainTraderAccountCounts | Unset = UNSET
     arb_tx_ratio_1d: float | Unset = UNSET
     arb_tx_ratio_30d: float | Unset = UNSET
     arb_tx_ratio_7d: float | Unset = UNSET
@@ -522,6 +527,10 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        account_counts: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.account_counts, Unset):
+            account_counts = self.account_counts.to_dict()
+
         arb_tx_ratio_1d = self.arb_tx_ratio_1d
 
         arb_tx_ratio_30d = self.arb_tx_ratio_30d
@@ -987,6 +996,8 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if account_counts is not UNSET:
+            field_dict["account_counts"] = account_counts
         if arb_tx_ratio_1d is not UNSET:
             field_dict["arb_tx_ratio_1d"] = arb_tx_ratio_1d
         if arb_tx_ratio_30d is not UNSET:
@@ -1430,6 +1441,9 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         from ..models.pulsight_internal_core_domain_aggregator_trader_period_stats_row import (
             PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow,
         )
+        from ..models.pulsight_internal_core_domain_trader_account_counts import (
+            PulsightInternalCoreDomainTraderAccountCounts,
+        )
         from ..models.pulsight_internal_core_domain_trader_similarity import (
             PulsightInternalCoreDomainTraderSimilarity,
         )
@@ -1438,6 +1452,15 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         )
 
         d = dict(src_dict)
+        _account_counts = d.pop("account_counts", UNSET)
+        account_counts: PulsightInternalCoreDomainTraderAccountCounts | Unset
+        if isinstance(_account_counts, Unset):
+            account_counts = UNSET
+        else:
+            account_counts = PulsightInternalCoreDomainTraderAccountCounts.from_dict(
+                _account_counts
+            )
+
         arb_tx_ratio_1d = d.pop("arb_tx_ratio_1d", UNSET)
 
         arb_tx_ratio_30d = d.pop("arb_tx_ratio_30d", UNSET)
@@ -1938,6 +1961,7 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         winrate_all_usd = d.pop("winrate_all_usd", UNSET)
 
         pulsight_internal_core_usecases_trader_trader_list_item = cls(
+            account_counts=account_counts,
             arb_tx_ratio_1d=arb_tx_ratio_1d,
             arb_tx_ratio_30d=arb_tx_ratio_30d,
             arb_tx_ratio_7d=arb_tx_ratio_7d,
