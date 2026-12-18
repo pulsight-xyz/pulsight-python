@@ -135,6 +135,9 @@ from .pulsight_internal_core_domain_aggregator_cashback_board_page import (
 from .pulsight_internal_core_domain_aggregator_cashback_board_row import (
     PulsightInternalCoreDomainAggregatorCashbackBoardRow,
 )
+from .pulsight_internal_core_domain_aggregator_cashback_board_row_figures import (
+    PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures,
+)
 from .pulsight_internal_core_domain_aggregator_cashback_board_summary import (
     PulsightInternalCoreDomainAggregatorCashbackBoardSummary,
 )
@@ -146,6 +149,9 @@ from .pulsight_internal_core_domain_aggregator_cashback_claims_page import (
 )
 from .pulsight_internal_core_domain_aggregator_cashback_program_totals import (
     PulsightInternalCoreDomainAggregatorCashbackProgramTotals,
+)
+from .pulsight_internal_core_domain_aggregator_clause_figure import (
+    PulsightInternalCoreDomainAggregatorClauseFigure,
 )
 from .pulsight_internal_core_domain_aggregator_cohort_stat import (
     PulsightInternalCoreDomainAggregatorCohortStat,
@@ -698,10 +704,12 @@ __all__ = (
     "PulsightInternalCoreDomainAggregatorBundlerStat",
     "PulsightInternalCoreDomainAggregatorCashbackBoardPage",
     "PulsightInternalCoreDomainAggregatorCashbackBoardRow",
+    "PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures",
     "PulsightInternalCoreDomainAggregatorCashbackBoardSummary",
     "PulsightInternalCoreDomainAggregatorCashbackClaimRow",
     "PulsightInternalCoreDomainAggregatorCashbackClaimsPage",
     "PulsightInternalCoreDomainAggregatorCashbackProgramTotals",
+    "PulsightInternalCoreDomainAggregatorClauseFigure",
     "PulsightInternalCoreDomainAggregatorCohortStat",
     "PulsightInternalCoreDomainAggregatorCopyRelation",
     "PulsightInternalCoreDomainAggregatorCosts",

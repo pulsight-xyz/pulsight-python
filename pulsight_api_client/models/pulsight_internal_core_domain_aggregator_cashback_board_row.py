@@ -1,13 +1,19 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.pulsight_internal_core_domain_aggregator_cashback_board_row_figures import (
+        PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures,
+    )
+
 
 T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorCashbackBoardRow")
 
@@ -29,6 +35,10 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
             filler are excluded).
         earned_usd (int | Unset): The Usd twins are the same families on the row's USD stamps
             (micro-USD).
+        figures (PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures | Unset): Figures are the figures the
+            request's `f=` clauses compared on this
+            wallet, keyed by each clause's key as sent (`net_profit_7d`). Absent
+            without a clause on a figure; a `tags` or `label` clause has none.
         first_seen_ms (int | Unset):
         holder_reward_payouts (int | Unset):
         holder_rewards_lamports (int | Unset): HolderRewardsLamports / HolderRewardPayouts — what pump PAID this wallet
@@ -66,6 +76,7 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
     claimed_usd: int | Unset = UNSET
     earned_lamports: int | Unset = UNSET
     earned_usd: int | Unset = UNSET
+    figures: PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures | Unset = UNSET
     first_seen_ms: int | Unset = UNSET
     holder_reward_payouts: int | Unset = UNSET
     holder_rewards_lamports: int | Unset = UNSET
@@ -99,6 +110,10 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
         earned_lamports = self.earned_lamports
 
         earned_usd = self.earned_usd
+
+        figures: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.figures, Unset):
+            figures = self.figures.to_dict()
 
         first_seen_ms = self.first_seen_ms
 
@@ -151,6 +166,8 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
             field_dict["earned_lamports"] = earned_lamports
         if earned_usd is not UNSET:
             field_dict["earned_usd"] = earned_usd
+        if figures is not UNSET:
+            field_dict["figures"] = figures
         if first_seen_ms is not UNSET:
             field_dict["first_seen_ms"] = first_seen_ms
         if holder_reward_payouts is not UNSET:
@@ -186,6 +203,10 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pulsight_internal_core_domain_aggregator_cashback_board_row_figures import (
+            PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures,
+        )
+
         d = dict(src_dict)
         cashback_volume_lamports = d.pop("cashback_volume_lamports", UNSET)
 
@@ -202,6 +223,17 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
         earned_lamports = d.pop("earned_lamports", UNSET)
 
         earned_usd = d.pop("earned_usd", UNSET)
+
+        _figures = d.pop("figures", UNSET)
+        figures: PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures | Unset
+        if isinstance(_figures, Unset):
+            figures = UNSET
+        else:
+            figures = (
+                PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures.from_dict(
+                    _figures
+                )
+            )
 
         first_seen_ms = d.pop("first_seen_ms", UNSET)
 
@@ -242,6 +274,7 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
             claimed_usd=claimed_usd,
             earned_lamports=earned_lamports,
             earned_usd=earned_usd,
+            figures=figures,
             first_seen_ms=first_seen_ms,
             holder_reward_payouts=holder_reward_payouts,
             holder_rewards_lamports=holder_rewards_lamports,
