@@ -45,7 +45,9 @@ class PulsightInternalCoreDomainAggregatorMintMarket:
             omitted when the mint is unknown.
         sol_volume_lamports (int | Unset):
         sol_volume_share (float | Unset):
-        swap_count (int | Unset):
+        swap_count (int | Unset): SwapCount is every swap executed in the pool over the window, the hops
+            of routed trades and arbitrage included, so a token's markets add up to
+            more than its stats, which count trades.
         tax (PulsightInternalCoreDomainAggregatorTax | Unset):
     """
 

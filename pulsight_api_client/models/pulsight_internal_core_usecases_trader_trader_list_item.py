@@ -271,7 +271,9 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         total_costs_30d_usd (float | Unset):
         total_costs_7d (float | Unset):
         total_costs_7d_usd (float | Unset):
-        total_costs_all (float | Unset):
+        total_costs_all (float | Unset): Every fee, tip and other cost the wallet paid over its whole history.
+            Null in a list of traders, which does not read it; set when the wallet
+            is read on its own.
         total_costs_all_usd (float | Unset):
         total_profit_30d (float | Unset):
         total_profit_7d (float | Unset):

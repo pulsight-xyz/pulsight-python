@@ -28,7 +28,9 @@ class PulsightInternalCoreUsecasesTraderTraderListResult:
         next_cursor_value (float | Unset):
         offset (int | Unset):
         reference (PulsightInternalCoreUsecasesTraderTraderListItem | Unset):
-        total (int | Unset):
+        total (int | Unset): Total is how many traders the request matches in all, whatever `limit`
+            and `offset`. Absent on a page continued by cursor, and when the count
+            could not be read.
         unit (str | Unset): Unit is the currency the page was ranked, filtered and cursored in
             (sol|usd); every row carries both currencies regardless.
     """

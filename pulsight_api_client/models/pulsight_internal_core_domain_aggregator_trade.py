@@ -65,7 +65,8 @@ class PulsightInternalCoreDomainAggregatorTrade:
             token-quoted pair) — the rule that decides whether a copy can
             execute there. REST decoration; absent when the catalog does not know
             the pool.
-        qty (str | Unset):
+        qty (int | Unset): Signed raw quantity: positive when the trader gained the token, negative
+            when they gave it up. Can exceed 2^53.
         realized (PulsightInternalCoreDomainAggregatorMoney | Unset):
         route (list[PulsightInternalCoreDomainAggregatorHop] | Unset):
         signature (str | Unset):
@@ -110,7 +111,7 @@ class PulsightInternalCoreDomainAggregatorTrade:
     primary_pool: str | Unset = UNSET
     primary_pool_id: int | Unset = UNSET
     primary_pool_quote_mint: str | Unset = UNSET
-    qty: str | Unset = UNSET
+    qty: int | Unset = UNSET
     realized: PulsightInternalCoreDomainAggregatorMoney | Unset = UNSET
     route: list[PulsightInternalCoreDomainAggregatorHop] | Unset = UNSET
     signature: str | Unset = UNSET

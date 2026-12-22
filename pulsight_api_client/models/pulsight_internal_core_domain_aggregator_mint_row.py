@@ -125,8 +125,10 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         supply (str | Unset): Supply is the on-chain total supply (decimal string, raw
             smallest units); nil until the enricher has decoded the mint account.
             Populated on the list path to back the market-cap column.
-        swap_count (int | Unset): Activity counts. On the listing they count the `?hours` gate the page
-            was filtered on, off the board row's gate counters; on the detail page
+        swap_count (int | Unset): Activity counts, in trades: a wallet's buy or its sell of the token in
+            one transaction, however many pools it was routed through, arbitrage
+            left out. On the listing they count the `?hours` gate the page was
+            filtered on, off the board row's gate counters; on the detail page
             SwapCount, BuyCount and SellCount are lifetime and TraderCount is 0.
             MarketsCount is the number of pools the mint trades in. LastTradeTS is
             the mint's newest trade the row counts: on the listing, its board

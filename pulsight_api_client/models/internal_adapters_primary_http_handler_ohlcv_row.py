@@ -17,18 +17,22 @@ class InternalAdaptersPrimaryHttpHandlerOhlcvRow:
     """
     Attributes:
         base_reserve (int | Unset):
-        buy_volume_sol (int | Unset):
+        buy_volume_sol (int | Unset): The Sol volumes and depth are in lamports, their Usd twins in micro-USD.
         buy_volume_usd (int | Unset):
         close (float | Unset):
         depth_sol (int | Unset):
         depth_usd (int | Unset):
         high (float | Unset):
         low (float | Unset):
-        open_ (float | Unset):
+        open_ (float | Unset): Open, High, Low and Close are the price of one whole token in the
+            `quote` asked for.
         quote_reserve (int | Unset):
         sell_volume_sol (int | Unset):
         sell_volume_usd (int | Unset):
-        swap_count (int | Unset):
+        swap_count (int | Unset): SwapCount is every swap executed in the charted market over the bucket,
+            the hops of routed trades and arbitrage included. A token's stats count
+            trades instead, one per wallet and transaction with arbitrage left out,
+            so the candles of a busy market add up to more than they do.
         time (int | Unset):
         volume_sol (int | Unset):
         volume_usd (int | Unset):

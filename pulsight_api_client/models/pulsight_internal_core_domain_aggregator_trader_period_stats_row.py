@@ -38,6 +38,10 @@ class PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow:
         failed_cost_lamports (int | Unset): FailedCostLamports — fees burned on failed venue-mentioning txs plus
             the fees+tips of landed no-CPI arb probes. 0 when none were recorded.
         failed_cost_usd (int | Unset):
+        holder_rewards_lamports (int | Unset): HolderRewardsLamports — pump holder rewards the wallet RECEIVED in the
+            window, valued at receipt. Like the kept cashback, it is a gain
+            NetRealizedProfit adds and RealizedProfit leaves out.
+        holder_rewards_usd (int | Unset):
         loss_profit (int | Unset):
         loss_profit_usd (int | Unset):
         loss_sells (int | Unset):
@@ -101,6 +105,8 @@ class PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow:
     didnt_buy_sells: int | Unset = UNSET
     failed_cost_lamports: int | Unset = UNSET
     failed_cost_usd: int | Unset = UNSET
+    holder_rewards_lamports: int | Unset = UNSET
+    holder_rewards_usd: int | Unset = UNSET
     loss_profit: int | Unset = UNSET
     loss_profit_usd: int | Unset = UNSET
     loss_sells: int | Unset = UNSET
@@ -164,6 +170,10 @@ class PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow:
         failed_cost_lamports = self.failed_cost_lamports
 
         failed_cost_usd = self.failed_cost_usd
+
+        holder_rewards_lamports = self.holder_rewards_lamports
+
+        holder_rewards_usd = self.holder_rewards_usd
 
         loss_profit = self.loss_profit
 
@@ -264,6 +274,10 @@ class PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow:
             field_dict["failed_cost_lamports"] = failed_cost_lamports
         if failed_cost_usd is not UNSET:
             field_dict["failed_cost_usd"] = failed_cost_usd
+        if holder_rewards_lamports is not UNSET:
+            field_dict["holder_rewards_lamports"] = holder_rewards_lamports
+        if holder_rewards_usd is not UNSET:
+            field_dict["holder_rewards_usd"] = holder_rewards_usd
         if loss_profit is not UNSET:
             field_dict["loss_profit"] = loss_profit
         if loss_profit_usd is not UNSET:
@@ -366,6 +380,10 @@ class PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow:
 
         failed_cost_usd = d.pop("failed_cost_usd", UNSET)
 
+        holder_rewards_lamports = d.pop("holder_rewards_lamports", UNSET)
+
+        holder_rewards_usd = d.pop("holder_rewards_usd", UNSET)
+
         loss_profit = d.pop("loss_profit", UNSET)
 
         loss_profit_usd = d.pop("loss_profit_usd", UNSET)
@@ -450,6 +468,8 @@ class PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow:
             didnt_buy_sells=didnt_buy_sells,
             failed_cost_lamports=failed_cost_lamports,
             failed_cost_usd=failed_cost_usd,
+            holder_rewards_lamports=holder_rewards_lamports,
+            holder_rewards_usd=holder_rewards_usd,
             loss_profit=loss_profit,
             loss_profit_usd=loss_profit_usd,
             loss_sells=loss_sells,

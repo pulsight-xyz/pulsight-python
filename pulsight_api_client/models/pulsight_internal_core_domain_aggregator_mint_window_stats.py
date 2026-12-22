@@ -36,7 +36,10 @@ class PulsightInternalCoreDomainAggregatorMintWindowStats:
         sell_swap_count (int | Unset):
         sell_volume_sol (int | Unset): SOL received from sells, in lamports.
         sell_volume_usd (int | Unset):
-        swap_count (int | Unset):
+        swap_count (int | Unset): SwapCount is the window's trades: a wallet's buy or its sell of the
+            token in one transaction, however many pools it was routed through,
+            arbitrage left out. The token's markets and candles count every swap
+            executed in a pool instead, so their counts add up to more.
         tail (PulsightInternalCoreDomainAggregatorMintWindowTail | Unset):
         total_fees_sol (int | Unset): Total network fees paid trading the mint in the window, in lamports:
             tx fees (base + priority) plus MEV tips over its trades.
