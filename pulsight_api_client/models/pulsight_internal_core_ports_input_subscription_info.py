@@ -39,8 +39,12 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
             so the plan page can render the negotiated plan instead of a tier card.
         limits (PulsightInternalCorePortsInputPlanLimitsRead | Unset):
         paid_tier (PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset):
+        paid_until (str | Unset): PaidUntil is the end of the time the account paid for: a new checkout is
+            refused until 7 days before it. Days won or given on a cancelled plan extend
+            ExpiresAt, never PaidUntil. Absent when no paid time is running.
         pending_at (str | Unset): PendingAt is when the scheduled change takes effect: the end of the paid
-            period.
+            period, or of the access where days won or given on a cancelled plan
+            make it run longer.
         pending_tier (PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset):
         price_usd (float | Unset):
         provider (str | Unset):
@@ -57,6 +61,7 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
     label: str | Unset = UNSET
     limits: PulsightInternalCorePortsInputPlanLimitsRead | Unset = UNSET
     paid_tier: PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset = UNSET
+    paid_until: str | Unset = UNSET
     pending_at: str | Unset = UNSET
     pending_tier: PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset = UNSET
     price_usd: float | Unset = UNSET
@@ -85,6 +90,8 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
         paid_tier: str | Unset = UNSET
         if not isinstance(self.paid_tier, Unset):
             paid_tier = self.paid_tier.value
+
+        paid_until = self.paid_until
 
         pending_at = self.pending_at
 
@@ -125,6 +132,8 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
             field_dict["limits"] = limits
         if paid_tier is not UNSET:
             field_dict["paid_tier"] = paid_tier
+        if paid_until is not UNSET:
+            field_dict["paid_until"] = paid_until
         if pending_at is not UNSET:
             field_dict["pending_at"] = pending_at
         if pending_tier is not UNSET:
@@ -180,6 +189,8 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
                 _paid_tier
             )
 
+        paid_until = d.pop("paid_until", UNSET)
+
         pending_at = d.pop("pending_at", UNSET)
 
         _pending_tier = d.pop("pending_tier", UNSET)
@@ -221,6 +232,7 @@ class PulsightInternalCorePortsInputSubscriptionInfo:
             label=label,
             limits=limits,
             paid_tier=paid_tier,
+            paid_until=paid_until,
             pending_at=pending_at,
             pending_tier=pending_tier,
             price_usd=price_usd,

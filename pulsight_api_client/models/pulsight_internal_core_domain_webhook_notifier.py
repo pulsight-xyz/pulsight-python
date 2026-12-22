@@ -26,11 +26,17 @@ class PulsightInternalCoreDomainWebhookNotifier:
     """
     Attributes:
         created_at (str | Unset):
+        delivery_broken_at (str | Unset): DeliveryBrokenAt is set once the platform refuses the destination for
+            good: nothing is sent until the destination is edited or is_active is
+            sent as true.
+        delivery_error (str | Unset): DeliveryError says why the last delivery failed, until one succeeds.
+        delivery_failed_at (str | Unset): DeliveryFailedAt is when that delivery failed.
         filter_preset_id (str | Unset): Solana trader filter
         id (str | Unset):
         interval_hours (int | Unset):
         is_active (bool | Unset):
-        last_sent_at (str | Unset):
+        last_sent_at (str | Unset): LastSentAt is the time of the hourly run whose message was last
+            delivered; a run that matches nobody or fails to deliver leaves it.
         latest_activity_seconds (int | Unset): LatestActivitySeconds restricts delivery to traders whose most recent
             activity is within this many seconds (nil = off). Unlike the oldest-trade
             knob, it has no leaderboard-clause equivalent: the dispatch worker
@@ -47,6 +53,9 @@ class PulsightInternalCoreDomainWebhookNotifier:
     """
 
     created_at: str | Unset = UNSET
+    delivery_broken_at: str | Unset = UNSET
+    delivery_error: str | Unset = UNSET
+    delivery_failed_at: str | Unset = UNSET
     filter_preset_id: str | Unset = UNSET
     id: str | Unset = UNSET
     interval_hours: int | Unset = UNSET
@@ -65,6 +74,12 @@ class PulsightInternalCoreDomainWebhookNotifier:
 
     def to_dict(self) -> dict[str, Any]:
         created_at = self.created_at
+
+        delivery_broken_at = self.delivery_broken_at
+
+        delivery_error = self.delivery_error
+
+        delivery_failed_at = self.delivery_failed_at
 
         filter_preset_id = self.filter_preset_id
 
@@ -103,6 +118,12 @@ class PulsightInternalCoreDomainWebhookNotifier:
         field_dict.update({})
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if delivery_broken_at is not UNSET:
+            field_dict["delivery_broken_at"] = delivery_broken_at
+        if delivery_error is not UNSET:
+            field_dict["delivery_error"] = delivery_error
+        if delivery_failed_at is not UNSET:
+            field_dict["delivery_failed_at"] = delivery_failed_at
         if filter_preset_id is not UNSET:
             field_dict["filter_preset_id"] = filter_preset_id
         if id is not UNSET:
@@ -142,6 +163,12 @@ class PulsightInternalCoreDomainWebhookNotifier:
 
         d = dict(src_dict)
         created_at = d.pop("created_at", UNSET)
+
+        delivery_broken_at = d.pop("delivery_broken_at", UNSET)
+
+        delivery_error = d.pop("delivery_error", UNSET)
+
+        delivery_failed_at = d.pop("delivery_failed_at", UNSET)
 
         filter_preset_id = d.pop("filter_preset_id", UNSET)
 
@@ -187,6 +214,9 @@ class PulsightInternalCoreDomainWebhookNotifier:
 
         pulsight_internal_core_domain_webhook_notifier = cls(
             created_at=created_at,
+            delivery_broken_at=delivery_broken_at,
+            delivery_error=delivery_error,
+            delivery_failed_at=delivery_failed_at,
             filter_preset_id=filter_preset_id,
             id=id,
             interval_hours=interval_hours,
