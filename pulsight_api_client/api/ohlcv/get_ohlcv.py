@@ -137,7 +137,7 @@ def sync_detailed(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
 
     Args:
         mint (str):
@@ -197,7 +197,7 @@ def sync(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
 
     Args:
         mint (str):
@@ -251,7 +251,7 @@ async def asyncio_detailed(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
 
     Args:
         mint (str):
@@ -309,7 +309,7 @@ async def asyncio(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
 
     Args:
         mint (str):

@@ -170,7 +170,8 @@ def sync_detailed(
     arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
     count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
     seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent.
+    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
+    https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):
@@ -270,7 +271,8 @@ def sync(
     arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
     count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
     seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent.
+    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
+    https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):
@@ -364,7 +366,8 @@ async def asyncio_detailed(
     arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
     count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
     seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent.
+    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
+    https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):
@@ -462,7 +465,8 @@ async def asyncio(
     arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
     count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
     seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent.
+    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
+    https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):
