@@ -143,10 +143,10 @@ class PulsightInternalCoreDomainAggregatorMintRow:
             supply (0..100), off the mint's holder-stats plane — the figure the
             listing's Distribution column leads with. nil until the plane has
             folded the mint's holders.
-        top_dex (str | Unset): TopDex is the venue slug the token actually trades on: on the listing
-            the mint's dominant pool's venue, on the detail page its graduation
-            target or else its launchpad. Same vocabulary as `?dex=`; look up the
-            display label via DEX_LABEL. nil when unknown.
+        top_dex (str | Unset): TopDex is the slug of the DEX the token mostly trades on: that of its
+            busiest pool by volume, or, once the token has graduated, that of the pool
+            it graduated to for as long as its closed launch curve is the busiest.
+            Same vocabulary as `?dex=`. Absent when unknown.
         total_fees_sol (int | Unset): TotalFeesSol — LIFETIME network fees paid trading the mint, in
             lamports: tx fees (base + priority) plus MEV tips over its trades.
             Unlike the listing's counts above it is NOT hours-window-bound. nil

@@ -52,6 +52,8 @@ class Arb:
     notional: Money
     priced: bool
     pools: int
+    program: Optional[str] = absent_or_null()
+    compute_units: Optional[int] = absent()
 
 
 @dataclass

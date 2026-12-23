@@ -137,7 +137,8 @@ def sync_detailed(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool
+    whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 
     Args:
         mint (str):
@@ -197,7 +198,8 @@ def sync(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool
+    whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 
     Args:
         mint (str):
@@ -251,7 +253,8 @@ async def asyncio_detailed(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool
+    whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 
     Args:
         mint (str):
@@ -309,7 +312,8 @@ async def asyncio(
     """List OHLCV Candles
 
      Returns OHLCV buckets for a mint at the given timeframe within `[from, to)`. Both time params are
-    optional; omitting them returns the last ~500 candles. Candles go back 90 days.
+    optional; omitting them returns the last ~500 candles. Candles go back 90 days. A trade in a pool
+    whose liquidity is gone (under 0.01 SOL left) is in no candle: nobody could trade at its price.
 
     Args:
         mint (str):

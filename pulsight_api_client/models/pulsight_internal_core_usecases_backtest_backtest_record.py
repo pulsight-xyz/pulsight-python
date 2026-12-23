@@ -54,6 +54,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         per_pool (bool | Unset):
         progress_note (str | Unset):
         progress_pct (int | Unset):
+        restarts (int | Unset): Restarts is how many times the run started over from the beginning by
+            itself, at no extra credits, after an interruption on our side. Absent when
+            it never did.
         scope (PulsightInternalCoreUsecasesBacktestTokenScope | Unset):
         started_at (str | Unset):
         starting_balance_sol (float | Unset):
@@ -81,6 +84,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
     per_pool: bool | Unset = UNSET
     progress_note: str | Unset = UNSET
     progress_pct: int | Unset = UNSET
+    restarts: int | Unset = UNSET
     scope: PulsightInternalCoreUsecasesBacktestTokenScope | Unset = UNSET
     started_at: str | Unset = UNSET
     starting_balance_sol: float | Unset = UNSET
@@ -121,6 +125,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         progress_note = self.progress_note
 
         progress_pct = self.progress_pct
+
+        restarts = self.restarts
 
         scope: dict[str, Any] | Unset = UNSET
         if not isinstance(self.scope, Unset):
@@ -187,6 +193,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
             field_dict["progress_note"] = progress_note
         if progress_pct is not UNSET:
             field_dict["progress_pct"] = progress_pct
+        if restarts is not UNSET:
+            field_dict["restarts"] = restarts
         if scope is not UNSET:
             field_dict["scope"] = scope
         if started_at is not UNSET:
@@ -265,6 +273,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
 
         progress_pct = d.pop("progress_pct", UNSET)
 
+        restarts = d.pop("restarts", UNSET)
+
         _scope = d.pop("scope", UNSET)
         scope: PulsightInternalCoreUsecasesBacktestTokenScope | Unset
         if isinstance(_scope, Unset):
@@ -339,6 +349,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
             per_pool=per_pool,
             progress_note=progress_note,
             progress_pct=progress_pct,
+            restarts=restarts,
             scope=scope,
             started_at=started_at,
             starting_balance_sol=starting_balance_sol,

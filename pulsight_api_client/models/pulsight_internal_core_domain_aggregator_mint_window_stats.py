@@ -32,7 +32,9 @@ class PulsightInternalCoreDomainAggregatorMintWindowStats:
             elsewhere and when the window has no priced leg.
         pool_sol (int | Unset): The reference pool's latest quote-side depth, in lamports.
         pool_usd (int | Unset):
-        price_change_pct (float | Unset): (close - open) / open × 100 over the window.
+        price_change_pct (float | Unset): (close - open) / open × 100 over the window, from trades in pools that
+            still have liquidity. null without both prices, for a token whose
+            liquidity is gone, and on the token listing for any token without a price.
         sell_swap_count (int | Unset):
         sell_volume_sol (int | Unset): SOL received from sells, in lamports.
         sell_volume_usd (int | Unset):
