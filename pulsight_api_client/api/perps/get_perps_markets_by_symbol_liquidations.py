@@ -29,6 +29,7 @@ def _get_kwargs(
     *,
     venue: GetPerpsMarketsBySymbolLiquidationsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolLiquidationsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolLiquidationsScope
     | Unset = GetPerpsMarketsBySymbolLiquidationsScope.ALL,
@@ -50,6 +51,8 @@ def _get_kwargs(
         json_side = side.value
 
     params["side"] = json_side
+
+    params["trader"] = trader
 
     params["min_usd"] = min_usd
 
@@ -146,6 +149,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolLiquidationsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolLiquidationsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolLiquidationsScope
     | Unset = GetPerpsMarketsBySymbolLiquidationsScope.ALL,
@@ -165,6 +169,7 @@ def sync_detailed(
         symbol (str):
         venue (GetPerpsMarketsBySymbolLiquidationsVenue | Unset):
         side (GetPerpsMarketsBySymbolLiquidationsSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolLiquidationsScope | Unset):  Default:
             GetPerpsMarketsBySymbolLiquidationsScope.ALL.
@@ -184,6 +189,7 @@ def sync_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
         min_usd=min_usd,
         scope=scope,
         tracked_only=tracked_only,
@@ -204,6 +210,7 @@ def sync(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolLiquidationsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolLiquidationsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolLiquidationsScope
     | Unset = GetPerpsMarketsBySymbolLiquidationsScope.ALL,
@@ -224,6 +231,7 @@ def sync(
         symbol (str):
         venue (GetPerpsMarketsBySymbolLiquidationsVenue | Unset):
         side (GetPerpsMarketsBySymbolLiquidationsSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolLiquidationsScope | Unset):  Default:
             GetPerpsMarketsBySymbolLiquidationsScope.ALL.
@@ -244,6 +252,7 @@ def sync(
         client=client,
         venue=venue,
         side=side,
+        trader=trader,
         min_usd=min_usd,
         scope=scope,
         tracked_only=tracked_only,
@@ -258,6 +267,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolLiquidationsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolLiquidationsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolLiquidationsScope
     | Unset = GetPerpsMarketsBySymbolLiquidationsScope.ALL,
@@ -277,6 +287,7 @@ async def asyncio_detailed(
         symbol (str):
         venue (GetPerpsMarketsBySymbolLiquidationsVenue | Unset):
         side (GetPerpsMarketsBySymbolLiquidationsSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolLiquidationsScope | Unset):  Default:
             GetPerpsMarketsBySymbolLiquidationsScope.ALL.
@@ -296,6 +307,7 @@ async def asyncio_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
         min_usd=min_usd,
         scope=scope,
         tracked_only=tracked_only,
@@ -314,6 +326,7 @@ async def asyncio(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolLiquidationsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolLiquidationsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolLiquidationsScope
     | Unset = GetPerpsMarketsBySymbolLiquidationsScope.ALL,
@@ -334,6 +347,7 @@ async def asyncio(
         symbol (str):
         venue (GetPerpsMarketsBySymbolLiquidationsVenue | Unset):
         side (GetPerpsMarketsBySymbolLiquidationsSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolLiquidationsScope | Unset):  Default:
             GetPerpsMarketsBySymbolLiquidationsScope.ALL.
@@ -355,6 +369,7 @@ async def asyncio(
             client=client,
             venue=venue,
             side=side,
+            trader=trader,
             min_usd=min_usd,
             scope=scope,
             tracked_only=tracked_only,

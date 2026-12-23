@@ -5,6 +5,9 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.get_perps_traders_extra_periods_item import (
+    GetPerpsTradersExtraPeriodsItem,
+)
 from ...models.get_perps_traders_order import GetPerpsTradersOrder
 from ...models.get_perps_traders_period import GetPerpsTradersPeriod
 from ...models.get_perps_traders_scope import GetPerpsTradersScope
@@ -25,6 +28,7 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     period: GetPerpsTradersPeriod | Unset = GetPerpsTradersPeriod.VALUE_1,
+    extra_periods: list[GetPerpsTradersExtraPeriodsItem] | Unset = UNSET,
     venue: GetPerpsTradersVenue | Unset = UNSET,
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
@@ -83,6 +87,15 @@ def _get_kwargs(
         json_period = period.value
 
     params["period"] = json_period
+
+    json_extra_periods: list[str] | Unset = UNSET
+    if not isinstance(extra_periods, Unset):
+        json_extra_periods = []
+        for extra_periods_item_data in extra_periods:
+            extra_periods_item = extra_periods_item_data.value
+            json_extra_periods.append(extra_periods_item)
+
+    params["extra_periods"] = json_extra_periods
 
     json_venue: str | Unset = UNSET
     if not isinstance(venue, Unset):
@@ -283,6 +296,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     period: GetPerpsTradersPeriod | Unset = GetPerpsTradersPeriod.VALUE_1,
+    extra_periods: list[GetPerpsTradersExtraPeriodsItem] | Unset = UNSET,
     venue: GetPerpsTradersVenue | Unset = UNSET,
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
@@ -345,6 +359,7 @@ def sync_detailed(
 
     Args:
         period (GetPerpsTradersPeriod | Unset):  Default: GetPerpsTradersPeriod.VALUE_1.
+        extra_periods (list[GetPerpsTradersExtraPeriodsItem] | Unset):
         venue (GetPerpsTradersVenue | Unset):
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
@@ -405,6 +420,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         period=period,
+        extra_periods=extra_periods,
         venue=venue,
         unit=unit,
         scope=scope,
@@ -467,6 +483,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     period: GetPerpsTradersPeriod | Unset = GetPerpsTradersPeriod.VALUE_1,
+    extra_periods: list[GetPerpsTradersExtraPeriodsItem] | Unset = UNSET,
     venue: GetPerpsTradersVenue | Unset = UNSET,
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
@@ -530,6 +547,7 @@ def sync(
 
     Args:
         period (GetPerpsTradersPeriod | Unset):  Default: GetPerpsTradersPeriod.VALUE_1.
+        extra_periods (list[GetPerpsTradersExtraPeriodsItem] | Unset):
         venue (GetPerpsTradersVenue | Unset):
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
@@ -591,6 +609,7 @@ def sync(
     return sync_detailed(
         client=client,
         period=period,
+        extra_periods=extra_periods,
         venue=venue,
         unit=unit,
         scope=scope,
@@ -647,6 +666,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     period: GetPerpsTradersPeriod | Unset = GetPerpsTradersPeriod.VALUE_1,
+    extra_periods: list[GetPerpsTradersExtraPeriodsItem] | Unset = UNSET,
     venue: GetPerpsTradersVenue | Unset = UNSET,
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
@@ -709,6 +729,7 @@ async def asyncio_detailed(
 
     Args:
         period (GetPerpsTradersPeriod | Unset):  Default: GetPerpsTradersPeriod.VALUE_1.
+        extra_periods (list[GetPerpsTradersExtraPeriodsItem] | Unset):
         venue (GetPerpsTradersVenue | Unset):
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
@@ -769,6 +790,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         period=period,
+        extra_periods=extra_periods,
         venue=venue,
         unit=unit,
         scope=scope,
@@ -829,6 +851,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     period: GetPerpsTradersPeriod | Unset = GetPerpsTradersPeriod.VALUE_1,
+    extra_periods: list[GetPerpsTradersExtraPeriodsItem] | Unset = UNSET,
     venue: GetPerpsTradersVenue | Unset = UNSET,
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
@@ -892,6 +915,7 @@ async def asyncio(
 
     Args:
         period (GetPerpsTradersPeriod | Unset):  Default: GetPerpsTradersPeriod.VALUE_1.
+        extra_periods (list[GetPerpsTradersExtraPeriodsItem] | Unset):
         venue (GetPerpsTradersVenue | Unset):
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
@@ -954,6 +978,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             period=period,
+            extra_periods=extra_periods,
             venue=venue,
             unit=unit,
             scope=scope,

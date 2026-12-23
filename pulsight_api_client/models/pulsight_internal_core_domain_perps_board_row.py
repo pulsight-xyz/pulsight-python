@@ -19,6 +19,9 @@ from ..models.pulsight_internal_core_domain_perps_venue import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.pulsight_internal_core_domain_perps_figures import (
+        PulsightInternalCoreDomainPerpsFigures,
+    )
     from ..models.pulsight_internal_core_domain_perps_held import (
         PulsightInternalCoreDomainPerpsHeld,
     )
@@ -44,9 +47,14 @@ class PulsightInternalCoreDomainPerpsBoardRow:
         best (None | PulsightInternalCoreDomainPerpsMoney | Unset):
         cancels (int | Unset):
         closed (int | Unset):
+        daily_net (list[PulsightInternalCoreDomainPerpsMoney] | Unset): The net PnL of each of the last seven UTC days,
+            today last.
         drawdown (PulsightInternalCoreDomainPerpsMoney | Unset):
         drawdown_share (float | None | Unset):
         expiries (int | Unset):
+        extra_periods (list[PulsightInternalCoreDomainPerpsFigures] | Unset): The same figures over the other periods
+            asked for, the shortest first. A period
+            without a trade is left out.
         fees (PulsightInternalCoreDomainPerpsMoney | Unset):
         fills (int | Unset):
         funding (PulsightInternalCoreDomainPerpsMoney | Unset):
@@ -71,8 +79,9 @@ class PulsightInternalCoreDomainPerpsBoardRow:
         orders (int | Unset):
         peak_leverage (float | None | Unset):
         period (PulsightInternalCoreDomainPerpsPeriod | Unset):
-        positions (list[PulsightInternalCoreDomainPerpsHeldPosition] | Unset): The largest positions open now, up to
-            four.
+        positions (list[PulsightInternalCoreDomainPerpsHeldPosition] | Unset): Up to four positions open now, the
+            largest first. Those on the market and the side asked
+            for come before the others.
         profit (PulsightInternalCoreDomainPerpsMoney | Unset):
         profit_factor (float | None | Unset):
         profit_factor_sol (float | None | Unset):
@@ -101,9 +110,11 @@ class PulsightInternalCoreDomainPerpsBoardRow:
     best: None | PulsightInternalCoreDomainPerpsMoney | Unset = UNSET
     cancels: int | Unset = UNSET
     closed: int | Unset = UNSET
+    daily_net: list[PulsightInternalCoreDomainPerpsMoney] | Unset = UNSET
     drawdown: PulsightInternalCoreDomainPerpsMoney | Unset = UNSET
     drawdown_share: float | None | Unset = UNSET
     expiries: int | Unset = UNSET
+    extra_periods: list[PulsightInternalCoreDomainPerpsFigures] | Unset = UNSET
     fees: PulsightInternalCoreDomainPerpsMoney | Unset = UNSET
     fills: int | Unset = UNSET
     funding: PulsightInternalCoreDomainPerpsMoney | Unset = UNSET
@@ -173,6 +184,13 @@ class PulsightInternalCoreDomainPerpsBoardRow:
 
         closed = self.closed
 
+        daily_net: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.daily_net, Unset):
+            daily_net = []
+            for daily_net_item_data in self.daily_net:
+                daily_net_item = daily_net_item_data.to_dict()
+                daily_net.append(daily_net_item)
+
         drawdown: dict[str, Any] | Unset = UNSET
         if not isinstance(self.drawdown, Unset):
             drawdown = self.drawdown.to_dict()
@@ -184,6 +202,13 @@ class PulsightInternalCoreDomainPerpsBoardRow:
             drawdown_share = self.drawdown_share
 
         expiries = self.expiries
+
+        extra_periods: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.extra_periods, Unset):
+            extra_periods = []
+            for extra_periods_item_data in self.extra_periods:
+                extra_periods_item = extra_periods_item_data.to_dict()
+                extra_periods.append(extra_periods_item)
 
         fees: dict[str, Any] | Unset = UNSET
         if not isinstance(self.fees, Unset):
@@ -370,12 +395,16 @@ class PulsightInternalCoreDomainPerpsBoardRow:
             field_dict["cancels"] = cancels
         if closed is not UNSET:
             field_dict["closed"] = closed
+        if daily_net is not UNSET:
+            field_dict["daily_net"] = daily_net
         if drawdown is not UNSET:
             field_dict["drawdown"] = drawdown
         if drawdown_share is not UNSET:
             field_dict["drawdown_share"] = drawdown_share
         if expiries is not UNSET:
             field_dict["expiries"] = expiries
+        if extra_periods is not UNSET:
+            field_dict["extra_periods"] = extra_periods
         if fees is not UNSET:
             field_dict["fees"] = fees
         if fills is not UNSET:
@@ -471,6 +500,9 @@ class PulsightInternalCoreDomainPerpsBoardRow:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pulsight_internal_core_domain_perps_figures import (
+            PulsightInternalCoreDomainPerpsFigures,
+        )
         from ..models.pulsight_internal_core_domain_perps_held import (
             PulsightInternalCoreDomainPerpsHeld,
         )
@@ -510,6 +542,17 @@ class PulsightInternalCoreDomainPerpsBoardRow:
 
         closed = d.pop("closed", UNSET)
 
+        _daily_net = d.pop("daily_net", UNSET)
+        daily_net: list[PulsightInternalCoreDomainPerpsMoney] | Unset = UNSET
+        if _daily_net is not UNSET:
+            daily_net = []
+            for daily_net_item_data in _daily_net:
+                daily_net_item = PulsightInternalCoreDomainPerpsMoney.from_dict(
+                    daily_net_item_data
+                )
+
+                daily_net.append(daily_net_item)
+
         _drawdown = d.pop("drawdown", UNSET)
         drawdown: PulsightInternalCoreDomainPerpsMoney | Unset
         if isinstance(_drawdown, Unset):
@@ -527,6 +570,17 @@ class PulsightInternalCoreDomainPerpsBoardRow:
         drawdown_share = _parse_drawdown_share(d.pop("drawdown_share", UNSET))
 
         expiries = d.pop("expiries", UNSET)
+
+        _extra_periods = d.pop("extra_periods", UNSET)
+        extra_periods: list[PulsightInternalCoreDomainPerpsFigures] | Unset = UNSET
+        if _extra_periods is not UNSET:
+            extra_periods = []
+            for extra_periods_item_data in _extra_periods:
+                extra_periods_item = PulsightInternalCoreDomainPerpsFigures.from_dict(
+                    extra_periods_item_data
+                )
+
+                extra_periods.append(extra_periods_item)
 
         _fees = d.pop("fees", UNSET)
         fees: PulsightInternalCoreDomainPerpsMoney | Unset
@@ -805,9 +859,11 @@ class PulsightInternalCoreDomainPerpsBoardRow:
             best=best,
             cancels=cancels,
             closed=closed,
+            daily_net=daily_net,
             drawdown=drawdown,
             drawdown_share=drawdown_share,
             expiries=expiries,
+            extra_periods=extra_periods,
             fees=fees,
             fills=fills,
             funding=funding,

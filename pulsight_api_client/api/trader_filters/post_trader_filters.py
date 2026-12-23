@@ -106,7 +106,8 @@ def sync_detailed(
 ]:
     """Create Trader Filter
 
-     Creates a trader filter preset.
+     Creates a trader filter preset for one of the two traders boards. Each has its own default preset
+    and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):
@@ -141,7 +142,8 @@ def sync(
 ):
     """Create Trader Filter
 
-     Creates a trader filter preset.
+     Creates a trader filter preset for one of the two traders boards. Each has its own default preset
+    and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):
@@ -170,7 +172,8 @@ async def asyncio_detailed(
 ]:
     """Create Trader Filter
 
-     Creates a trader filter preset.
+     Creates a trader filter preset for one of the two traders boards. Each has its own default preset
+    and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):
@@ -203,7 +206,8 @@ async def asyncio(
 ):
     """Create Trader Filter
 
-     Creates a trader filter preset.
+     Creates a trader filter preset for one of the two traders boards. Each has its own default preset
+    and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):

@@ -7,6 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.pulsight_internal_core_ports_input_filter_create_request_scope import (
+    PulsightInternalCorePortsInputFilterCreateRequestScope,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PulsightInternalCorePortsInputFilterCreateRequest")
@@ -19,11 +22,14 @@ class PulsightInternalCorePortsInputFilterCreateRequest:
         filters (list[int] | Unset):
         is_default (bool | Unset):
         name (str | Unset):
+        scope (PulsightInternalCorePortsInputFilterCreateRequestScope | Unset): The traders board the preset is for:
+            `spot`, when absent, or `perps`.
     """
 
     filters: list[int] | Unset = UNSET
     is_default: bool | Unset = UNSET
     name: str | Unset = UNSET
+    scope: PulsightInternalCorePortsInputFilterCreateRequestScope | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +41,10 @@ class PulsightInternalCorePortsInputFilterCreateRequest:
 
         name = self.name
 
+        scope: str | Unset = UNSET
+        if not isinstance(self.scope, Unset):
+            scope = self.scope.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -44,6 +54,8 @@ class PulsightInternalCorePortsInputFilterCreateRequest:
             field_dict["is_default"] = is_default
         if name is not UNSET:
             field_dict["name"] = name
+        if scope is not UNSET:
+            field_dict["scope"] = scope
 
         return field_dict
 
@@ -56,10 +68,18 @@ class PulsightInternalCorePortsInputFilterCreateRequest:
 
         name = d.pop("name", UNSET)
 
+        _scope = d.pop("scope", UNSET)
+        scope: PulsightInternalCorePortsInputFilterCreateRequestScope | Unset
+        if isinstance(_scope, Unset):
+            scope = UNSET
+        else:
+            scope = PulsightInternalCorePortsInputFilterCreateRequestScope(_scope)
+
         pulsight_internal_core_ports_input_filter_create_request = cls(
             filters=filters,
             is_default=is_default,
             name=name,
+            scope=scope,
         )
 
         pulsight_internal_core_ports_input_filter_create_request.additional_properties = d

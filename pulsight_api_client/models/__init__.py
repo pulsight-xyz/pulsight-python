@@ -49,10 +49,14 @@ from .get_perps_markets_by_symbol_liquidations_side import (
 from .get_perps_markets_by_symbol_liquidations_venue import (
     GetPerpsMarketsBySymbolLiquidationsVenue,
 )
+from .get_perps_markets_by_symbol_orders_scope import GetPerpsMarketsBySymbolOrdersScope
 from .get_perps_markets_by_symbol_orders_side import GetPerpsMarketsBySymbolOrdersSide
 from .get_perps_markets_by_symbol_orders_venue import GetPerpsMarketsBySymbolOrdersVenue
 from .get_perps_markets_by_symbol_positions_order import (
     GetPerpsMarketsBySymbolPositionsOrder,
+)
+from .get_perps_markets_by_symbol_positions_scope import (
+    GetPerpsMarketsBySymbolPositionsScope,
 )
 from .get_perps_markets_by_symbol_positions_side import (
     GetPerpsMarketsBySymbolPositionsSide,
@@ -107,6 +111,7 @@ from .get_perps_traders_by_wallet_pnl_venue import GetPerpsTradersByWalletPnlVen
 from .get_perps_traders_by_wallet_positions_venue import (
     GetPerpsTradersByWalletPositionsVenue,
 )
+from .get_perps_traders_extra_periods_item import GetPerpsTradersExtraPeriodsItem
 from .get_perps_traders_order import GetPerpsTradersOrder
 from .get_perps_traders_period import GetPerpsTradersPeriod
 from .get_perps_traders_scope import GetPerpsTradersScope
@@ -116,6 +121,7 @@ from .get_perps_traders_tag_item import GetPerpsTradersTagItem
 from .get_perps_traders_unit import GetPerpsTradersUnit
 from .get_perps_traders_venue import GetPerpsTradersVenue
 from .get_token_filters_scope import GetTokenFiltersScope
+from .get_trader_filters_scope import GetTraderFiltersScope
 from .get_traders_by_wallet_address_pnl_series_window import (
     GetTradersByWalletAddressPnlSeriesWindow,
 )
@@ -782,6 +788,9 @@ from .pulsight_internal_core_domain_trader_filter_filters import (
 from .pulsight_internal_core_domain_trader_money_trait_value import (
     PulsightInternalCoreDomainTraderMoneyTraitValue,
 )
+from .pulsight_internal_core_domain_trader_scope import (
+    PulsightInternalCoreDomainTraderScope,
+)
 from .pulsight_internal_core_domain_trader_similarity import (
     PulsightInternalCoreDomainTraderSimilarity,
 )
@@ -829,6 +838,9 @@ from .pulsight_internal_core_ports_input_datastream_usage_mode import (
 )
 from .pulsight_internal_core_ports_input_filter_create_request import (
     PulsightInternalCorePortsInputFilterCreateRequest,
+)
+from .pulsight_internal_core_ports_input_filter_create_request_scope import (
+    PulsightInternalCorePortsInputFilterCreateRequestScope,
 )
 from .pulsight_internal_core_ports_input_filter_update_request import (
     PulsightInternalCorePortsInputFilterUpdateRequest,
@@ -993,9 +1005,11 @@ __all__ = (
     "GetPerpsMarketsBySymbolLiquidationsScope",
     "GetPerpsMarketsBySymbolLiquidationsSide",
     "GetPerpsMarketsBySymbolLiquidationsVenue",
+    "GetPerpsMarketsBySymbolOrdersScope",
     "GetPerpsMarketsBySymbolOrdersSide",
     "GetPerpsMarketsBySymbolOrdersVenue",
     "GetPerpsMarketsBySymbolPositionsOrder",
+    "GetPerpsMarketsBySymbolPositionsScope",
     "GetPerpsMarketsBySymbolPositionsSide",
     "GetPerpsMarketsBySymbolPositionsSort",
     "GetPerpsMarketsBySymbolPositionsVenue",
@@ -1025,6 +1039,7 @@ __all__ = (
     "GetPerpsTradersByWalletPnlPeriod",
     "GetPerpsTradersByWalletPnlVenue",
     "GetPerpsTradersByWalletPositionsVenue",
+    "GetPerpsTradersExtraPeriodsItem",
     "GetPerpsTradersOrder",
     "GetPerpsTradersPeriod",
     "GetPerpsTradersScope",
@@ -1034,6 +1049,7 @@ __all__ = (
     "GetPerpsTradersUnit",
     "GetPerpsTradersVenue",
     "GetTokenFiltersScope",
+    "GetTraderFiltersScope",
     "GetTradersByWalletAddressPnlSeriesWindow",
     "GetTradersSortBy",
     "GetTradersWindow",
@@ -1258,6 +1274,7 @@ __all__ = (
     "PulsightInternalCoreDomainTraderFilter",
     "PulsightInternalCoreDomainTraderFilterFilters",
     "PulsightInternalCoreDomainTraderMoneyTraitValue",
+    "PulsightInternalCoreDomainTraderScope",
     "PulsightInternalCoreDomainTraderSimilarity",
     "PulsightInternalCoreDomainTraderSimilarityLabel",
     "PulsightInternalCoreDomainTraderTagsTrait",
@@ -1274,6 +1291,7 @@ __all__ = (
     "PulsightInternalCorePortsInputDatastreamUsage",
     "PulsightInternalCorePortsInputDatastreamUsageMode",
     "PulsightInternalCorePortsInputFilterCreateRequest",
+    "PulsightInternalCorePortsInputFilterCreateRequestScope",
     "PulsightInternalCorePortsInputFilterUpdateRequest",
     "PulsightInternalCorePortsInputPlanLimitsRead",
     "PulsightInternalCorePortsInputStrategyValidation",

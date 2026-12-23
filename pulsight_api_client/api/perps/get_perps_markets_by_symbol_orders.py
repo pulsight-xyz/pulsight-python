@@ -6,6 +6,9 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.get_perps_markets_by_symbol_orders_scope import (
+    GetPerpsMarketsBySymbolOrdersScope,
+)
 from ...models.get_perps_markets_by_symbol_orders_side import (
     GetPerpsMarketsBySymbolOrdersSide,
 )
@@ -26,6 +29,10 @@ def _get_kwargs(
     *,
     venue: GetPerpsMarketsBySymbolOrdersVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolOrdersSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolOrdersScope
+    | Unset = GetPerpsMarketsBySymbolOrdersScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     before: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> dict[str, Any]:
@@ -43,6 +50,16 @@ def _get_kwargs(
         json_side = side.value
 
     params["side"] = json_side
+
+    params["trader"] = trader
+
+    json_scope: str | Unset = UNSET
+    if not isinstance(scope, Unset):
+        json_scope = scope.value
+
+    params["scope"] = json_scope
+
+    params["tracked_only"] = tracked_only
 
     params["before"] = before
 
@@ -81,6 +98,13 @@ def _parse_response(
         )
 
         return response_400
+
+    if response.status_code == 401:
+        response_401 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
+            response.json()
+        )
+
+        return response_401
 
     if response.status_code == 404:
         response_404 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
@@ -122,6 +146,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolOrdersVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolOrdersSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolOrdersScope
+    | Unset = GetPerpsMarketsBySymbolOrdersScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     before: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> Response[
@@ -132,13 +160,18 @@ def sync_detailed(
 
      The orders placed on a market over the last 90 days, the last placed first, each with what became of
     it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than
-    1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is
+    1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets:
+    the list is then every order of these wallets. Page by passing `next_before` as `before` until it is
     null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolOrdersVenue | Unset):
         side (GetPerpsMarketsBySymbolOrdersSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolOrdersScope | Unset):  Default:
+            GetPerpsMarketsBySymbolOrdersScope.ALL.
+        tracked_only (bool | Unset):
         before (int | Unset):
         limit (int | Unset):  Default: 50.
 
@@ -154,6 +187,9 @@ def sync_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
+        scope=scope,
+        tracked_only=tracked_only,
         before=before,
         limit=limit,
     )
@@ -171,6 +207,10 @@ def sync(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolOrdersVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolOrdersSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolOrdersScope
+    | Unset = GetPerpsMarketsBySymbolOrdersScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     before: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> (
@@ -182,13 +222,18 @@ def sync(
 
      The orders placed on a market over the last 90 days, the last placed first, each with what became of
     it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than
-    1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is
+    1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets:
+    the list is then every order of these wallets. Page by passing `next_before` as `before` until it is
     null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolOrdersVenue | Unset):
         side (GetPerpsMarketsBySymbolOrdersSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolOrdersScope | Unset):  Default:
+            GetPerpsMarketsBySymbolOrdersScope.ALL.
+        tracked_only (bool | Unset):
         before (int | Unset):
         limit (int | Unset):  Default: 50.
 
@@ -205,6 +250,9 @@ def sync(
         client=client,
         venue=venue,
         side=side,
+        trader=trader,
+        scope=scope,
+        tracked_only=tracked_only,
         before=before,
         limit=limit,
     ).parsed
@@ -216,6 +264,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolOrdersVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolOrdersSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolOrdersScope
+    | Unset = GetPerpsMarketsBySymbolOrdersScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     before: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> Response[
@@ -226,13 +278,18 @@ async def asyncio_detailed(
 
      The orders placed on a market over the last 90 days, the last placed first, each with what became of
     it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than
-    1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is
+    1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets:
+    the list is then every order of these wallets. Page by passing `next_before` as `before` until it is
     null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolOrdersVenue | Unset):
         side (GetPerpsMarketsBySymbolOrdersSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolOrdersScope | Unset):  Default:
+            GetPerpsMarketsBySymbolOrdersScope.ALL.
+        tracked_only (bool | Unset):
         before (int | Unset):
         limit (int | Unset):  Default: 50.
 
@@ -248,6 +305,9 @@ async def asyncio_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
+        scope=scope,
+        tracked_only=tracked_only,
         before=before,
         limit=limit,
     )
@@ -263,6 +323,10 @@ async def asyncio(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolOrdersVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolOrdersSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolOrdersScope
+    | Unset = GetPerpsMarketsBySymbolOrdersScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     before: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> (
@@ -274,13 +338,18 @@ async def asyncio(
 
      The orders placed on a market over the last 90 days, the last placed first, each with what became of
     it. Orders that never wait (market, immediate or cancel), market makers, and accounts with more than
-    1,000 orders or trades a day are left out. Page by passing `next_before` as `before` until it is
+    1,000 orders or trades a day are left out, unless `trader` or `tracked_only` names their wallets:
+    the list is then every order of these wallets. Page by passing `next_before` as `before` until it is
     null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolOrdersVenue | Unset):
         side (GetPerpsMarketsBySymbolOrdersSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolOrdersScope | Unset):  Default:
+            GetPerpsMarketsBySymbolOrdersScope.ALL.
+        tracked_only (bool | Unset):
         before (int | Unset):
         limit (int | Unset):  Default: 50.
 
@@ -298,6 +367,9 @@ async def asyncio(
             client=client,
             venue=venue,
             side=side,
+            trader=trader,
+            scope=scope,
+            tracked_only=tracked_only,
             before=before,
             limit=limit,
         )

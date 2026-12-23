@@ -5,20 +5,35 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.get_trader_filters_scope import GetTraderFiltersScope
 from ...models.internal_adapters_primary_http_handler_error_response import (
     InternalAdaptersPrimaryHttpHandlerErrorResponse,
 )
 from ...models.pulsight_internal_core_domain_trader_filter import (
     PulsightInternalCoreDomainTraderFilter,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
-def _get_kwargs() -> dict[str, Any]:
+def _get_kwargs(
+    *,
+    scope: GetTraderFiltersScope | Unset = GetTraderFiltersScope.SPOT,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    json_scope: str | Unset = UNSET
+    if not isinstance(scope, Unset):
+        json_scope = scope.value
+
+    params["scope"] = json_scope
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/api/trader-filters/",
+        "params": params,
     }
 
     return _kwargs
@@ -42,6 +57,13 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
+            response.json()
+        )
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
@@ -80,13 +102,17 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    scope: GetTraderFiltersScope | Unset = GetTraderFiltersScope.SPOT,
 ) -> Response[
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | list[PulsightInternalCoreDomainTraderFilter]
 ]:
     """List Trader Filters
 
-     Returns your trader filter presets.
+     Returns your trader filter presets for one of the two traders boards.
+
+    Args:
+        scope (GetTraderFiltersScope | Unset):  Default: GetTraderFiltersScope.SPOT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -96,7 +122,9 @@ def sync_detailed(
         Response[InternalAdaptersPrimaryHttpHandlerErrorResponse | list[PulsightInternalCoreDomainTraderFilter]]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        scope=scope,
+    )
 
     response = client.get_httpx_client().request(
         **kwargs,
@@ -108,6 +136,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    scope: GetTraderFiltersScope | Unset = GetTraderFiltersScope.SPOT,
 ) -> (
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | list[PulsightInternalCoreDomainTraderFilter]
@@ -115,7 +144,10 @@ def sync(
 ):
     """List Trader Filters
 
-     Returns your trader filter presets.
+     Returns your trader filter presets for one of the two traders boards.
+
+    Args:
+        scope (GetTraderFiltersScope | Unset):  Default: GetTraderFiltersScope.SPOT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,19 +159,24 @@ def sync(
 
     return sync_detailed(
         client=client,
+        scope=scope,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    scope: GetTraderFiltersScope | Unset = GetTraderFiltersScope.SPOT,
 ) -> Response[
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | list[PulsightInternalCoreDomainTraderFilter]
 ]:
     """List Trader Filters
 
-     Returns your trader filter presets.
+     Returns your trader filter presets for one of the two traders boards.
+
+    Args:
+        scope (GetTraderFiltersScope | Unset):  Default: GetTraderFiltersScope.SPOT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,7 +186,9 @@ async def asyncio_detailed(
         Response[InternalAdaptersPrimaryHttpHandlerErrorResponse | list[PulsightInternalCoreDomainTraderFilter]]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        scope=scope,
+    )
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
@@ -159,6 +198,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    scope: GetTraderFiltersScope | Unset = GetTraderFiltersScope.SPOT,
 ) -> (
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | list[PulsightInternalCoreDomainTraderFilter]
@@ -166,7 +206,10 @@ async def asyncio(
 ):
     """List Trader Filters
 
-     Returns your trader filter presets.
+     Returns your trader filter presets for one of the two traders boards.
+
+    Args:
+        scope (GetTraderFiltersScope | Unset):  Default: GetTraderFiltersScope.SPOT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -179,5 +222,6 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            scope=scope,
         )
     ).parsed

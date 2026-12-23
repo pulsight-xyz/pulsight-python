@@ -29,6 +29,7 @@ def _get_kwargs(
     *,
     venue: GetPerpsMarketsBySymbolTradesVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolTradesSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolTradesScope
     | Unset = GetPerpsMarketsBySymbolTradesScope.ALL,
@@ -50,6 +51,8 @@ def _get_kwargs(
         json_side = side.value
 
     params["side"] = json_side
+
+    params["trader"] = trader
 
     params["min_usd"] = min_usd
 
@@ -146,6 +149,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolTradesVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolTradesSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolTradesScope
     | Unset = GetPerpsMarketsBySymbolTradesScope.ALL,
@@ -159,13 +163,15 @@ def sync_detailed(
     """Trades of a perps market
 
      The trades of a market over the last 90 days, newest first. A row is all a transaction did to its
-    trader's position; the makers on the other side are not listed. Page by passing `next_before` as
-    `before` until it is null.
+    trader's position. The makers on the other side are listed only when `trader` or `tracked_only`
+    names them: the list is then all these wallets did. Page by passing `next_before` as `before` until
+    it is null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolTradesVenue | Unset):
         side (GetPerpsMarketsBySymbolTradesSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolTradesScope | Unset):  Default:
             GetPerpsMarketsBySymbolTradesScope.ALL.
@@ -185,6 +191,7 @@ def sync_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
         min_usd=min_usd,
         scope=scope,
         tracked_only=tracked_only,
@@ -205,6 +212,7 @@ def sync(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolTradesVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolTradesSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolTradesScope
     | Unset = GetPerpsMarketsBySymbolTradesScope.ALL,
@@ -219,13 +227,15 @@ def sync(
     """Trades of a perps market
 
      The trades of a market over the last 90 days, newest first. A row is all a transaction did to its
-    trader's position; the makers on the other side are not listed. Page by passing `next_before` as
-    `before` until it is null.
+    trader's position. The makers on the other side are listed only when `trader` or `tracked_only`
+    names them: the list is then all these wallets did. Page by passing `next_before` as `before` until
+    it is null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolTradesVenue | Unset):
         side (GetPerpsMarketsBySymbolTradesSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolTradesScope | Unset):  Default:
             GetPerpsMarketsBySymbolTradesScope.ALL.
@@ -246,6 +256,7 @@ def sync(
         client=client,
         venue=venue,
         side=side,
+        trader=trader,
         min_usd=min_usd,
         scope=scope,
         tracked_only=tracked_only,
@@ -260,6 +271,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolTradesVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolTradesSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolTradesScope
     | Unset = GetPerpsMarketsBySymbolTradesScope.ALL,
@@ -273,13 +285,15 @@ async def asyncio_detailed(
     """Trades of a perps market
 
      The trades of a market over the last 90 days, newest first. A row is all a transaction did to its
-    trader's position; the makers on the other side are not listed. Page by passing `next_before` as
-    `before` until it is null.
+    trader's position. The makers on the other side are listed only when `trader` or `tracked_only`
+    names them: the list is then all these wallets did. Page by passing `next_before` as `before` until
+    it is null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolTradesVenue | Unset):
         side (GetPerpsMarketsBySymbolTradesSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolTradesScope | Unset):  Default:
             GetPerpsMarketsBySymbolTradesScope.ALL.
@@ -299,6 +313,7 @@ async def asyncio_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
         min_usd=min_usd,
         scope=scope,
         tracked_only=tracked_only,
@@ -317,6 +332,7 @@ async def asyncio(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolTradesVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolTradesSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
     min_usd: float | Unset = UNSET,
     scope: GetPerpsMarketsBySymbolTradesScope
     | Unset = GetPerpsMarketsBySymbolTradesScope.ALL,
@@ -331,13 +347,15 @@ async def asyncio(
     """Trades of a perps market
 
      The trades of a market over the last 90 days, newest first. A row is all a transaction did to its
-    trader's position; the makers on the other side are not listed. Page by passing `next_before` as
-    `before` until it is null.
+    trader's position. The makers on the other side are listed only when `trader` or `tracked_only`
+    names them: the list is then all these wallets did. Page by passing `next_before` as `before` until
+    it is null.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolTradesVenue | Unset):
         side (GetPerpsMarketsBySymbolTradesSide | Unset):
+        trader (str | Unset):
         min_usd (float | Unset):
         scope (GetPerpsMarketsBySymbolTradesScope | Unset):  Default:
             GetPerpsMarketsBySymbolTradesScope.ALL.
@@ -359,6 +377,7 @@ async def asyncio(
             client=client,
             venue=venue,
             side=side,
+            trader=trader,
             min_usd=min_usd,
             scope=scope,
             tracked_only=tracked_only,

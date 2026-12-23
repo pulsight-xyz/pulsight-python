@@ -31,7 +31,7 @@ def _get_kwargs(
     symbol: str,
     *,
     interval: GetPerpsMarketsBySymbolCandlesInterval
-    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_2,
+    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_6,
     venue: GetPerpsMarketsBySymbolCandlesVenue | Unset = UNSET,
     price: GetPerpsMarketsBySymbolCandlesPrice
     | Unset = GetPerpsMarketsBySymbolCandlesPrice.MARK,
@@ -146,7 +146,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     interval: GetPerpsMarketsBySymbolCandlesInterval
-    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_2,
+    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_6,
     venue: GetPerpsMarketsBySymbolCandlesVenue | Unset = UNSET,
     price: GetPerpsMarketsBySymbolCandlesPrice
     | Unset = GetPerpsMarketsBySymbolCandlesPrice.MARK,
@@ -161,14 +161,15 @@ def sync_detailed(
     """Candles of a perps market
 
      Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to
-    keep a chart on that venue. The other figures add up every venue asked for. An interval in which
+    keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index`
+    candle opens at the last price before it, a `trade` candle at its first trade. An interval in which
     nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is
     true.
 
     Args:
         symbol (str):
         interval (GetPerpsMarketsBySymbolCandlesInterval | Unset):  Default:
-            GetPerpsMarketsBySymbolCandlesInterval.VALUE_2.
+            GetPerpsMarketsBySymbolCandlesInterval.VALUE_6.
         venue (GetPerpsMarketsBySymbolCandlesVenue | Unset):
         price (GetPerpsMarketsBySymbolCandlesPrice | Unset):  Default:
             GetPerpsMarketsBySymbolCandlesPrice.MARK.
@@ -208,7 +209,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     interval: GetPerpsMarketsBySymbolCandlesInterval
-    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_2,
+    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_6,
     venue: GetPerpsMarketsBySymbolCandlesVenue | Unset = UNSET,
     price: GetPerpsMarketsBySymbolCandlesPrice
     | Unset = GetPerpsMarketsBySymbolCandlesPrice.MARK,
@@ -224,14 +225,15 @@ def sync(
     """Candles of a perps market
 
      Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to
-    keep a chart on that venue. The other figures add up every venue asked for. An interval in which
+    keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index`
+    candle opens at the last price before it, a `trade` candle at its first trade. An interval in which
     nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is
     true.
 
     Args:
         symbol (str):
         interval (GetPerpsMarketsBySymbolCandlesInterval | Unset):  Default:
-            GetPerpsMarketsBySymbolCandlesInterval.VALUE_2.
+            GetPerpsMarketsBySymbolCandlesInterval.VALUE_6.
         venue (GetPerpsMarketsBySymbolCandlesVenue | Unset):
         price (GetPerpsMarketsBySymbolCandlesPrice | Unset):  Default:
             GetPerpsMarketsBySymbolCandlesPrice.MARK.
@@ -266,7 +268,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     interval: GetPerpsMarketsBySymbolCandlesInterval
-    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_2,
+    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_6,
     venue: GetPerpsMarketsBySymbolCandlesVenue | Unset = UNSET,
     price: GetPerpsMarketsBySymbolCandlesPrice
     | Unset = GetPerpsMarketsBySymbolCandlesPrice.MARK,
@@ -281,14 +283,15 @@ async def asyncio_detailed(
     """Candles of a perps market
 
      Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to
-    keep a chart on that venue. The other figures add up every venue asked for. An interval in which
+    keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index`
+    candle opens at the last price before it, a `trade` candle at its first trade. An interval in which
     nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is
     true.
 
     Args:
         symbol (str):
         interval (GetPerpsMarketsBySymbolCandlesInterval | Unset):  Default:
-            GetPerpsMarketsBySymbolCandlesInterval.VALUE_2.
+            GetPerpsMarketsBySymbolCandlesInterval.VALUE_6.
         venue (GetPerpsMarketsBySymbolCandlesVenue | Unset):
         price (GetPerpsMarketsBySymbolCandlesPrice | Unset):  Default:
             GetPerpsMarketsBySymbolCandlesPrice.MARK.
@@ -326,7 +329,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     interval: GetPerpsMarketsBySymbolCandlesInterval
-    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_2,
+    | Unset = GetPerpsMarketsBySymbolCandlesInterval.VALUE_6,
     venue: GetPerpsMarketsBySymbolCandlesVenue | Unset = UNSET,
     price: GetPerpsMarketsBySymbolCandlesPrice
     | Unset = GetPerpsMarketsBySymbolCandlesPrice.MARK,
@@ -342,14 +345,15 @@ async def asyncio(
     """Candles of a perps market
 
      Candles of a market, oldest first. The price is one venue's, named in `price_venue`: pass it back to
-    keep a chart on that venue. The other figures add up every venue asked for. An interval in which
+    keep a chart on that venue. The other figures add up every venue asked for. A `mark` or `index`
+    candle opens at the last price before it, a `trade` candle at its first trade. An interval in which
     nothing happened has no candle. To page back, pass the oldest `time` as `to` until `at_start` is
     true.
 
     Args:
         symbol (str):
         interval (GetPerpsMarketsBySymbolCandlesInterval | Unset):  Default:
-            GetPerpsMarketsBySymbolCandlesInterval.VALUE_2.
+            GetPerpsMarketsBySymbolCandlesInterval.VALUE_6.
         venue (GetPerpsMarketsBySymbolCandlesVenue | Unset):
         price (GetPerpsMarketsBySymbolCandlesPrice | Unset):  Default:
             GetPerpsMarketsBySymbolCandlesPrice.MARK.

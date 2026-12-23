@@ -9,6 +9,9 @@ from ...client import AuthenticatedClient, Client
 from ...models.get_perps_markets_by_symbol_positions_order import (
     GetPerpsMarketsBySymbolPositionsOrder,
 )
+from ...models.get_perps_markets_by_symbol_positions_scope import (
+    GetPerpsMarketsBySymbolPositionsScope,
+)
 from ...models.get_perps_markets_by_symbol_positions_side import (
     GetPerpsMarketsBySymbolPositionsSide,
 )
@@ -32,6 +35,10 @@ def _get_kwargs(
     *,
     venue: GetPerpsMarketsBySymbolPositionsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolPositionsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolPositionsScope
+    | Unset = GetPerpsMarketsBySymbolPositionsScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     sort: GetPerpsMarketsBySymbolPositionsSort
     | Unset = GetPerpsMarketsBySymbolPositionsSort.SIZE,
     order: GetPerpsMarketsBySymbolPositionsOrder | Unset = UNSET,
@@ -52,6 +59,16 @@ def _get_kwargs(
         json_side = side.value
 
     params["side"] = json_side
+
+    params["trader"] = trader
+
+    json_scope: str | Unset = UNSET
+    if not isinstance(scope, Unset):
+        json_scope = scope.value
+
+    params["scope"] = json_scope
+
+    params["tracked_only"] = tracked_only
 
     json_sort: str | Unset = UNSET
     if not isinstance(sort, Unset):
@@ -103,6 +120,13 @@ def _parse_response(
 
         return response_400
 
+    if response.status_code == 401:
+        response_401 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
+            response.json()
+        )
+
+        return response_401
+
     if response.status_code == 404:
         response_404 = InternalAdaptersPrimaryHttpHandlerErrorResponse.from_dict(
             response.json()
@@ -143,6 +167,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolPositionsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolPositionsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolPositionsScope
+    | Unset = GetPerpsMarketsBySymbolPositionsScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     sort: GetPerpsMarketsBySymbolPositionsSort
     | Unset = GetPerpsMarketsBySymbolPositionsSort.SIZE,
     order: GetPerpsMarketsBySymbolPositionsOrder | Unset = UNSET,
@@ -155,12 +183,16 @@ def sync_detailed(
     """Open positions of a perps market
 
      The positions open now on a market, valued at its last mark, with how they split between longs and
-    shorts. Market makers are left out.
+    shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolPositionsVenue | Unset):
         side (GetPerpsMarketsBySymbolPositionsSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolPositionsScope | Unset):  Default:
+            GetPerpsMarketsBySymbolPositionsScope.ALL.
+        tracked_only (bool | Unset):
         sort (GetPerpsMarketsBySymbolPositionsSort | Unset):  Default:
             GetPerpsMarketsBySymbolPositionsSort.SIZE.
         order (GetPerpsMarketsBySymbolPositionsOrder | Unset):
@@ -179,6 +211,9 @@ def sync_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
+        scope=scope,
+        tracked_only=tracked_only,
         sort=sort,
         order=order,
         limit=limit,
@@ -198,6 +233,10 @@ def sync(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolPositionsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolPositionsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolPositionsScope
+    | Unset = GetPerpsMarketsBySymbolPositionsScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     sort: GetPerpsMarketsBySymbolPositionsSort
     | Unset = GetPerpsMarketsBySymbolPositionsSort.SIZE,
     order: GetPerpsMarketsBySymbolPositionsOrder | Unset = UNSET,
@@ -211,12 +250,16 @@ def sync(
     """Open positions of a perps market
 
      The positions open now on a market, valued at its last mark, with how they split between longs and
-    shorts. Market makers are left out.
+    shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolPositionsVenue | Unset):
         side (GetPerpsMarketsBySymbolPositionsSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolPositionsScope | Unset):  Default:
+            GetPerpsMarketsBySymbolPositionsScope.ALL.
+        tracked_only (bool | Unset):
         sort (GetPerpsMarketsBySymbolPositionsSort | Unset):  Default:
             GetPerpsMarketsBySymbolPositionsSort.SIZE.
         order (GetPerpsMarketsBySymbolPositionsOrder | Unset):
@@ -236,6 +279,9 @@ def sync(
         client=client,
         venue=venue,
         side=side,
+        trader=trader,
+        scope=scope,
+        tracked_only=tracked_only,
         sort=sort,
         order=order,
         limit=limit,
@@ -249,6 +295,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolPositionsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolPositionsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolPositionsScope
+    | Unset = GetPerpsMarketsBySymbolPositionsScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     sort: GetPerpsMarketsBySymbolPositionsSort
     | Unset = GetPerpsMarketsBySymbolPositionsSort.SIZE,
     order: GetPerpsMarketsBySymbolPositionsOrder | Unset = UNSET,
@@ -261,12 +311,16 @@ async def asyncio_detailed(
     """Open positions of a perps market
 
      The positions open now on a market, valued at its last mark, with how they split between longs and
-    shorts. Market makers are left out.
+    shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolPositionsVenue | Unset):
         side (GetPerpsMarketsBySymbolPositionsSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolPositionsScope | Unset):  Default:
+            GetPerpsMarketsBySymbolPositionsScope.ALL.
+        tracked_only (bool | Unset):
         sort (GetPerpsMarketsBySymbolPositionsSort | Unset):  Default:
             GetPerpsMarketsBySymbolPositionsSort.SIZE.
         order (GetPerpsMarketsBySymbolPositionsOrder | Unset):
@@ -285,6 +339,9 @@ async def asyncio_detailed(
         symbol=symbol,
         venue=venue,
         side=side,
+        trader=trader,
+        scope=scope,
+        tracked_only=tracked_only,
         sort=sort,
         order=order,
         limit=limit,
@@ -302,6 +359,10 @@ async def asyncio(
     client: AuthenticatedClient,
     venue: GetPerpsMarketsBySymbolPositionsVenue | Unset = UNSET,
     side: GetPerpsMarketsBySymbolPositionsSide | Unset = UNSET,
+    trader: str | Unset = UNSET,
+    scope: GetPerpsMarketsBySymbolPositionsScope
+    | Unset = GetPerpsMarketsBySymbolPositionsScope.ALL,
+    tracked_only: bool | Unset = UNSET,
     sort: GetPerpsMarketsBySymbolPositionsSort
     | Unset = GetPerpsMarketsBySymbolPositionsSort.SIZE,
     order: GetPerpsMarketsBySymbolPositionsOrder | Unset = UNSET,
@@ -315,12 +376,16 @@ async def asyncio(
     """Open positions of a perps market
 
      The positions open now on a market, valued at its last mark, with how they split between longs and
-    shorts. Market makers are left out.
+    shorts. Market makers are left out, unless `trader` or `tracked_only` names their wallets.
 
     Args:
         symbol (str):
         venue (GetPerpsMarketsBySymbolPositionsVenue | Unset):
         side (GetPerpsMarketsBySymbolPositionsSide | Unset):
+        trader (str | Unset):
+        scope (GetPerpsMarketsBySymbolPositionsScope | Unset):  Default:
+            GetPerpsMarketsBySymbolPositionsScope.ALL.
+        tracked_only (bool | Unset):
         sort (GetPerpsMarketsBySymbolPositionsSort | Unset):  Default:
             GetPerpsMarketsBySymbolPositionsSort.SIZE.
         order (GetPerpsMarketsBySymbolPositionsOrder | Unset):
@@ -341,6 +406,9 @@ async def asyncio(
             client=client,
             venue=venue,
             side=side,
+            trader=trader,
+            scope=scope,
+            tracked_only=tracked_only,
             sort=sort,
             order=order,
             limit=limit,
