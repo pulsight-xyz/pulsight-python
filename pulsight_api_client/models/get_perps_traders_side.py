@@ -1,0 +1,9 @@
+from enum import StrEnum
+
+
+class GetPerpsTradersSide(StrEnum):
+    LONG = "long"
+    SHORT = "short"
+
+    def __str__(self) -> str:
+        return str(self.value)
