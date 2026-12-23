@@ -22,9 +22,7 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainCreditTransaction")
 class PulsightInternalCoreDomainCreditTransaction:
     """
     Attributes:
-        api_key_id (str | Unset): APIKeyID attributes a metered consume to the api token that caused
-            it. nil for interactive sessions, OAuth callers, manual adjustments
-            and period grants — and for every row written before changeset 079.
+        api_key_id (str | Unset): The api token the credits were used by. Absent on every other movement.
         created_at (str | Unset):
         delta (int | Unset):
         id (str | Unset):

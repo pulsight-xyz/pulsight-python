@@ -20,34 +20,28 @@ class PulsightInternalCoreDomainAggregatorTraderReliabilityStats:
     """
     Attributes:
         failed_arbs (int | Unset):
-        failed_fee_lamports (int | Unset): FailedFeeLamports is the network fee (base plus priority) the wallet
-            burned on its reverted transactions and landed no-CPI arb probes in the
-            window; NoCpiTipLamports is the tips those transactions paid;
-            NoCpiFeeLamports is unused (the fee of a no-CPI probe is in
-            FailedFeeLamports).
-        failed_fee_usd (int | Unset): FailedFeeUsd / NoCpiTipUsd are the two cost lines on their USD
-            stamps (micro-USD).
+        failed_fee_lamports (int | Unset): The network fees the wallet burned on failed transactions, and on arbitrage
+            attempts that
+            landed without a trade. `no_cpi_tip_lamports` is the tips of those attempts.
+            `no_cpi_fee_lamports` is always 0.
+        failed_fee_usd (int | Unset): The same fees in micro-USD. `no_cpi_tip_usd` is the tips.
         failed_other (int | Unset):
         failed_swaps (int | Unset):
         failed_txs (int | Unset): = FailedSwaps + FailedArbs + FailedOther
-        landed_txs (int | Unset): LandedTxs counts the wallet's distinct landed transactions in the
-            window — transactions, not legs or trades.
+        landed_txs (int | Unset): The number of transactions of the wallet that succeeded in the window.
         no_cpi_fee_lamports (int | Unset):
         no_cpi_tip_lamports (int | Unset):
         no_cpi_tip_usd (int | Unset):
         no_cpi_txs (int | Unset):
-        observed_landed_txs (int | Unset): ObservedLandedTxs is LandedTxs narrowed to the hours in which failed
-            transactions were recorded (`observed_hours`). Failed transactions exist
-            only for those hours, so this is the only landed count the rates below
-            may divide by. It equals LandedTxs once a window is fully observed; the
-            gap is how much of the window is un-scored.
+        observed_landed_txs (int | Unset): `landed_txs` over the hours when failed transactions were recorded too. The
+            rates are
+            computed on it.
         pubkey (str | Unset):
         spam_rate (float | Unset):
-        success_rate (float | Unset): SuccessRate = ObservedLandedTxs / (ObservedLandedTxs + FailedTxs);
-            SpamRate = (FailedTxs + NoCpiTxs) / (ObservedLandedTxs + FailedTxs +
-            NoCpiTxs). POINTERS: nil when the denominator is 0 — a wallet with no
-            OBSERVED activity has no rate, and that must not read as 0% (or, worse,
-            as a 100% success score for a window nobody watched).
+        success_rate (float | Unset): The share of transactions that succeeded: `observed_landed_txs` over that figure
+            plus
+            `failed_txs`. `spam_rate` is the share of failed transactions and of attempts that landed
+            without a trade. Both are null when nothing was observed.
         window (PulsightInternalCoreDomainAggregatorWindow | Unset):
     """
 

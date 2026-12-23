@@ -17,12 +17,11 @@ class InternalAdaptersPrimaryHttpHandlerStrategyRunPoint:
     """
     Attributes:
         backtest_id (str | Unset):
-        created_at (str | Unset): CreatedAt is when the run was submitted, the key the series is
-            ordered by.
+        created_at (str | Unset): When the run was submitted. The series is in this order.
         roi_pct (float | Unset):
-        time_from (str | Unset): TimeFrom and TimeTo bound the window the run replayed.
+        time_from (str | Unset): The start of the window the run replayed.
         time_to (str | Unset):
-        total_pnl_sol (float | Unset): TotalPnlSol is the run's summary.total_pnl_sol, not a running sum.
+        total_pnl_sol (float | Unset): The run's own `summary.total_pnl_sol`.
     """
 
     backtest_id: str | Unset = UNSET

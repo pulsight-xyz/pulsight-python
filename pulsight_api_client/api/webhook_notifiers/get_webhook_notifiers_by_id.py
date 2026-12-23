@@ -101,7 +101,7 @@ def sync_detailed(
 ]:
     """Get Webhook Notifier
 
-     Returns a specific webhook notifier owned by the authenticated user.
+     Returns one of your webhook notifiers.
 
     Args:
         id (str):
@@ -136,7 +136,7 @@ def sync(
 ):
     """Get Webhook Notifier
 
-     Returns a specific webhook notifier owned by the authenticated user.
+     Returns one of your webhook notifiers.
 
     Args:
         id (str):
@@ -165,7 +165,7 @@ async def asyncio_detailed(
 ]:
     """Get Webhook Notifier
 
-     Returns a specific webhook notifier owned by the authenticated user.
+     Returns one of your webhook notifiers.
 
     Args:
         id (str):
@@ -198,7 +198,7 @@ async def asyncio(
 ):
     """Get Webhook Notifier
 
-     Returns a specific webhook notifier owned by the authenticated user.
+     Returns one of your webhook notifiers.
 
     Args:
         id (str):

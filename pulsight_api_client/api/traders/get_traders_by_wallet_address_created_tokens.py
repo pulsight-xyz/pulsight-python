@@ -108,8 +108,8 @@ def sync_detailed(
 ]:
     """List Trader Created Tokens
 
-     Mints created by this wallet (from `mint_creators`), newest first, each with a graduation flag.
-    Empty array for non-creators.
+     The tokens this wallet created, newest first, and whether each graduated. Empty when it created
+    none.
 
     Args:
         wallet_address (str):
@@ -150,8 +150,8 @@ def sync(
 ):
     """List Trader Created Tokens
 
-     Mints created by this wallet (from `mint_creators`), newest first, each with a graduation flag.
-    Empty array for non-creators.
+     The tokens this wallet created, newest first, and whether each graduated. Empty when it created
+    none.
 
     Args:
         wallet_address (str):
@@ -186,8 +186,8 @@ async def asyncio_detailed(
 ]:
     """List Trader Created Tokens
 
-     Mints created by this wallet (from `mint_creators`), newest first, each with a graduation flag.
-    Empty array for non-creators.
+     The tokens this wallet created, newest first, and whether each graduated. Empty when it created
+    none.
 
     Args:
         wallet_address (str):
@@ -226,8 +226,8 @@ async def asyncio(
 ):
     """List Trader Created Tokens
 
-     Mints created by this wallet (from `mint_creators`), newest first, each with a graduation flag.
-    Empty array for non-creators.
+     The tokens this wallet created, newest first, and whether each graduated. Empty when it created
+    none.
 
     Args:
         wallet_address (str):

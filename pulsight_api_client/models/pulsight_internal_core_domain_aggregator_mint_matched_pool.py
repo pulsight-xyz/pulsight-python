@@ -16,10 +16,10 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorMintMatchedPool")
 class PulsightInternalCoreDomainAggregatorMintMatchedPool:
     """
     Attributes:
-        address (str | Unset): Address is the pool's address.
-        base (bool | Unset): Base is true when the row's mint is the pool's base token, the side
-            the pool prices; false when it is the pool's quote.
-        dex (str | Unset): Dex is the pool's venue slug, same vocabulary as `?dex=`.
+        address (str | Unset): The pool's address.
+        base (bool | Unset): True when the token is the one the pool gives a price to, false when it is the pool's
+            quote.
+        dex (str | Unset): The pool's venue, with the same values as `dex`.
     """
 
     address: str | Unset = UNSET

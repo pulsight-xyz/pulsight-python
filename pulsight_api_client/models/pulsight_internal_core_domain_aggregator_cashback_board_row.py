@@ -22,49 +22,40 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorCashbackBoardRow")
 class PulsightInternalCoreDomainAggregatorCashbackBoardRow:
     """
     Attributes:
-        cashback_volume_lamports (int | Unset): CashbackVolumeLamports over TotalVolumeLamports is VolumeShare — nil
-            when the window moved no volume (no share, which is not a 0% share).
+        cashback_volume_lamports (int | Unset): The window's volume on coins that pay cashback. Divided by
+            `total_volume_lamports`, it gives
+            `volume_share`, which is null when the wallet traded nothing.
         cashback_volume_usd (int | Unset):
         censored (bool | Unset):
         claim_count (int | Unset):
-        claimed_lamports (int | Unset): ClaimedLamports / ClaimCount — the cashback the wallet kept from its
-            claims in the window, and how many claims.
+        claimed_lamports (int | Unset): The cashback the wallet kept from its claims in the window. `claim_count` is the
+            number of
+            claims.
         claimed_usd (int | Unset):
-        earned_lamports (int | Unset): EarnedLamports — cashback accrued in the window TO THIS WALLET'S OWN
-            accumulator (executor-routed fills whose accumulator belongs to the
-            filler are excluded).
-        earned_usd (int | Unset): The Usd twins are the same families on the row's USD stamps
-            (micro-USD).
-        figures (PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures | Unset): Figures are the figures the
-            request's `f=` clauses compared on this
-            wallet, keyed by each clause's key as sent (`net_profit_7d`). Absent
-            without a clause on a figure; a `tags` or `label` clause has none.
+        earned_lamports (int | Unset): The cashback the wallet earned in the window, claimed or not.
+        earned_usd (int | Unset): The cashback earned, in micro-USD at execution, like every field that ends in `_usd`.
+        figures (PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures | Unset): The figures your `f=` filters
+            compared on this wallet, under each filter's key, such as
+            `net_profit_7d`. Absent without a filter on a figure.
         first_seen_ms (int | Unset):
         holder_reward_payouts (int | Unset):
-        holder_rewards_lamports (int | Unset): HolderRewardsLamports / HolderRewardPayouts — what pump PAID this wallet
-            in holder rewards in the window, in priced lamports, and the
-            number of payouts behind it. Holder rewards are pushed, not claimed, so
-            this one figure is already a receipt. RewardsTotalLamports is the board's
-            default rank: cashback CLAIMED plus holder rewards RECEIVED, both cash
-            basis — never cashback earned, which is an accrual of the same money.
+        holder_rewards_lamports (int | Unset): The holder rewards the wallet received in the window, in lamports.
+            `holder_reward_payouts` is
+            the number of payouts. `rewards_total_lamports`, the default ranking, adds the cashback
+            claimed.
         holder_rewards_usd (int | Unset):
         last_active_ms (int | Unset):
         pump_image (str | Unset):
-        pump_username (str | Unset): Pump.fun profile enrichment (server-side, cached): the wallet's pump
-            username and avatar when it has a profile. Always nil on a censored
-            row — enrichment runs only on rows whose identity ships.
-        rank (int | Unset): Rank is 1-based within the requested window + filters (offset-aware).
+        pump_username (str | Unset): The wallet's pump.fun user name, when it has a profile. Null on a row whose wallet
+            is hidden.
+        rank (int | Unset): The row's rank in the window with your filters, starting at 1 and following `offset`.
         rewards_total_lamports (int | Unset):
         rewards_total_usd (int | Unset):
-        tags (list[str] | Unset): Tags are the derived classification tags (`deriveTags`), resolved for
-            the whole page in one round trip so a row states what the wallet is
-            without being expanded. Empty on a censored row, and nil when the
-            enrichment query failed — best-effort by contract, never an error the
-            board surfaces.
+        tags (list[str] | Unset): The wallet's tags. Empty on a row whose wallet is hidden, null when they could not be
+            read.
         total_volume_lamports (int | Unset):
         total_volume_usd (int | Unset):
-        trader (str | Unset): Trader is empty on a censored landing row (Censored true): the figures
-            stay real, the identity is withheld server-side.
+        trader (str | Unset): The wallet. Empty when `censored` is true: the figures are real, the wallet is hidden.
         volume_share (float | Unset):
     """
 

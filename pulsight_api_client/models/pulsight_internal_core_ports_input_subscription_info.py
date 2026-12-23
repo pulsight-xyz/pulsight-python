@@ -28,23 +28,20 @@ T = TypeVar("T", bound="PulsightInternalCorePortsInputSubscriptionInfo")
 class PulsightInternalCorePortsInputSubscriptionInfo:
     """
     Attributes:
-        cancel_at (str | Unset): CancelAt is set while the provider-linked subscription is scheduled to
-            cancel at the end of the paid period (status stays "active"; the user
-            can resume). Absent when renewing normally or already canceled.
+        cancel_at (str | Unset): When the subscription ends, once it is set to cancel at the end of the paid period. The
+            status stays "active" until then. Absent when it renews.
         expires_at (str | Unset):
         interval (str | Unset):
         is_active (bool | Unset):
-        label (str | Unset): Label/PriceUSD/Interval describe a bespoke ENTERPRISE plan; populated
-            only for an active TierEnterprise user (from their custom entitlement)
-            so the plan page can render the negotiated plan instead of a tier card.
+        label (str | Unset): The name of a custom Enterprise plan. `price_usd` and `interval` give its price. Absent on
+            every other plan.
         limits (PulsightInternalCorePortsInputPlanLimitsRead | Unset):
         paid_tier (PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset):
-        paid_until (str | Unset): PaidUntil is the end of the time the account paid for: a new checkout is
-            refused until 7 days before it. Days won or given on a cancelled plan extend
-            ExpiresAt, never PaidUntil. Absent when no paid time is running.
-        pending_at (str | Unset): PendingAt is when the scheduled change takes effect: the end of the paid
-            period, or of the access where days won or given on a cancelled plan
-            make it run longer.
+        paid_until (str | Unset): The end of the time the account paid for. A new payment is refused until 7 days before
+            it.
+            Days won or given move `expires_at`, never this date. Absent when no paid time is running.
+        pending_at (str | Unset): When the change takes effect: the end of the paid period, or later when you have extra
+            days.
         pending_tier (PulsightInternalCoreDomainSubscriptionSubscriptionTier | Unset):
         price_usd (float | Unset):
         provider (str | Unset):

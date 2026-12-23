@@ -98,12 +98,10 @@ def sync_detailed(
 ]:
     """Reward history of a wallet
 
-     One wallet's reward events, newest first, paged: both its claim_cashback executions and the holder-
-    reward payouts pushed to it, interleaved in one timestamp order and told apart by `kind`. A claim
-    carries the pump program it swept; a payout carries the coin that paid it. Read from the
-    `cashback_claims` and `holder_reward_payouts` ledgers. `amount` is in the event's quote-mint base
-    units, `amount_lamports` and `amount_usd` are its value stamped at execution, and `amount_lamports`
-    is zero on an event whose quote could not be priced in SOL — `priced` says which.
+     One wallet's rewards, newest first: the cashback it claimed and the holder rewards it received, told
+    apart by `kind`. A claim names the pump.fun program it came from, a payout the coin that paid it.
+    `amount` is in base units of the token paid, `amount_lamports` and `amount_usd` are its value at
+    execution. When it has no SOL price, `amount_lamports` is 0 and `priced` is false.
 
     Args:
         wallet_address (str):
@@ -147,12 +145,10 @@ def sync(
 ):
     """Reward history of a wallet
 
-     One wallet's reward events, newest first, paged: both its claim_cashback executions and the holder-
-    reward payouts pushed to it, interleaved in one timestamp order and told apart by `kind`. A claim
-    carries the pump program it swept; a payout carries the coin that paid it. Read from the
-    `cashback_claims` and `holder_reward_payouts` ledgers. `amount` is in the event's quote-mint base
-    units, `amount_lamports` and `amount_usd` are its value stamped at execution, and `amount_lamports`
-    is zero on an event whose quote could not be priced in SOL — `priced` says which.
+     One wallet's rewards, newest first: the cashback it claimed and the holder rewards it received, told
+    apart by `kind`. A claim names the pump.fun program it came from, a payout the coin that paid it.
+    `amount` is in base units of the token paid, `amount_lamports` and `amount_usd` are its value at
+    execution. When it has no SOL price, `amount_lamports` is 0 and `priced` is false.
 
     Args:
         wallet_address (str):
@@ -190,12 +186,10 @@ async def asyncio_detailed(
 ]:
     """Reward history of a wallet
 
-     One wallet's reward events, newest first, paged: both its claim_cashback executions and the holder-
-    reward payouts pushed to it, interleaved in one timestamp order and told apart by `kind`. A claim
-    carries the pump program it swept; a payout carries the coin that paid it. Read from the
-    `cashback_claims` and `holder_reward_payouts` ledgers. `amount` is in the event's quote-mint base
-    units, `amount_lamports` and `amount_usd` are its value stamped at execution, and `amount_lamports`
-    is zero on an event whose quote could not be priced in SOL — `priced` says which.
+     One wallet's rewards, newest first: the cashback it claimed and the holder rewards it received, told
+    apart by `kind`. A claim names the pump.fun program it came from, a payout the coin that paid it.
+    `amount` is in base units of the token paid, `amount_lamports` and `amount_usd` are its value at
+    execution. When it has no SOL price, `amount_lamports` is 0 and `priced` is false.
 
     Args:
         wallet_address (str):
@@ -237,12 +231,10 @@ async def asyncio(
 ):
     """Reward history of a wallet
 
-     One wallet's reward events, newest first, paged: both its claim_cashback executions and the holder-
-    reward payouts pushed to it, interleaved in one timestamp order and told apart by `kind`. A claim
-    carries the pump program it swept; a payout carries the coin that paid it. Read from the
-    `cashback_claims` and `holder_reward_payouts` ledgers. `amount` is in the event's quote-mint base
-    units, `amount_lamports` and `amount_usd` are its value stamped at execution, and `amount_lamports`
-    is zero on an event whose quote could not be priced in SOL — `priced` says which.
+     One wallet's rewards, newest first: the cashback it claimed and the holder rewards it received, told
+    apart by `kind`. A claim names the pump.fun program it came from, a payout the coin that paid it.
+    `amount` is in base units of the token paid, `amount_lamports` and `amount_usd` are its value at
+    execution. When it has no SOL price, `amount_lamports` is 0 and `priced` is false.
 
     Args:
         wallet_address (str):

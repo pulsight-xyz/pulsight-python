@@ -16,14 +16,16 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorLegsExportCatalog")
 class PulsightInternalCoreDomainAggregatorLegsExportCatalog:
     """
     Attributes:
-        days (list[str] | Unset): Days are the exportable UTC days, newest first (YYYY-MM-DD).
-        facts (list[str] | Unset): Facts are the token facts files every exportable day carries.
-        insiders_since_ms (int | Unset): InsidersSinceMs is when the insider plane found its first insider (unix ms), 0
-            before it found any; insider holdings before it are unknown.
-        ledger_start_ms (int | Unset): LedgerStartMs is the time of the oldest leg the ledger holds (unix ms), 0 when it
-            holds none; a pool's swaps before it are unknown.
-        parts (int | Unset): Parts is how many parts each day is split into; a pool's legs are always in part pool_id %
-            parts. Example: 16.
+        days (list[str] | Unset): The UTC days you can download, newest first (YYYY-MM-DD).
+        facts (list[str] | Unset): The token facts files of each day.
+        insiders_since_ms (int | Unset): When Pulsight found its first insider, in unix milliseconds, 0 before that. No
+            insider is
+            known before it.
+        ledger_start_ms (int | Unset): The time of the oldest swap Pulsight holds, in unix milliseconds, 0 when it holds
+            none. A
+            pool's swaps before it are unknown.
+        parts (int | Unset): How many parts each day is split into. A pool is always in part `pool_id % parts`. Example:
+            16.
     """
 
     days: list[str] | Unset = UNSET

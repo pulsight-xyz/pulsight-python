@@ -22,32 +22,26 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorMintMarket")
 class PulsightInternalCoreDomainAggregatorMintMarket:
     """
     Attributes:
-        base_mint (str | Unset): BaseMint is the page's own mint, whichever side of the pool the
-            aggregator filed its legs under. BaseSymbol is its symbol, empty when
-            unknown.
+        base_mint (str | Unset): The token you asked for, whichever side of the pool it is on. `base_symbol` is its
+            symbol,
+            empty when unknown.
         base_symbol (str | Unset):
         dex (str | Unset):
-        is_default (bool | Unset): IsDefault marks the mint's default market — the pool an unpinned
-            /api/ohlcv chart resolves to (lifetime-dominant, recency-aware; one
-            definition, server-side: defaultMarketPool). Resolved independently
-            of the requested window, so a listing may carry no flagged row when
-            the default market is idle in a short window. Resolve defaults from
-            `window=all`.
+        is_default (bool | Unset): True for the token's default market, the one `/api/ohlcv` charts when you name no
+            pool. It
+            does not depend on the window, so it can be missing from a short one: use `window=all` to
+            find it.
         last_swap_ts (str | Unset):
         pool (str | Unset):
         quote_decimals (int | Unset):
-        quote_mint (str | Unset): QuoteMint is the pool's other side: a registry quote when one side is
-            one (the registered dollars, USDC first, then WSOL), else the counter
-            token. This market's native candle prices and quote amounts are
-            denominated in it, and the live chart folds only ticks that carry the
-            same quote.
-        quote_symbol (str | Unset): QuoteSymbol and QuoteDecimals describe the quote mint; the decimals are
-            omitted when the mint is unknown.
+        quote_mint (str | Unset): The other token of the pool. This market's own prices and quote amounts are in it.
+        quote_symbol (str | Unset): The symbol of the quote token. `quote_decimals` gives its decimals, absent when
+            unknown.
         sol_volume_lamports (int | Unset):
         sol_volume_share (float | Unset):
-        swap_count (int | Unset): SwapCount is every swap executed in the pool over the window, the hops
-            of routed trades and arbitrage included, so a token's markets add up to
-            more than its stats, which count trades.
+        swap_count (int | Unset): Every swap in the pool over the window, with the steps of routed trades and arbitrage.
+            A
+            token's stats count trades instead, so its markets add up to more.
         tax (PulsightInternalCoreDomainAggregatorTax | Unset):
     """
 

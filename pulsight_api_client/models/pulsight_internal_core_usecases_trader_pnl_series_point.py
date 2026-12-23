@@ -16,10 +16,7 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesTraderPnlSeriesPoint")
 class PulsightInternalCoreUsecasesTraderPnlSeriesPoint:
     """
     Attributes:
-        arb_pnl (int | Unset): ArbPnl is the day's arbitrage take-home (tx-grain). It is
-            ALREADY included in Profit and Net — exposed separately so the UI can
-            show the split. Arb round-trip rows book zero realized PnL upstream,
-            so the inclusion never double-counts.
+        arb_pnl (int | Unset): The day's profit from arbitrage. `profit` and `net` already include it.
         arb_pnl_usd (int | Unset):
         cashback (int | Unset):
         cashback_usd (int | Unset):
@@ -29,41 +26,33 @@ class PulsightInternalCoreUsecasesTraderPnlSeriesPoint:
         failed_cost (int | Unset):
         failed_cost_usd (int | Unset):
         failed_txs (int | Unset):
-        fees (int | Unset): Costs of the day (lamports): fees, pot top-ups, tips, and failed-tx
-            burn, against what pump paid the wallet that day — cashback CLAIMED and
-            holder rewards RECEIVED, both cash basis — with `net = profit - fees
-            - topups - tips - failed_cost + cashback + holder_rewards` (profit
-            already includes the arbitrage take-home). The charts plot NET as the
-            headline series; `profit` stays as the flat/gross component.
+        fees (int | Unset): The day's costs, in lamports. `net` is `profit` less `fees`, `topups`, `tips` and
+            `failed_cost`, plus the `cashback` claimed and the `holder_rewards` received.
         fees_usd (int | Unset):
         holder_reward_payouts (int | Unset):
-        holder_rewards (int | Unset): HolderRewards is the day's holder-reward payouts valued in SOL, and
-            HolderRewardPayouts how many payouts there were. A payout in a quote
-            we cannot price in SOL adds nothing to the value but still counts, so
-            a day can carry payouts with zero lamports.
+        holder_rewards (int | Unset): The holder rewards received that day, in lamports. `holder_reward_payouts` is the
+            number of
+            payouts, including those with no SOL price, which add nothing here.
         holder_rewards_usd (int | Unset):
         net (int | Unset):
         net_usd (int | Unset):
         platform_fees (int | Unset):
         platform_fees_usd (int | Unset):
         profit (int | Unset):
-        profit_usd (int | Unset): The Usd twins are the same day's figures on the trades' USD stamps
-            (micro-USD).
+        profit_usd (int | Unset): The day's realized PnL in micro-USD, each trade valued when it executed, like every
+            field
+            that ends in `_usd`.
         success_rate (float | Unset):
         tips (int | Unset):
         tips_usd (int | Unset):
-        topups (int | Unset): Topups is what the wallet deposited into pump holder-rewards pots: a
-            cost in no fee line.
+        topups (int | Unset): What the wallet put into pump.fun holder-rewards pots. It is a cost, not a fee.
         topups_usd (int | Unset):
-        tx_fees (int | Unset): TxFees, DexFees and PlatformFees itemize Fees: the network fees once
-            per transaction, the venue fees and venue cashback charged on top of the
-            swap amounts, and what trading tools and routers charged.
+        tx_fees (int | Unset): The day's network fees. With `dex_fees`, those of the venues, and `platform_fees`, those
+            of
+            tools and routers, they make up `fees`.
         tx_fees_usd (int | Unset):
-        txs (int | Unset): Txs is the day's landed transaction count; FailedTxs the failed-tx
-            ledger's failed swaps+arbs+other. SuccessRate divides the OBSERVED
-            landed count (the `observed_hours` only) by observed+failed — nil
-            when no hour of the day was observed, so unobserved history reads
-            "not measured" rather than a fake 100%.
+        txs (int | Unset): The day's transactions that succeeded. `failed_txs` is the number that failed. `success_rate`
+            is null when no hour of the day was observed.
     """
 
     arb_pnl: int | Unset = UNSET

@@ -81,7 +81,7 @@ def sync_detailed(
 ]:
     """Get My Subscription
 
-     Returns the current user's subscription info including limits and usage.
+     Returns your plan, its limits and what you have used.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -110,7 +110,7 @@ def sync(
 ):
     """Get My Subscription
 
-     Returns the current user's subscription info including limits and usage.
+     Returns your plan, its limits and what you have used.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -134,7 +134,7 @@ async def asyncio_detailed(
 ]:
     """Get My Subscription
 
-     Returns the current user's subscription info including limits and usage.
+     Returns your plan, its limits and what you have used.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -161,7 +161,7 @@ async def asyncio(
 ):
     """Get My Subscription
 
-     Returns the current user's subscription info including limits and usage.
+     Returns your plan, its limits and what you have used.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

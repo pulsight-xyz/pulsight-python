@@ -16,12 +16,11 @@ T = TypeVar("T", bound="PulsightInternalCorePortsInputDatastreamClassUsage")
 class PulsightInternalCorePortsInputDatastreamClassUsage:
     """
     Attributes:
-        bytes_ (int | Unset): Bytes is the uncompressed event bytes the class's rooms carried, before its multiplier.
+        bytes_ (int | Unset): The bytes of the events received in these rooms, uncompressed, before the multiplier.
             Example: 1000000.
-        multiplier (float | Unset): Multiplier is the class's multiplier in force now, the figure the class's bytes are
-            weighted by before they are charged; null while the stream settings cannot be read. Example: 10.
-        weighted (int | Unset): Weighted is the bytes times the class's multiplier when they were metered, rounded down.
-            Example: 3000000.
+        multiplier (float | Unset): What each byte of these rooms counts for when it is charged. Null when it cannot be
+            read. Example: 10.
+        weighted (int | Unset): The bytes times the multiplier, rounded down. Example: 3000000.
     """
 
     bytes_: int | Unset = UNSET

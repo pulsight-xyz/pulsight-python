@@ -113,11 +113,9 @@ def sync_detailed(
 ]:
     """Pump rewards leaderboard
 
-     Wallets ranked by what pump paid them over a window, across both programs: holder rewards received
-    and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which
-    is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders
-    (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses
-    compared under `figures`, and `sort_by` can rank on any of them.
+     Wallets ranked by what pump.fun paid them over a window: holder rewards received plus cashback
+    claimed. Takes the same `f=key|op|value` filters as `/api/traders`, repeated as needed. Each row
+    carries the figures its filters compared under `figures`, and `sort_by` can rank on any of them.
 
     Args:
         window (str | Unset):
@@ -170,11 +168,9 @@ def sync(
 ):
     """Pump rewards leaderboard
 
-     Wallets ranked by what pump paid them over a window, across both programs: holder rewards received
-    and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which
-    is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders
-    (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses
-    compared under `figures`, and `sort_by` can rank on any of them.
+     Wallets ranked by what pump.fun paid them over a window: holder rewards received plus cashback
+    claimed. Takes the same `f=key|op|value` filters as `/api/traders`, repeated as needed. Each row
+    carries the figures its filters compared under `figures`, and `sort_by` can rank on any of them.
 
     Args:
         window (str | Unset):
@@ -221,11 +217,9 @@ async def asyncio_detailed(
 ]:
     """Pump rewards leaderboard
 
-     Wallets ranked by what pump paid them over a window, across both programs: holder rewards received
-    and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which
-    is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders
-    (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses
-    compared under `figures`, and `sort_by` can rank on any of them.
+     Wallets ranked by what pump.fun paid them over a window: holder rewards received plus cashback
+    claimed. Takes the same `f=key|op|value` filters as `/api/traders`, repeated as needed. Each row
+    carries the figures its filters compared under `figures`, and `sort_by` can rank on any of them.
 
     Args:
         window (str | Unset):
@@ -276,11 +270,9 @@ async def asyncio(
 ):
     """Pump rewards leaderboard
 
-     Wallets ranked by what pump paid them over a window, across both programs: holder rewards received
-    and cashback claimed. The default rank is their sum, both cash basis — never cashback earned, which
-    is an accrual of the same money. Accepts the same composable `f=` filter clauses as /api/traders
-    (repeated `f=key|op|value`), plus the rewards sorts. Each row carries the figures its clauses
-    compared under `figures`, and `sort_by` can rank on any of them.
+     Wallets ranked by what pump.fun paid them over a window: holder rewards received plus cashback
+    claimed. Takes the same `f=key|op|value` filters as `/api/traders`, repeated as needed. Each row
+    carries the figures its filters compared under `figures`, and `sort_by` can rank on any of them.
 
     Args:
         window (str | Unset):

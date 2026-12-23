@@ -120,7 +120,7 @@ def sync_detailed(
 ]:
     """Update Webhook Notifier
 
-     Updates an existing webhook notifier owned by the authenticated user.
+     Updates one of your webhook notifiers.
 
     Args:
         id (str):
@@ -158,7 +158,7 @@ def sync(
 ):
     """Update Webhook Notifier
 
-     Updates an existing webhook notifier owned by the authenticated user.
+     Updates one of your webhook notifiers.
 
     Args:
         id (str):
@@ -190,7 +190,7 @@ async def asyncio_detailed(
 ]:
     """Update Webhook Notifier
 
-     Updates an existing webhook notifier owned by the authenticated user.
+     Updates one of your webhook notifiers.
 
     Args:
         id (str):
@@ -226,7 +226,7 @@ async def asyncio(
 ):
     """Update Webhook Notifier
 
-     Updates an existing webhook notifier owned by the authenticated user.
+     Updates one of your webhook notifiers.
 
     Args:
         id (str):

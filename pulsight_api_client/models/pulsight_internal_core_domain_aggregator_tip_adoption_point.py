@@ -16,17 +16,16 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTipAdoptionPoint")
 class PulsightInternalCoreDomainAggregatorTipAdoptionPoint:
     """
     Attributes:
-        bucket_ts (int | Unset): BucketTS is the bucket start, unix seconds.
-        landed_count (int | Unset): LandedCount is the bucket's landed transactions, tipped or not.
-        tipped_count (int | Unset): TippedCount is the bucket's tipped transactions.
-        tipped_volume_lamports (int | Unset): TippedVolumeLamports is the value the tipped transactions traded.
+        bucket_ts (int | Unset): The start of the step, in unix seconds.
+        landed_count (int | Unset): The transactions of the step, tipped or not.
+        tipped_count (int | Unset): The tipped transactions of the step.
+        tipped_volume_lamports (int | Unset): The value the tipped transactions traded.
         tipped_volume_usd (int | Unset):
-        total_volume_lamports (int | Unset): TotalVolumeLamports is the value every landed transaction traded.
+        total_volume_lamports (int | Unset): The value every transaction traded.
         total_volume_usd (int | Unset):
-        tx_share (float | Unset): TxShare is tipped_count / landed_count (0..1), null when nothing
-            landed.
-        volume_share (float | Unset): VolumeShare is tipped_volume_lamports / total_volume_lamports (0..1),
-            null when nothing traded.
+        tx_share (float | Unset): `tipped_count` / `landed_count`, from 0 to 1. Null when there was no transaction.
+        volume_share (float | Unset): `tipped_volume_lamports` / `total_volume_lamports`, from 0 to 1. Null when nothing
+            traded.
     """
 
     bucket_ts: int | Unset = UNSET

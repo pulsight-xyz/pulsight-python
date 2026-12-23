@@ -174,9 +174,8 @@ def sync_detailed(
 ]:
     """List Traders
 
-     Retrieves a list of traders supporting advanced filtering and sorting. The page is ranked by
-    `sort_by` at `window`; every row carries its 7d and 30d figures, plus the 1d and lifetime families
-    the window or `extra_windows` names.
+     Returns traders, filtered, and ranked by `sort_by` over `window`. Every row carries its figures over
+    7 and 30 days, plus those of the window and of `extra_windows`.
 
     Args:
         limit (int | Unset):  Default: 20.
@@ -241,9 +240,8 @@ def sync(
 ):
     """List Traders
 
-     Retrieves a list of traders supporting advanced filtering and sorting. The page is ranked by
-    `sort_by` at `window`; every row carries its 7d and 30d figures, plus the 1d and lifetime families
-    the window or `extra_windows` names.
+     Returns traders, filtered, and ranked by `sort_by` over `window`. Every row carries its figures over
+    7 and 30 days, plus those of the window and of `extra_windows`.
 
     Args:
         limit (int | Unset):  Default: 20.
@@ -302,9 +300,8 @@ async def asyncio_detailed(
 ]:
     """List Traders
 
-     Retrieves a list of traders supporting advanced filtering and sorting. The page is ranked by
-    `sort_by` at `window`; every row carries its 7d and 30d figures, plus the 1d and lifetime families
-    the window or `extra_windows` names.
+     Returns traders, filtered, and ranked by `sort_by` over `window`. Every row carries its figures over
+    7 and 30 days, plus those of the window and of `extra_windows`.
 
     Args:
         limit (int | Unset):  Default: 20.
@@ -367,9 +364,8 @@ async def asyncio(
 ):
     """List Traders
 
-     Retrieves a list of traders supporting advanced filtering and sorting. The page is ranked by
-    `sort_by` at `window`; every row carries its 7d and 30d figures, plus the 1d and lifetime families
-    the window or `extra_windows` names.
+     Returns traders, filtered, and ranked by `sort_by` over `window`. Every row carries its figures over
+    7 and 30 days, plus those of the window and of `extra_windows`.
 
     Args:
         limit (int | Unset):  Default: 20.

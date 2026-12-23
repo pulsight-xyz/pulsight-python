@@ -149,16 +149,12 @@ def sync_detailed(
 ]:
     """List Mint Selection Traders
 
-     Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the
-    ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection
-    beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding
-    PnL when known), with the selection's totals over every wallet whatever the side filter. ranges =
-    comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈
-    {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default
-    desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the
-    selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over
-    3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required
-    (reveals wallet addresses).
+     The wallets that bought or sold the token inside time ranges you choose, such as chart candles. Each
+    row gives their buys, sells and realized PnL inside the selection, beside their whole position on
+    the token. `ranges` is a comma-separated list of `from-to` in unix seconds, end excluded: at most
+    200, within the last 89 days. A sort by PnL ranks the 2,000 largest wallets by volume, as
+    `ranked_within` says. A selection of more than 3,000,000 trades is refused with 422. Paged with
+    `offset`, 100 rows a page, 500 at most. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -220,16 +216,12 @@ def sync(
 ):
     """List Mint Selection Traders
 
-     Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the
-    ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection
-    beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding
-    PnL when known), with the selection's totals over every wallet whatever the side filter. ranges =
-    comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈
-    {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default
-    desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the
-    selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over
-    3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required
-    (reveals wallet addresses).
+     The wallets that bought or sold the token inside time ranges you choose, such as chart candles. Each
+    row gives their buys, sells and realized PnL inside the selection, beside their whole position on
+    the token. `ranges` is a comma-separated list of `from-to` in unix seconds, end excluded: at most
+    200, within the last 89 days. A sort by PnL ranks the 2,000 largest wallets by volume, as
+    `ranked_within` says. A selection of more than 3,000,000 trades is refused with 422. Paged with
+    `offset`, 100 rows a page, 500 at most. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -285,16 +277,12 @@ async def asyncio_detailed(
 ]:
     """List Mint Selection Traders
 
-     Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the
-    ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection
-    beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding
-    PnL when known), with the selection's totals over every wallet whatever the side filter. ranges =
-    comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈
-    {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default
-    desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the
-    selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over
-    3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required
-    (reveals wallet addresses).
+     The wallets that bought or sold the token inside time ranges you choose, such as chart candles. Each
+    row gives their buys, sells and realized PnL inside the selection, beside their whole position on
+    the token. `ranges` is a comma-separated list of `from-to` in unix seconds, end excluded: at most
+    200, within the last 89 days. A sort by PnL ranks the 2,000 largest wallets by volume, as
+    `ranked_within` says. A selection of more than 3,000,000 trades is refused with 422. Paged with
+    `offset`, 100 rows a page, 500 at most. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -354,16 +342,12 @@ async def asyncio(
 ):
     """List Mint Selection Traders
 
-     Wallets that bought or sold the mint inside the given time ranges (chart candles), read off the
-    ledger's `trades` rows: each wallet's buys, sells, values and realized PnL inside the selection
-    beside its whole position on the mint (the top-traders row) and its token PnL (realized plus holding
-    PnL when known), with the selection's totals over every wallet whatever the side filter. ranges =
-    comma-separated `from-to` unix seconds, end exclusive, at most 200, within the last 89 days. sort ∈
-    {volume,bought,sold,net,swaps,realized,pnl,first} (default volume), order ∈ {asc,desc} (default
-    desc, asc for first); money sorts and min_volume are in `unit`. A pnl-sorted page ranks the
-    selection's 2000 largest wallets by volume and says so in `ranked_within`. A selection over
-    3,000,000 trades is refused with 422. Paged by offset, 100 rows a page, 500 deep. Login required
-    (reveals wallet addresses).
+     The wallets that bought or sold the token inside time ranges you choose, such as chart candles. Each
+    row gives their buys, sells and realized PnL inside the selection, beside their whole position on
+    the token. `ranges` is a comma-separated list of `from-to` in unix seconds, end excluded: at most
+    200, within the last 89 days. A sort by PnL ranks the 2,000 largest wallets by volume, as
+    `ranked_within` says. A selection of more than 3,000,000 trades is refused with 422. Paged with
+    `offset`, 100 rows a page, 500 at most. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):

@@ -215,11 +215,9 @@ def sync_detailed(
 ]:
     """List Active Mints
 
-     Returns the active-mint catalog with windowed stats: one page of the `mint_board` rows that traded
-    inside the `hours` activity gate, ordered by distinct traders desc (the wash-resistant default —
-    pass `sort=trades` for raw swap-count order). By default the list hides low-liquidity (dust /
-    drained-pool) mints — see `min_pool`. Money floors and money sorts are read in `unit`; every row
-    carries both currencies.
+     Returns the tokens that traded in the last `hours`, with their stats, ordered by number of traders.
+    Pass `sort=trades` for the number of trades. Tokens with little liquidity are left out by default:
+    see `min_pool`. Money filters and sorts are read in `unit`, and every row carries both currencies.
 
     Args:
         window (str):
@@ -320,11 +318,9 @@ def sync(
 ):
     """List Active Mints
 
-     Returns the active-mint catalog with windowed stats: one page of the `mint_board` rows that traded
-    inside the `hours` activity gate, ordered by distinct traders desc (the wash-resistant default —
-    pass `sort=trades` for raw swap-count order). By default the list hides low-liquidity (dust /
-    drained-pool) mints — see `min_pool`. Money floors and money sorts are read in `unit`; every row
-    carries both currencies.
+     Returns the tokens that traded in the last `hours`, with their stats, ordered by number of traders.
+    Pass `sort=trades` for the number of trades. Tokens with little liquidity are left out by default:
+    see `min_pool`. Money filters and sorts are read in `unit`, and every row carries both currencies.
 
     Args:
         window (str):
@@ -419,11 +415,9 @@ async def asyncio_detailed(
 ]:
     """List Active Mints
 
-     Returns the active-mint catalog with windowed stats: one page of the `mint_board` rows that traded
-    inside the `hours` activity gate, ordered by distinct traders desc (the wash-resistant default —
-    pass `sort=trades` for raw swap-count order). By default the list hides low-liquidity (dust /
-    drained-pool) mints — see `min_pool`. Money floors and money sorts are read in `unit`; every row
-    carries both currencies.
+     Returns the tokens that traded in the last `hours`, with their stats, ordered by number of traders.
+    Pass `sort=trades` for the number of trades. Tokens with little liquidity are left out by default:
+    see `min_pool`. Money filters and sorts are read in `unit`, and every row carries both currencies.
 
     Args:
         window (str):
@@ -522,11 +516,9 @@ async def asyncio(
 ):
     """List Active Mints
 
-     Returns the active-mint catalog with windowed stats: one page of the `mint_board` rows that traded
-    inside the `hours` activity gate, ordered by distinct traders desc (the wash-resistant default —
-    pass `sort=trades` for raw swap-count order). By default the list hides low-liquidity (dust /
-    drained-pool) mints — see `min_pool`. Money floors and money sorts are read in `unit`; every row
-    carries both currencies.
+     Returns the tokens that traded in the last `hours`, with their stats, ordered by number of traders.
+    Pass `sort=trades` for the number of trades. Tokens with little liquidity are left out by default:
+    see `min_pool`. Money filters and sorts are read in `unit`, and every row carries both currencies.
 
     Args:
         window (str):

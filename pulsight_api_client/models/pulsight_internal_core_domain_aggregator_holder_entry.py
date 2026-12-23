@@ -20,9 +20,8 @@ class PulsightInternalCoreDomainAggregatorHolderEntry:
         is_bundler (bool | Unset):
         is_insider (bool | Unset):
         is_sniper (bool | Unset):
-        label (str | Unset): Label/LabelType identify a known wallet (e.g. "Bybit"/"cex",
-            "Pump.fun Fees"/"fee") from the known-addresses registry; empty when
-            unknown.
+        label (str | Unset): The name of a known wallet, such as "Bybit". `label_type` gives its kind, such as "cex".
+            Empty when unknown.
         label_type (str | Unset):
         owner (str | Unset):
         pct_of_supply (float | Unset): % of circulating, 0..100

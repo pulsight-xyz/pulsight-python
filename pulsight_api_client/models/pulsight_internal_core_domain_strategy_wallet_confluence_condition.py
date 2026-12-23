@@ -32,22 +32,25 @@ class PulsightInternalCoreDomainStrategyWalletConfluenceCondition:
     """
     Attributes:
         count (PulsightInternalCoreDomainStrategyConfluenceCount | Unset):
-        dedup_secs (int | Unset): DedupSecs merges wallets whose trades are within this many seconds of each other into
-            one; absent is 1, 0 turns it off.
-        max_premium_pct (float | Unset): MaxPremiumPct caps how far the price may sit above the counted wallets' average
-            entry, in percent; holders and buyers only.
+        dedup_secs (int | Unset): Counts wallets whose trades are within this many seconds of each other as one. 1 when
+            absent,
+            0 turns it off.
+        max_premium_pct (float | Unset): How far, at most, the price may sit above the counted wallets' average entry,
+            in percent. For
+            holders and buyers only.
         metric (PulsightInternalCoreDomainStrategyConfluenceMetric | Unset):
-        min_buy_sol (float | Unset): MinBuySol is the SOL a wallet must have bought over its position to count; absent
-            is no floor.
-        min_sell_pct (float | Unset): MinSellPct is the share of its position a wallet must have sold to count, required
-            with sellers only.
+        min_buy_sol (float | Unset): The least SOL a wallet must have put in its position to count. Absent means no
+            minimum.
+        min_sell_pct (float | Unset): The share of its position a wallet must have sold to count. Required when sellers
+            are
+            counted, and only then.
         op (PulsightInternalCoreDomainStrategyComparisonOp | Unset):
-        sources (list[PulsightInternalCoreDomainStrategyConfluenceSource] | Unset): Sources records the favorites groups
-            the wallets came from; nothing evaluates it.
-        value (int | Unset): Value is the threshold: 1 to the set size with gte, 0 to one less than the set size with
-            lte.
-        wallets (list[str] | Unset): Wallets is the set, 2 to 50 distinct addresses.
-        window_secs (int | Unset): WindowSecs is the window in seconds, 10 to 604800.
+        sources (list[PulsightInternalCoreDomainStrategyConfluenceSource] | Unset): The favorites groups the wallets
+            came from, for information.
+        value (int | Unset): The number of wallets to compare with: from 1 to all of them with `gte`, from 0 to one less
+            with `lte`.
+        wallets (list[str] | Unset): The wallets, 2 to 50 different addresses.
+        window_secs (int | Unset): The window in seconds, 10 to 604800.
     """
 
     count: PulsightInternalCoreDomainStrategyConfluenceCount | Unset = UNSET

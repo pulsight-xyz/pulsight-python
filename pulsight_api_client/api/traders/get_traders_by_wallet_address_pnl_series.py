@@ -113,9 +113,8 @@ def sync_detailed(
 ]:
     """Get Trader Daily PnL Series
 
-     Returns daily realised PnL points (oldest first) for a trader, folded from its `trader_hourly` rows:
-    realized PnL with the arb take-home, the cost lines, the rewards, net PnL and the transaction
-    record, in both currencies.
+     Returns a trader's PnL per day, oldest first, in both currencies: realized PnL with arbitrage,
+    costs, rewards, net PnL and transactions.
 
     Args:
         wallet_address (str):
@@ -155,9 +154,8 @@ def sync(
 ):
     """Get Trader Daily PnL Series
 
-     Returns daily realised PnL points (oldest first) for a trader, folded from its `trader_hourly` rows:
-    realized PnL with the arb take-home, the cost lines, the rewards, net PnL and the transaction
-    record, in both currencies.
+     Returns a trader's PnL per day, oldest first, in both currencies: realized PnL with arbitrage,
+    costs, rewards, net PnL and transactions.
 
     Args:
         wallet_address (str):
@@ -191,9 +189,8 @@ async def asyncio_detailed(
 ]:
     """Get Trader Daily PnL Series
 
-     Returns daily realised PnL points (oldest first) for a trader, folded from its `trader_hourly` rows:
-    realized PnL with the arb take-home, the cost lines, the rewards, net PnL and the transaction
-    record, in both currencies.
+     Returns a trader's PnL per day, oldest first, in both currencies: realized PnL with arbitrage,
+    costs, rewards, net PnL and transactions.
 
     Args:
         wallet_address (str):
@@ -231,9 +228,8 @@ async def asyncio(
 ):
     """Get Trader Daily PnL Series
 
-     Returns daily realised PnL points (oldest first) for a trader, folded from its `trader_hourly` rows:
-    realized PnL with the arb take-home, the cost lines, the rewards, net PnL and the transaction
-    record, in both currencies.
+     Returns a trader's PnL per day, oldest first, in both currencies: realized PnL with arbitrage,
+    costs, rewards, net PnL and transactions.
 
     Args:
         wallet_address (str):

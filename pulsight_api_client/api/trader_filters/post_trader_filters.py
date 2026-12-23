@@ -106,7 +106,7 @@ def sync_detailed(
 ]:
     """Create Trader Filter
 
-     Creates a new filter preset for the authenticated user.
+     Creates a trader filter preset.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):
@@ -141,7 +141,7 @@ def sync(
 ):
     """Create Trader Filter
 
-     Creates a new filter preset for the authenticated user.
+     Creates a trader filter preset.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):
@@ -170,7 +170,7 @@ async def asyncio_detailed(
 ]:
     """Create Trader Filter
 
-     Creates a new filter preset for the authenticated user.
+     Creates a trader filter preset.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):
@@ -203,7 +203,7 @@ async def asyncio(
 ):
     """Create Trader Filter
 
-     Creates a new filter preset for the authenticated user.
+     Creates a trader filter preset.
 
     Args:
         body (PulsightInternalCorePortsInputFilterCreateRequest):

@@ -26,28 +26,28 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
     """
     Attributes:
         backtest_id (str | Unset):
-        base_fee_sol (float | Unset): BaseFeeSol is the network fee per signature a `reverted` fill's
-            transaction still paid (already inside the summary's base_fees_paid_sol).
-        detail (str | Unset): Detail is a short human-readable specific for the reason (the cap
-            that was full, the drift that tripped the gate, …).
-        fee_sol (float | Unset): FeeSol + TipSol are non-zero only on `reverted`: the priority fee and
-            tip the failed tx still paid (already inside the summary's totals).
+        base_fee_sol (float | Unset): The network fee a `reverted` trade still paid, already in the run's totals.
+        detail (str | Unset): The reason in a few words, such as the limit that was reached.
+        fee_sol (float | Unset): The priority fee a `reverted` trade still paid, already in the run's totals. `tip_sol`
+            stays
+            0: a failed trade pays no tip.
         idx (int | Unset):
-        landing_drift_bps (float | Unset): LandingDriftBps is the adverse-signed drift that tripped a `reverted`
-            fill's slippage gate. Nil otherwise.
+        landing_drift_bps (float | Unset): How far the price moved against you before the trade landed, on a `reverted`
+            one. Absent on
+            the others.
         mint (str | Unset):
-        pool (str | Unset): Pool is the market the triggering swap executed in.
+        pool (str | Unset): The pool of the copied swap.
         reason (PulsightInternalCoreUsecasesBacktestDeclineReason | Unset):
-        requested_sol (float | Unset): RequestedSol is the SOL the buy would have spent, or the SOL the sell
-            would have realised, had it filled. 0 when sizing itself failed.
+        requested_sol (float | Unset): The SOL the trade would have spent or brought. 0 when its size could not be
+            computed.
         side (PulsightInternalCoreUsecasesBacktestSide | Unset):
         source (PulsightInternalCoreUsecasesBacktestTradeSource | Unset):
         tip_sol (float | Unset):
         triggering_swap_sig (str | Unset):
         ts (str | Unset):
-        tx_failed (bool | Unset): TxFailed marks an `insufficient_balance` buy sent while the run's cash
-            was at or below zero: a failed transaction that paid nothing. False on a
-            buy declined before sending because the cash left was short.
+        tx_failed (bool | Unset): True on an `insufficient_balance` buy sent while the cash was at or below zero: it
+            failed and
+            paid nothing. False on a buy that was declined before it was sent.
     """
 
     backtest_id: str | Unset = UNSET

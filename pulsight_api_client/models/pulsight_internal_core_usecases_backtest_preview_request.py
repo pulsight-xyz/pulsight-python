@@ -30,8 +30,7 @@ class PulsightInternalCoreUsecasesBacktestPreviewRequest:
     Attributes:
         def_ (PulsightInternalCoreDomainStrategyStrategyDef | Unset):
         mint (str | Unset):
-        pool (str | Unset): Pool pins the preview to one market of the mint. Empty lets the
-            candle source resolve the dominant pool within the window.
+        pool (str | Unset): The pool to preview. When empty, the token's main pool over the window is used.
         time_range (PulsightInternalCoreUsecasesBacktestTimeRange | Unset):
         timeframe (PulsightInternalCoreDomainAggregatorTimeframe | Unset):
     """

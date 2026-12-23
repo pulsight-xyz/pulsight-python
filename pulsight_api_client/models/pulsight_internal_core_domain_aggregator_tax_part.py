@@ -19,13 +19,11 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTaxPart")
 class PulsightInternalCoreDomainAggregatorTaxPart:
     """
     Attributes:
-        bps (float | Unset): Bps is the share in basis points of the traded value, to two decimals.
-        kind (PulsightInternalCoreDomainAggregatorTaxPartKind | Unset): Kind names the share: `lp` (paid to liquidity
-            providers), `protocol`
-            (the venue), `fund` (the venue's fund), `platform` (the launchpad
-            platform the pool belongs to), `creator` (the coin's creator),
-            `holder_rewards` (the coin's holders), `cashback` (paid back to the
-            trader).
+        bps (float | Unset): The share in basis points of the traded value, to two decimals.
+        kind (PulsightInternalCoreDomainAggregatorTaxPartKind | Unset): Who receives the share: `lp` (liquidity
+            providers), `protocol` (the venue), `fund` (the
+            venue's fund), `platform` (the launchpad), `creator` (the coin's creator), `holder_rewards`
+            (the coin's holders) or `cashback` (paid back to the trader).
     """
 
     bps: float | Unset = UNSET

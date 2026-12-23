@@ -22,7 +22,7 @@ class PulsightInternalCoreDomainAggregatorProgramWindowFigures:
         revenue_lamports (int | Unset):
         spam_rate (float | Unset):
         success_rate (float | Unset):
-        txs (int | Unset): Txs is the landed tx count (incl. no-CPI probes).
+        txs (int | Unset): The number of transactions that succeeded, with the arbitrage attempts that made no trade.
         unique_users (int | Unset):
         venue_volume_lamports (int | Unset):
     """

@@ -108,7 +108,7 @@ def sync_detailed(
 ]:
     """Get Trader by Wallet
 
-     Retrieves a trader's aggregated statistics by their wallet address.
+     Returns one trader's figures.
 
     Args:
         wallet_address (str):
@@ -143,7 +143,7 @@ def sync(
 ):
     """Get Trader by Wallet
 
-     Retrieves a trader's aggregated statistics by their wallet address.
+     Returns one trader's figures.
 
     Args:
         wallet_address (str):
@@ -172,7 +172,7 @@ async def asyncio_detailed(
 ]:
     """Get Trader by Wallet
 
-     Retrieves a trader's aggregated statistics by their wallet address.
+     Returns one trader's figures.
 
     Args:
         wallet_address (str):
@@ -205,7 +205,7 @@ async def asyncio(
 ):
     """Get Trader by Wallet
 
-     Retrieves a trader's aggregated statistics by their wallet address.
+     Returns one trader's figures.
 
     Args:
         wallet_address (str):

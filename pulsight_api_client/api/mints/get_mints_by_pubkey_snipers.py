@@ -119,10 +119,9 @@ def sync_detailed(
 ]:
     """List Mint Snipers
 
-     Launch snipers of one mint (wallets whose first buy is within 30s of the mint's first observed swap)
-    — the SAME set `/risk` counts — in the top-traders row shape: on-chain balance and % of circulating
-    supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent}
-    (default balance). Paged via offset. Login required (reveals wallet addresses).
+     The launch snipers of a token: wallets whose first buy is within 30 seconds of its first swap. They
+    are the wallets `/risk` counts. Each row gives the balance, its share of the supply, the PnL and the
+    first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -166,10 +165,9 @@ def sync(
 ):
     """List Mint Snipers
 
-     Launch snipers of one mint (wallets whose first buy is within 30s of the mint's first observed swap)
-    — the SAME set `/risk` counts — in the top-traders row shape: on-chain balance and % of circulating
-    supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent}
-    (default balance). Paged via offset. Login required (reveals wallet addresses).
+     The launch snipers of a token: wallets whose first buy is within 30 seconds of its first swap. They
+    are the wallets `/risk` counts. Each row gives the balance, its share of the supply, the PnL and the
+    first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -207,10 +205,9 @@ async def asyncio_detailed(
 ]:
     """List Mint Snipers
 
-     Launch snipers of one mint (wallets whose first buy is within 30s of the mint's first observed swap)
-    — the SAME set `/risk` counts — in the top-traders row shape: on-chain balance and % of circulating
-    supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent}
-    (default balance). Paged via offset. Login required (reveals wallet addresses).
+     The launch snipers of a token: wallets whose first buy is within 30 seconds of its first swap. They
+    are the wallets `/risk` counts. Each row gives the balance, its share of the supply, the PnL and the
+    first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -252,10 +249,9 @@ async def asyncio(
 ):
     """List Mint Snipers
 
-     Launch snipers of one mint (wallets whose first buy is within 30s of the mint's first observed swap)
-    — the SAME set `/risk` counts — in the top-traders row shape: on-chain balance and % of circulating
-    supply, and the position's PnL and first buy. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent}
-    (default balance). Paged via offset. Login required (reveals wallet addresses).
+     The launch snipers of a token: wallets whose first buy is within 30 seconds of its first swap. They
+    are the wallets `/risk` counts. Each row gives the balance, its share of the supply, the PnL and the
+    first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):

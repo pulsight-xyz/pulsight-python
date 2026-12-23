@@ -49,9 +49,9 @@ class PulsightInternalCoreDomainAggregatorRiskReport:
         authorities (PulsightInternalCoreDomainAggregatorAuthorityStat | Unset):
         bundlers (PulsightInternalCoreDomainAggregatorBundlerStat | Unset):
         dev (PulsightInternalCoreDomainAggregatorDevStat | Unset):
-        dust_float (bool | Unset): DustFloat reports that the holders' circulating float is under 0.1 % of
-            total supply: Top10 and the cohorts' held shares measure dust, and the
-            concentration rules did not fire on them.
+        dust_float (bool | Unset): True when holders have less than 0.1% of the supply in circulation. The shares held
+            by the
+            top 10, insiders and others then mean little, and the score ignores them.
         holder_count (int | Unset):
         holders (list[PulsightInternalCoreDomainAggregatorHolderEntry] | Unset): top few (summary)
         insiders (PulsightInternalCoreDomainAggregatorCohortStat | Unset):

@@ -16,26 +16,23 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestEstimate")
 class PulsightInternalCoreUsecasesBacktestBacktestEstimate:
     """
     Attributes:
-        credits_ (int | Unset): Credits is what the run is expected to cost in api credits: the
-            token-days it simulates over the tokens its scope admits, at 10 credits
-            per token-day (20 below a one-minute timeframe), doubled for a per-pool
-            run, at least 100, and never more than CreditsHold.
-        credits_hold (int | Unset): CreditsHold is what the submission debits before the run starts: the
-            same price over the scope's token slots. The part above the run's price
-            is refunded once its token selection resolves.
-        estimated_ticks (int | Unset): EstimatedTicks is the run's tick count: candles in the window times
-            the scope's token slots (times the pools per mint on a per-pool run).
-        max_tick_budget (int | Unset): MaxTickBudget is the per-run tick ceiling, an admission limit on a
-            run's size that is independent of its price.
-        max_window_secs (int | Unset): MaxWindowSecs is the longest window the request's timeframe allows, in
-            seconds; 0 means unlimited.
-        mints_count (int | Unset): MintsCount is how many tokens the scope admits over the window: the
-            explicit list, or the strategy's own selection resolved minute by
-            minute as a run resolves it.
-        warnings (list[str] | Unset): Warnings are caveats about the resolution the run would replay, such
-            as a token selection that stopped at its candidate cap.
-        within_budget (bool | Unset): WithinBudget reports EstimatedTicks <= MaxTickBudget.
-        within_window (bool | Unset): WithinWindow reports that the window fits MaxWindowSecs.
+        credits_ (int | Unset): What the run should cost, in api credits: 10 per token and day, 20 below a one-minute
+            timeframe, doubled when each pool is simulated. At least 100, and never more than
+            `credits_hold`.
+        credits_hold (int | Unset): The credits taken before the run starts, for the most tokens it can have. What is
+            above the
+            run's price comes back once its tokens are known.
+        estimated_ticks (int | Unset): The size of the run in ticks: the candles in the window, times its tokens, times
+            their pools
+            when each is simulated.
+        max_tick_budget (int | Unset): The largest run accepted, in ticks, whatever its price.
+        max_window_secs (int | Unset): The longest window the timeframe allows, in seconds. 0 means unlimited.
+        mints_count (int | Unset): How many tokens the run would have: the ones you listed, or those the strategy's own
+            selection finds over the window.
+        warnings (list[str] | Unset): What to know about the tokens found, such as a selection that stopped at its
+            limit.
+        within_budget (bool | Unset): True when `estimated_ticks` is within `max_tick_budget`.
+        within_window (bool | Unset): True when the window is within `max_window_secs`.
     """
 
     credits_: int | Unset = UNSET

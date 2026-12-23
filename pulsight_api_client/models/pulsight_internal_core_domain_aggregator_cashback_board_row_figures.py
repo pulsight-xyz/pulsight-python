@@ -18,9 +18,8 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorCashbackBoardRowFigu
 
 @_attrs_define
 class PulsightInternalCoreDomainAggregatorCashbackBoardRowFigures:
-    """Figures are the figures the request's `f=` clauses compared on this
-    wallet, keyed by each clause's key as sent (`net_profit_7d`). Absent
-    without a clause on a figure; a `tags` or `label` clause has none.
+    """The figures your `f=` filters compared on this wallet, under each filter's key, such as
+    `net_profit_7d`. Absent without a filter on a figure.
 
     """
 

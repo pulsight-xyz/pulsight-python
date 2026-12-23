@@ -16,39 +16,34 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorCashbackClaimRow")
 class PulsightInternalCoreDomainAggregatorCashbackClaimRow:
     """
     Attributes:
-        amount (int | Unset): Amount is the event's raw amount in QuoteMint's base units — a claim's
-            KEPT amount, a payout's receipt — and Priced says whether
-            AmountLamports carries a SOL valuation of it.
-        amount_gross (int | Unset): AmountGross is a cashback claim's RAW swept amount before the part the
-            wallet immediately re-parked; Amount is what it KEPT. They differ on a
-            park-resweep, where kept is legitimately zero and only the gross shows
-            a claim happened at all. Zero on a payout, which cannot be parked.
+        amount (int | Unset): The amount, in base units of `quote_mint`: what the wallet kept from a claim, or received
+            from a payout. `priced` says whether `amount_lamports` gives its value in SOL.
+        amount_gross (int | Unset): The whole cashback taken out by a claim, where `amount` is what the wallet kept: the
+            two
+            differ when it put a part back at once. Zero on a payout.
         amount_lamports (int | Unset):
-        amount_usd (int | Unset): AmountUsd is the event's value on its USD stamp (micro-USD).
-        kind (str | Unset): Kind is RewardKindCashbackClaim or RewardKindHolderReward.
+        amount_usd (int | Unset): The reward's value at execution, in micro-USD.
+        kind (str | Unset): The reward: a cashback claim or a holder reward.
         logo_uri (str | Unset):
-        mint (str | Unset): Mint is the coin that paid a holder reward; empty on a claim, which is
-            per-accumulator rather than per-coin.
+        mint (str | Unset): The coin that paid a holder reward. Empty on a cashback claim.
         name (str | Unset):
-        price_basis (str | Unset): PriceBasis says HOW AmountLamports was arrived at: "money" when the
-            event was paid in WSOL or a USD stablecoin, "pool" when it was valued
-            through the quote's own market at execution, "unpriced" when no SOL
-            value could be stated.
+        price_basis (str | Unset): How `amount_lamports` was found: `money` for a reward paid in SOL or a dollar
+            stablecoin,
+            `pool` for one valued at its market price, `unpriced` for one with no SOL value.
         priced (bool | Unset):
         program (str | Unset):
         quote_decimals (int | Unset):
         quote_logo_uri (str | Unset):
         quote_mint (str | Unset):
         quote_name (str | Unset):
-        quote_symbol (str | Unset): QuoteSymbol / QuoteName / QuoteLogoURI name QuoteMint — the token the
-            reward was actually paid in, which on a holder-rewards coin is its
-            pool's quote and only rarely WSOL. QuoteDecimals scales Amount into
-            whole tokens and is -1 when unknown; it is per-token (PUMP 6, ZEC 8,
-            XMR 12), so a reader must not assume a default.
+        quote_symbol (str | Unset): The symbol of the token the reward was paid in, with its name and logo.
+            `quote_decimals`
+            turns `amount` into whole tokens and is -1 when unknown. It differs from one token to
+            another.
         signature (str | Unset):
-        symbol (str | Unset): Symbol / Name / LogoURI name the paying coin so a payout renders as a
-            token rather than a raw address. Empty on a claim, and on a coin whose
-            metadata has not been fetched yet.
+        symbol (str | Unset): The symbol of the coin that paid the reward, with its name and logo. Empty on a claim, and
+            on
+            a coin whose details are not known yet.
         timestamp (str | Unset):
     """
 

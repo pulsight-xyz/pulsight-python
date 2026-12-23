@@ -111,12 +111,11 @@ def sync_detailed(
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | InternalAdaptersPrimaryHttpHandlerPaginatedCreditLedger
 ]:
-    """Get My Credit Ledger
+    """Get My Credit History
 
-     Returns one page of the caller's credit ledger entries (grants, consumes, refunds), newest first,
-    alongside the total the request matches. `from` and `to` are RFC3339 and bound a half-open [from,
-    to) window; either may be omitted to leave that side unbounded, and `total` counts the window rather
-    than the whole ledger.
+     Returns one page of your credit movements (grants, uses, refunds), newest first, with the total that
+    matches. `from` and `to` are RFC3339 dates: `from` is included, `to` is not, and you can leave out
+    either.
 
     Args:
         limit (int | Unset):
@@ -158,12 +157,11 @@ def sync(
     | InternalAdaptersPrimaryHttpHandlerPaginatedCreditLedger
     | None
 ):
-    """Get My Credit Ledger
+    """Get My Credit History
 
-     Returns one page of the caller's credit ledger entries (grants, consumes, refunds), newest first,
-    alongside the total the request matches. `from` and `to` are RFC3339 and bound a half-open [from,
-    to) window; either may be omitted to leave that side unbounded, and `total` counts the window rather
-    than the whole ledger.
+     Returns one page of your credit movements (grants, uses, refunds), newest first, with the total that
+    matches. `from` and `to` are RFC3339 dates: `from` is included, `to` is not, and you can leave out
+    either.
 
     Args:
         limit (int | Unset):
@@ -199,12 +197,11 @@ async def asyncio_detailed(
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | InternalAdaptersPrimaryHttpHandlerPaginatedCreditLedger
 ]:
-    """Get My Credit Ledger
+    """Get My Credit History
 
-     Returns one page of the caller's credit ledger entries (grants, consumes, refunds), newest first,
-    alongside the total the request matches. `from` and `to` are RFC3339 and bound a half-open [from,
-    to) window; either may be omitted to leave that side unbounded, and `total` counts the window rather
-    than the whole ledger.
+     Returns one page of your credit movements (grants, uses, refunds), newest first, with the total that
+    matches. `from` and `to` are RFC3339 dates: `from` is included, `to` is not, and you can leave out
+    either.
 
     Args:
         limit (int | Unset):
@@ -244,12 +241,11 @@ async def asyncio(
     | InternalAdaptersPrimaryHttpHandlerPaginatedCreditLedger
     | None
 ):
-    """Get My Credit Ledger
+    """Get My Credit History
 
-     Returns one page of the caller's credit ledger entries (grants, consumes, refunds), newest first,
-    alongside the total the request matches. `from` and `to` are RFC3339 and bound a half-open [from,
-    to) window; either may be omitted to leave that side unbounded, and `total` counts the window rather
-    than the whole ledger.
+     Returns one page of your credit movements (grants, uses, refunds), newest first, with the total that
+    matches. `from` and `to` are RFC3339 dates: `from` is included, `to` is not, and you can leave out
+    either.
 
     Args:
         limit (int | Unset):

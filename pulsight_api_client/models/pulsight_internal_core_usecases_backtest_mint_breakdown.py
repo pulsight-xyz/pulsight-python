@@ -17,14 +17,13 @@ class PulsightInternalCoreUsecasesBacktestMintBreakdown:
     """
     Attributes:
         buys (int | Unset):
-        declines (int | Unset): Declines counts the target swaps on the mint a copy exec wanted to act
-            on but did not fill.
-        fees_sol (float | Unset): FeesSol is the swap, tip, platform and transfer fees its fills paid.
+        declines (int | Unset): The number of trades on this token the run wanted to copy and did not.
+        fees_sol (float | Unset): The swap, tip, platform and transfer fees its trades paid.
         first_ts (str | Unset):
-        held_at_end (bool | Unset): HeldAtEnd reports a position still open when the run ended.
+        held_at_end (bool | Unset): A position still open when the run ended.
         last_ts (str | Unset):
         mint (str | Unset):
-        pool (str | Unset): Pool is the pool most of the mint's fills priced on.
+        pool (str | Unset): The pool most of the token's trades used.
         realized_pnl_sol (float | Unset):
         sells (int | Unset):
     """

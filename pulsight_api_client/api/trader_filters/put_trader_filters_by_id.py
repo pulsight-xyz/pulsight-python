@@ -111,7 +111,7 @@ def sync_detailed(
 ]:
     """Update Trader Filter
 
-     Replaces an existing filter preset for the authenticated user.
+     Replaces one of your trader filter presets.
 
     Args:
         id (str):
@@ -149,7 +149,7 @@ def sync(
 ):
     """Update Trader Filter
 
-     Replaces an existing filter preset for the authenticated user.
+     Replaces one of your trader filter presets.
 
     Args:
         id (str):
@@ -181,7 +181,7 @@ async def asyncio_detailed(
 ]:
     """Update Trader Filter
 
-     Replaces an existing filter preset for the authenticated user.
+     Replaces one of your trader filter presets.
 
     Args:
         id (str):
@@ -217,7 +217,7 @@ async def asyncio(
 ):
     """Update Trader Filter
 
-     Replaces an existing filter preset for the authenticated user.
+     Replaces one of your trader filter presets.
 
     Args:
         id (str):

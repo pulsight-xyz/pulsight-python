@@ -16,15 +16,17 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorSafetyEvent")
 class PulsightInternalCoreDomainAggregatorSafetyEvent:
     """
     Attributes:
-        account_target (str | Unset): AccountTarget is the affected token account; set for freeze/thaw.
-        amount (str | Unset): Amount is a decimal token-amount string; set for burn/mint_to.
-        authority_type (str | Unset): AuthorityType ∈ {mint, freeze, account_owner, close_account};
-            set only for kind=authority_change.
+        account_target (str | Unset): The token account frozen or released. Set only for these two events.
+        amount (str | Unset): The amount of tokens, as a decimal string. Set only when tokens are created or burned.
+        authority_type (str | Unset): Which authority changed: mint, freeze, account_owner or close_account. Set only
+            when `kind`
+            is authority_change.
         ix_index (int | Unset):
         kind (str | Unset): Kind ∈ {burn, mint_to, freeze, thaw, authority_change}.
         mint (str | Unset):
-        new_authority (str | Unset): NewAuthority is the new authority pubkey (nil = revoked / empty);
-            set only for kind=authority_change.
+        new_authority (str | Unset): The address that holds the authority now. Null when it was revoked. Set only when
+            `kind` is
+            authority_change.
         signature (str | Unset):
         signer (str | Unset):
         slot (int | Unset):

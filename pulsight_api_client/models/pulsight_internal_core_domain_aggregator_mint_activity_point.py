@@ -19,14 +19,13 @@ class PulsightInternalCoreDomainAggregatorMintActivityPoint:
         fees_lamports (int | Unset):
         fees_micro_usd (int | Unset):
         swaps (int | Unset):
-        tip_trades (int | Unset): TipTrades counts the bucket's buy and sell rows, arbitrage excluded,
-            whose transaction's landing tip was recorded — the denominator of the
-            token page's tipped share. Served with the `tips` field.
-        tipped_trades (int | Unset): TippedTrades counts those of them whose transaction paid a landing
-            tip. Served with the `tips` field.
-        traders (str | Unset): Traders packs one key per wallet with a buy or sell row in the bucket:
-            ClickHouse cityHash64 of the wallet's 32 bytes, 8 bytes little-endian
-            each, base64-encoded. Served with the `traders` field.
+        tip_trades (int | Unset): The minute's buys and sells whose landing tip is known, arbitrage left out: what the
+            tipped
+            share is counted over. Served with the `tips` field.
+        tipped_trades (int | Unset): How many of `tip_trades` paid a landing tip. Served with the `tips` field.
+        traders (str | Unset): The wallets that traded in the minute, one key of 8 bytes each, base64-encoded. The same
+            wallet always has the same key, so you can count distinct wallets over several minutes.
+            Served with the `traders` field.
         ts (int | Unset):
     """
 

@@ -17,12 +17,13 @@ T = TypeVar("T", bound="ServiceStatusDay")
 class ServiceStatusDay:
     """
     Attributes:
-        date (str | Unset): Date is the UTC date, YYYY-MM-DD.
-        degraded_minutes (int | Unset): DegradedMinutes counts the minutes checked degraded.
-        outage_minutes (int | Unset): OutageMinutes counts the minutes checked in outage.
-        state (ServiceStatusDayState | Unset): State colours the day: outage from 10 minutes of outage, degraded from 5
-            minutes of either, no_data without checks.
-        uptime (float | Unset): Uptime is the percentage of the day's checked minutes not in outage; null without any.
+        date (str | Unset): The UTC date, YYYY-MM-DD.
+        degraded_minutes (int | Unset): The number of minutes the service was degraded.
+        outage_minutes (int | Unset): The number of minutes the service was down.
+        state (ServiceStatusDayState | Unset): The day's state: `outage` from 10 minutes of outage, `degraded` from 5
+            minutes of either,
+            `no_data` when nothing was checked.
+        uptime (float | Unset): The share of the day without an outage, in percent. Null when nothing was checked.
     """
 
     date: str | Unset = UNSET

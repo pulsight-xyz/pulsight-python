@@ -53,18 +53,11 @@ def sync_detailed(
 ) -> Response[Any]:
     """Download one part of a day's DEX legs
 
-     Streams, as Parquet (zstd), every DEX leg of the UTC day, on every venue the ledger records, whose
-    pool_id modulo the catalog's parts equals `part`, sorted by pool_id, slot, tx_index, ix_index. A
-    pool's legs are in the same part every day. Columns: pool_id, mint_id, quote_mint_id (u64 ledger
-    ids), dex, ts_ms, slot, tx_index, ix_index, trader (32 raw bytes), is_buy (the base side),
-    base_amount, quote_amount, base_reserve_pre, quote_reserve_pre, base_reserve_post,
-    quote_reserve_post (raw units), value_sol (lamports), swap_fee_bps (0 = unknown), flags,
-    marginal_price_q (f64, raw quote units per raw base unit after the leg: the pool's marginal price,
-    else the leg's own quote_amount / base_amount; 0 = unknown), mayhem (flags & 1: the leg traded a
-    pump.fun bonding curve or PumpSwap pool the ledger knows is in mayhem mode; false when it is not or
-    its mode is unknown), custodial (the leg is pump.fun's Mayhem agent trading through its custody
-    program, not a wallet trading for itself). A request refused before streaming (400, 403, 429) is not
-    charged, and one the server fails to deliver is refunded.
+     Downloads, as Parquet, the swap legs of a UTC day whose `pool_id` modulo the catalog's `parts`
+    equals `part`, ordered by pool_id, slot, tx_index and ix_index. A pool is in the same part every
+    day. The columns are described at https://pulsight.xyz/docs/legs-export. A request refused before
+    the download starts (400, 403, 429) is not charged, and a file Pulsight fails to deliver is
+    refunded.
 
     Args:
         day (str):
@@ -98,18 +91,11 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """Download one part of a day's DEX legs
 
-     Streams, as Parquet (zstd), every DEX leg of the UTC day, on every venue the ledger records, whose
-    pool_id modulo the catalog's parts equals `part`, sorted by pool_id, slot, tx_index, ix_index. A
-    pool's legs are in the same part every day. Columns: pool_id, mint_id, quote_mint_id (u64 ledger
-    ids), dex, ts_ms, slot, tx_index, ix_index, trader (32 raw bytes), is_buy (the base side),
-    base_amount, quote_amount, base_reserve_pre, quote_reserve_pre, base_reserve_post,
-    quote_reserve_post (raw units), value_sol (lamports), swap_fee_bps (0 = unknown), flags,
-    marginal_price_q (f64, raw quote units per raw base unit after the leg: the pool's marginal price,
-    else the leg's own quote_amount / base_amount; 0 = unknown), mayhem (flags & 1: the leg traded a
-    pump.fun bonding curve or PumpSwap pool the ledger knows is in mayhem mode; false when it is not or
-    its mode is unknown), custodial (the leg is pump.fun's Mayhem agent trading through its custody
-    program, not a wallet trading for itself). A request refused before streaming (400, 403, 429) is not
-    charged, and one the server fails to deliver is refunded.
+     Downloads, as Parquet, the swap legs of a UTC day whose `pool_id` modulo the catalog's `parts`
+    equals `part`, ordered by pool_id, slot, tx_index and ix_index. A pool is in the same part every
+    day. The columns are described at https://pulsight.xyz/docs/legs-export. A request refused before
+    the download starts (400, 403, 429) is not charged, and a file Pulsight fails to deliver is
+    refunded.
 
     Args:
         day (str):

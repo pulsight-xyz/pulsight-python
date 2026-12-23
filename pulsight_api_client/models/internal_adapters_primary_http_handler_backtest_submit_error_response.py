@@ -16,11 +16,10 @@ T = TypeVar("T", bound="InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorRes
 class InternalAdaptersPrimaryHttpHandlerBacktestSubmitErrorResponse:
     """
     Attributes:
-        code (str | Unset): Code is CREDIT_EXHAUSTED on a 402 and BACKTEST_LIMIT on a 429.
-        cost (int | Unset): Cost is the credits the submission holds, on a 402: the run's price over
-            its scope's token slots.
+        code (str | Unset): `CREDIT_EXHAUSTED` on a 402, `BACKTEST_LIMIT` on a 429.
+        cost (int | Unset): On a 402, the credits the run needs to start.
         error (str | Unset):
-        limit (int | Unset): Limit is the plan's number of runs pending or running at once, on a 429.
+        limit (int | Unset): On a 429, how many runs your plan lets wait or run at once.
     """
 
     code: str | Unset = UNSET

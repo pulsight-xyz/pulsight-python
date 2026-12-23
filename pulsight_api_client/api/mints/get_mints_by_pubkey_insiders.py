@@ -119,11 +119,10 @@ def sync_detailed(
 ]:
     """List Mint Insiders
 
-     Insiders of one mint (wallets reached from the creator over token transfers, pool inventory and the
-    burn address excluded, up to 500 closest to the creator first) — the SAME set `/risk` counts — in
-    the top-traders row shape. A wallet joins within about a minute of the transfer that reaches it and
-    never leaves. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via
-    offset. Login required (reveals wallet addresses).
+     The insiders of a token: wallets that received it from its creator, directly or through other
+    wallets, at most 500, the closest to the creator first. They are the wallets `/risk` counts. A
+    wallet joins within about a minute of the transfer and never leaves. Paged with `offset`. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -167,11 +166,10 @@ def sync(
 ):
     """List Mint Insiders
 
-     Insiders of one mint (wallets reached from the creator over token transfers, pool inventory and the
-    burn address excluded, up to 500 closest to the creator first) — the SAME set `/risk` counts — in
-    the top-traders row shape. A wallet joins within about a minute of the transfer that reaches it and
-    never leaves. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via
-    offset. Login required (reveals wallet addresses).
+     The insiders of a token: wallets that received it from its creator, directly or through other
+    wallets, at most 500, the closest to the creator first. They are the wallets `/risk` counts. A
+    wallet joins within about a minute of the transfer and never leaves. Paged with `offset`. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -209,11 +207,10 @@ async def asyncio_detailed(
 ]:
     """List Mint Insiders
 
-     Insiders of one mint (wallets reached from the creator over token transfers, pool inventory and the
-    burn address excluded, up to 500 closest to the creator first) — the SAME set `/risk` counts — in
-    the top-traders row shape. A wallet joins within about a minute of the transfer that reaches it and
-    never leaves. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via
-    offset. Login required (reveals wallet addresses).
+     The insiders of a token: wallets that received it from its creator, directly or through other
+    wallets, at most 500, the closest to the creator first. They are the wallets `/risk` counts. A
+    wallet joins within about a minute of the transfer and never leaves. Paged with `offset`. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -255,11 +252,10 @@ async def asyncio(
 ):
     """List Mint Insiders
 
-     Insiders of one mint (wallets reached from the creator over token transfers, pool inventory and the
-    burn address excluded, up to 500 closest to the creator first) — the SAME set `/risk` counts — in
-    the top-traders row shape. A wallet joins within about a minute of the transfer that reaches it and
-    never leaves. sort ∈ {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via
-    offset. Login required (reveals wallet addresses).
+     The insiders of a token: wallets that received it from its creator, directly or through other
+    wallets, at most 500, the closest to the creator first. They are the wallets `/risk` counts. A
+    wallet joins within about a minute of the transfer and never leaves. Paged with `offset`. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):

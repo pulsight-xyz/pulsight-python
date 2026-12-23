@@ -85,9 +85,10 @@ def sync_detailed(
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorCashbackBoardSummary
 ]:
-    """Pump rewards board summary
+    """Pump rewards summary
 
-     Pool totals across both programs, the median wallet and the top earner for a window.
+     The total cashback and holder rewards paid over a window, with the median wallet and the one that
+    earned the most.
 
     Args:
         window (str | Unset):
@@ -120,9 +121,10 @@ def sync(
     | PulsightInternalCoreDomainAggregatorCashbackBoardSummary
     | None
 ):
-    """Pump rewards board summary
+    """Pump rewards summary
 
-     Pool totals across both programs, the median wallet and the top earner for a window.
+     The total cashback and holder rewards paid over a window, with the median wallet and the one that
+    earned the most.
 
     Args:
         window (str | Unset):
@@ -149,9 +151,10 @@ async def asyncio_detailed(
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorCashbackBoardSummary
 ]:
-    """Pump rewards board summary
+    """Pump rewards summary
 
-     Pool totals across both programs, the median wallet and the top earner for a window.
+     The total cashback and holder rewards paid over a window, with the median wallet and the one that
+    earned the most.
 
     Args:
         window (str | Unset):
@@ -182,9 +185,10 @@ async def asyncio(
     | PulsightInternalCoreDomainAggregatorCashbackBoardSummary
     | None
 ):
-    """Pump rewards board summary
+    """Pump rewards summary
 
-     Pool totals across both programs, the median wallet and the top earner for a window.
+     The total cashback and holder rewards paid over a window, with the median wallet and the one that
+    earned the most.
 
     Args:
         window (str | Unset):

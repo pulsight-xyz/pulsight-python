@@ -22,30 +22,25 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorGlobalTipStats")
 class PulsightInternalCoreDomainAggregatorGlobalTipStats:
     """
     Attributes:
-        p50_tip_lamports (float | Unset): P50TipLamports, P90TipLamports and P99TipLamports are the median, 90th
-            and 99th percentile tip (t-digest estimates). Lamports only: there is no
-            USD twin of a percentile.
+        p50_tip_lamports (float | Unset): The median tip. With the 90th and 99th percentiles, it is an estimate, in
+            lamports only.
         p90_tip_lamports (float | Unset):
         p99_tip_lamports (float | Unset):
         previous (PulsightInternalCoreDomainAggregatorTipPeriodStats | Unset):
-        priority_fee_sum (int | Unset): PriorityFeeSum is the priority fees the tipped transactions paid
-            alongside their tips, in lamports.
+        priority_fee_sum (int | Unset): The priority fees the tipped transactions paid alongside their tips, in
+            lamports.
         priority_fee_sum_usd (int | Unset):
-        swap_count (int | Unset): SwapCount is every landed transaction of the period, tipped or not,
-            read off the hourly program plane with each hour weighted by its
-            overlap with the period.
-        tip_avg_lamports (float | Unset): TipAvgLamports is the mean tip per tipped transaction.
+        swap_count (int | Unset): Every transaction of the window, tipped or not.
+        tip_avg_lamports (float | Unset): The mean tip per tipped transaction.
         tip_avg_usd (float | Unset):
-        tip_count (int | Unset): TipCount is the number of tipped transactions.
-        tip_sum_lamports (int | Unset): TipSumLamports is the tips those transactions paid.
+        tip_count (int | Unset): The number of tipped transactions.
+        tip_sum_lamports (int | Unset): The tips those transactions paid.
         tip_sum_usd (int | Unset):
-        tipped_fraction (float | Unset): TippedFraction is tip_count / swap_count (0..1).
-        tipped_volume_fraction (float | Unset): TippedVolumeFraction is tipped_volume_lamports / total_volume_lamports
-            (0..1).
-        tipped_volume_lamports (int | Unset): TippedVolumeLamports is the value the tipped transactions traded.
+        tipped_fraction (float | Unset): `tip_count` / `swap_count`, from 0 to 1.
+        tipped_volume_fraction (float | Unset): `tipped_volume_lamports` / `total_volume_lamports`, from 0 to 1.
+        tipped_volume_lamports (int | Unset): The value the tipped transactions traded.
         tipped_volume_usd (int | Unset):
-        total_volume_lamports (int | Unset): TotalVolumeLamports is the value every landed transaction traded,
-            weighted like SwapCount.
+        total_volume_lamports (int | Unset): The value every transaction of the window traded.
         total_volume_usd (int | Unset):
         window (str | Unset):
     """

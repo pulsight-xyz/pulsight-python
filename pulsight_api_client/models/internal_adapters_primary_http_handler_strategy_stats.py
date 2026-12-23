@@ -23,21 +23,16 @@ class InternalAdaptersPrimaryHttpHandlerStrategyStats:
     """
     Attributes:
         draft (bool | Unset):
-        last_run_at (str | Unset): LastRunAt is when that run finished, or when it was submitted
-            while it has not finished.
-        last_run_pnl_sol (float | Unset): LastRunPnlSol is that run's summary.total_pnl_sol; null until
-            the run has a summary.
-        last_run_status (str | Unset): LastRunStatus is the status of the newest run by created_at,
-            whatever its outcome.
-        last_run_trades (int | Unset): LastRunTrades is that run's summary.trades: every fill, buys
-            included.
-        last_run_win_rate_pct (float | Unset): LastRunWinRatePct is that run's wins / (wins + losses) × 100, the
-            win rate the run page shows; null until the run has closed a trade.
-        run_points (list[InternalAdaptersPrimaryHttpHandlerStrategyRunPoint] | Unset): RunPoints is one point per `done`
-            run among the newest 20 by
-            created_at, in ascending created_at order. Each point carries
-            that run's own total_pnl_sol, never a running sum: runs differ
-            in window and scope, so their PnL does not add up to an equity.
+        last_run_at (str | Unset): When that run finished, or when it was submitted if it has not.
+        last_run_pnl_sol (float | Unset): That run's `summary.total_pnl_sol`. Null until the run has a summary.
+        last_run_status (str | Unset): The status of the newest run.
+        last_run_trades (int | Unset): That run's `summary.trades`: every fill, buys included.
+        last_run_win_rate_pct (float | Unset): That run's win rate, in percent: wins / (wins + losses). Null until the
+            run has closed a
+            trade.
+        run_points (list[InternalAdaptersPrimaryHttpHandlerStrategyRunPoint] | Unset): One point per `done` run among
+            the 20 newest, oldest first. Each has that run's own
+            `total_pnl_sol`: do not add them up, since runs differ in window and tokens.
         total_runs (int | Unset):
     """
 

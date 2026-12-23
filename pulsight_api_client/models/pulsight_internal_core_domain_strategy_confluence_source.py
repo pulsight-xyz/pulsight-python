@@ -16,8 +16,8 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainStrategyConfluenceSource")
 class PulsightInternalCoreDomainStrategyConfluenceSource:
     """
     Attributes:
-        group_id (str | Unset): GroupID is the favorites group, or "ungrouped".
-        synced_at (str | Unset): SyncedAt is when the wallets were taken from the group.
+        group_id (str | Unset): The favorites group, or "ungrouped".
+        synced_at (str | Unset): When the wallets were taken from the group.
     """
 
     group_id: str | Unset = UNSET

@@ -16,10 +16,9 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorMintLaunchBundle")
 class PulsightInternalCoreDomainAggregatorMintLaunchBundle:
     """
     Attributes:
-        measured_at (int | Unset): MeasuredAt is when the bundle became measurable, unix seconds: 302 s
-            after the mint's first trade, when its seal falls due.
-        pct (float | Unset): Pct is the share of supply the launch bundle took, in percent — the
-            risk card's bundled at launch.
+        measured_at (int | Unset): When the bundle was complete, in unix seconds: 302 seconds after the token's first
+            trade.
+        pct (float | Unset): The share of the supply the launch bundle bought, in percent.
     """
 
     measured_at: int | Unset = UNSET

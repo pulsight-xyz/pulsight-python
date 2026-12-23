@@ -22,13 +22,12 @@ T = TypeVar("T", bound="ServiceStatusEntry")
 class ServiceStatusEntry:
     """
     Attributes:
-        days (list[ServiceStatusDay] | Unset): Days is the history, oldest first, one day per UTC date; empty while the
-            history is unreadable.
+        days (list[ServiceStatusDay] | Unset): One entry per UTC day, oldest first. Empty while the history cannot be
+            read.
         key (ServiceStatusEntryKey | Unset): Key identifies the service.
-        name (str | Unset): Name is the service's public name.
-        state (ServiceStatusEntryState | Unset): State is the service's state now, an open incident naming it included.
-        uptime (float | Unset): Uptime is the percentage of checked minutes not in outage over the history window; null
-            without any.
+        name (str | Unset): The service's public name.
+        state (ServiceStatusEntryState | Unset): The service's state now, with any open incident.
+        uptime (float | Unset): The share of the last days without an outage, in percent. Null when nothing was checked.
     """
 
     days: list[ServiceStatusDay] | Unset = UNSET

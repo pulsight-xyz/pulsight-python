@@ -109,7 +109,7 @@ def sync_detailed(
 ]:
     """List Token Filters
 
-     Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
+     Returns your token filter presets for the listing or one of its columns.
 
     Args:
         scope (GetTokenFiltersScope | Unset):  Default: GetTokenFiltersScope.LISTING.
@@ -144,7 +144,7 @@ def sync(
 ):
     """List Token Filters
 
-     Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
+     Returns your token filter presets for the listing or one of its columns.
 
     Args:
         scope (GetTokenFiltersScope | Unset):  Default: GetTokenFiltersScope.LISTING.
@@ -173,7 +173,7 @@ async def asyncio_detailed(
 ]:
     """List Token Filters
 
-     Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
+     Returns your token filter presets for the listing or one of its columns.
 
     Args:
         scope (GetTokenFiltersScope | Unset):  Default: GetTokenFiltersScope.LISTING.
@@ -206,7 +206,7 @@ async def asyncio(
 ):
     """List Token Filters
 
-     Returns the saved Tokens-board filter presets of one surface belonging to the authenticated user.
+     Returns your token filter presets for the listing or one of its columns.
 
     Args:
         scope (GetTokenFiltersScope | Unset):  Default: GetTokenFiltersScope.LISTING.

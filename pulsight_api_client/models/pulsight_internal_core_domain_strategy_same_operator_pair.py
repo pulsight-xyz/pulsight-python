@@ -16,12 +16,12 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainStrategySameOperatorPair")
 class PulsightInternalCoreDomainStrategySameOperatorPair:
     """
     Attributes:
-        a (str | Unset): A is the first wallet, in the order of the set.
+        a (str | Unset): The first wallet, in the order of the set.
         b (str | Unset): B is the second wallet.
-        co_bought_tokens (int | Unset): CoBoughtTokens counts the tokens both entered within 1 second of each other.
-        co_buy_rate (float | Unset): CoBuyRate is CoBoughtTokens divided by SmallerTokens.
-        shared_tokens (int | Unset): SharedTokens counts the tokens both wallets entered in the window.
-        smaller_tokens (int | Unset): SmallerTokens is the smaller of the two wallets' counts of tokens entered.
+        co_bought_tokens (int | Unset): The number of tokens both wallets bought within 1 second of each other.
+        co_buy_rate (float | Unset): `co_bought_tokens` divided by `smaller_tokens`.
+        shared_tokens (int | Unset): The number of tokens both wallets bought in the window.
+        smaller_tokens (int | Unset): The number of tokens bought by the wallet that bought fewer.
     """
 
     a: str | Unset = UNSET

@@ -20,20 +20,19 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardSummary:
     """
     Attributes:
         claim_count (int | Unset):
-        claimed_lamports (int | Unset): ClaimedLamports / ClaimCount: the population's kept claims and their
-            count.
+        claimed_lamports (int | Unset): The cashback these wallets claimed and kept. `claim_count` is the number of
+            claims.
         claimed_usd (int | Unset):
         earned_lamports (int | Unset):
-        earned_usd (int | Unset): The Usd twins are the same population figures on the USD stamps
-            (micro-USD).
-        earners (int | Unset): Earners / EarnedLamports — wallets with any earned cashback in the
-            window, and their summed earnings (the "% of pool" denominator).
+        earned_usd (int | Unset): The cashback earned, in micro-USD at execution, like every field that ends in `_usd`.
+        earners (int | Unset): The number of wallets that earned cashback in the window. `earned_lamports` is what they
+            earned together.
         holder_reward_payouts (int | Unset):
-        holder_rewards_lamports (int | Unset): HolderRewardsLamports / HolderRewardPayouts / RewardsTotalLamports —
-            the same population's holder-reward side and the merged cash-basis
-            total the board ranks on by default.
+        holder_rewards_lamports (int | Unset): The holder rewards these wallets received. `holder_reward_payouts` is the
+            number of payouts,
+            and `rewards_total_lamports` adds the cashback claimed.
         holder_rewards_usd (int | Unset):
-        median_earned_lamports (int | Unset): Population marks.
+        median_earned_lamports (int | Unset): The median cashback earned by these wallets.
         median_earned_usd (int | Unset):
         rank1_earned_lamports (int | Unset):
         rank1_earned_usd (int | Unset):

@@ -94,8 +94,8 @@ def sync_detailed(
 ]:
     """List Mint Migrations
 
-     Returns bonding-curve → AMM graduation events (PumpFun → PumpSwap, Raydium Launchpad → CPMM, Meteora
-    DBC → DAMM v2, etc.) for a single mint.
+     Returns the token's graduations: when it moved from a launch curve to an AMM pool, such as pump.fun
+    to PumpSwap, Raydium LaunchLab to CPMM, or Meteora DBC to DAMM v2.
 
     Args:
         pubkey (str):
@@ -130,8 +130,8 @@ def sync(
 ):
     """List Mint Migrations
 
-     Returns bonding-curve → AMM graduation events (PumpFun → PumpSwap, Raydium Launchpad → CPMM, Meteora
-    DBC → DAMM v2, etc.) for a single mint.
+     Returns the token's graduations: when it moved from a launch curve to an AMM pool, such as pump.fun
+    to PumpSwap, Raydium LaunchLab to CPMM, or Meteora DBC to DAMM v2.
 
     Args:
         pubkey (str):
@@ -160,8 +160,8 @@ async def asyncio_detailed(
 ]:
     """List Mint Migrations
 
-     Returns bonding-curve → AMM graduation events (PumpFun → PumpSwap, Raydium Launchpad → CPMM, Meteora
-    DBC → DAMM v2, etc.) for a single mint.
+     Returns the token's graduations: when it moved from a launch curve to an AMM pool, such as pump.fun
+    to PumpSwap, Raydium LaunchLab to CPMM, or Meteora DBC to DAMM v2.
 
     Args:
         pubkey (str):
@@ -194,8 +194,8 @@ async def asyncio(
 ):
     """List Mint Migrations
 
-     Returns bonding-curve → AMM graduation events (PumpFun → PumpSwap, Raydium Launchpad → CPMM, Meteora
-    DBC → DAMM v2, etc.) for a single mint.
+     Returns the token's graduations: when it moved from a launch curve to an AMM pool, such as pump.fun
+    to PumpSwap, Raydium LaunchLab to CPMM, or Meteora DBC to DAMM v2.
 
     Args:
         pubkey (str):

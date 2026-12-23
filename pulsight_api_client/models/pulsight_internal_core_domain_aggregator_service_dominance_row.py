@@ -16,21 +16,19 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorServiceDominanceRow"
 class PulsightInternalCoreDomainAggregatorServiceDominanceRow:
     """
     Attributes:
-        p50_tip_lamports (float | Unset): P50TipLamports and P90TipLamports are the median and 90th percentile
-            tip paid to this service.
+        p50_tip_lamports (float | Unset): The median tip paid to this service. `p90_tip_lamports` is the 90th
+            percentile.
         p90_tip_lamports (float | Unset):
-        prev_share_pct (float | Unset): PrevSharePct is SharePct over the window of equal length just before
-            this one: 0 for a service absent from it, null for `all` and when the
-            ledger does not cover it.
+        prev_share_pct (float | Unset): `share_pct` over the window just before this one: 0 for a service that was not
+            used then,
+            null for `all` and when Pulsight's data does not go back that far.
         share_pct (float | Unset):
-        tip_avg_lamports (float | Unset): TipAvgLamports is the mean tip per tipped transaction.
+        tip_avg_lamports (float | Unset): The mean tip per tipped transaction.
         tip_avg_usd (float | Unset):
         tip_service (str | Unset):
-        tip_share_pct (float | Unset): TipSharePct is this service's share of the tips paid in the window
-            (0..100).
+        tip_share_pct (float | Unset): This service's share of the tips paid in the window (0..100).
         tip_sum_lamports (int | Unset):
-        tip_sum_usd (int | Unset): TipSumUsd is TipSumLamports on the transactions' USD stamps
-            (micro-USD).
+        tip_sum_usd (int | Unset): The same tips in micro-USD, valued when each transaction executed.
         tipped_count (int | Unset):
     """
 

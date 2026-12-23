@@ -136,22 +136,12 @@ def sync_detailed(
 ]:
     """List Swaps
 
-     Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined;
-    at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool`
-    narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-
-    separated forms, OR-combined — pass the whole set when a token's market spans several pools (a
-    graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}`
-    pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged
-    unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and
-    costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is,
-    keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest
-    rows are returned. Trades go back 90 days. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and
-    cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so
-    pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a
-    second, the page stops before it and the next page returns it whole, so a page can hold fewer than
-    `limit` rows while older rows remain, and a page that is a single second returns that whole second,
-    up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as
-    before_ts until a page comes back empty; no row is skipped or repeated.
+     Returns trades filtered by `mint`, by one or more `trader`, or both; at least one is required.
+    `trader` and `pool` can be repeated or comma-separated, and several pools are combined with OR. Each
+    amount is a `{sol, usd}` pair fixed at execution, in lamports and micro-USD, `null` when it has no
+    price. Trades go back 90 days; without dates, the latest come first. To page, pass the second of the
+    oldest row (`floor(ts_ms / 1000)`) as `before_ts` until a page is empty. A page never stops inside a
+    second, so it can hold fewer rows than `limit`, or up to 5,000 when they all share one second.
 
     Args:
         mint (str | Unset):
@@ -210,22 +200,12 @@ def sync(
 ):
     """List Swaps
 
-     Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined;
-    at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool`
-    narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-
-    separated forms, OR-combined — pass the whole set when a token's market spans several pools (a
-    graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}`
-    pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged
-    unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and
-    costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is,
-    keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest
-    rows are returned. Trades go back 90 days. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and
-    cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so
-    pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a
-    second, the page stops before it and the next page returns it whole, so a page can hold fewer than
-    `limit` rows while older rows remain, and a page that is a single second returns that whole second,
-    up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as
-    before_ts until a page comes back empty; no row is skipped or repeated.
+     Returns trades filtered by `mint`, by one or more `trader`, or both; at least one is required.
+    `trader` and `pool` can be repeated or comma-separated, and several pools are combined with OR. Each
+    amount is a `{sol, usd}` pair fixed at execution, in lamports and micro-USD, `null` when it has no
+    price. Trades go back 90 days; without dates, the latest come first. To page, pass the second of the
+    oldest row (`floor(ts_ms / 1000)`) as `before_ts` until a page is empty. A page never stops inside a
+    second, so it can hold fewer rows than `limit`, or up to 5,000 when they all share one second.
 
     Args:
         mint (str | Unset):
@@ -278,22 +258,12 @@ async def asyncio_detailed(
 ]:
     """List Swaps
 
-     Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined;
-    at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool`
-    narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-
-    separated forms, OR-combined — pass the whole set when a token's market spans several pools (a
-    graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}`
-    pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged
-    unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and
-    costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is,
-    keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest
-    rows are returned. Trades go back 90 days. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and
-    cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so
-    pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a
-    second, the page stops before it and the next page returns it whole, so a page can hold fewer than
-    `limit` rows while older rows remain, and a page that is a single second returns that whole second,
-    up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as
-    before_ts until a page comes back empty; no row is skipped or repeated.
+     Returns trades filtered by `mint`, by one or more `trader`, or both; at least one is required.
+    `trader` and `pool` can be repeated or comma-separated, and several pools are combined with OR. Each
+    amount is a `{sol, usd}` pair fixed at execution, in lamports and micro-USD, `null` when it has no
+    price. Trades go back 90 days; without dates, the latest come first. To page, pass the second of the
+    oldest row (`floor(ts_ms / 1000)`) as `before_ts` until a page is empty. A page never stops inside a
+    second, so it can hold fewer rows than `limit`, or up to 5,000 when they all share one second.
 
     Args:
         mint (str | Unset):
@@ -350,22 +320,12 @@ async def asyncio(
 ):
     """List Swaps
 
-     Returns the ledger's trade rows filtered by `mint` and/or one-or-more `trader` params (AND-combined;
-    at least one required). `trader` may be repeated (trader=a&trader=b) or comma-separated. `pool`
-    narrows to one or more markets by the trade's primary pool and accepts the same repeated/comma-
-    separated forms, OR-combined — pass the whole set when a token's market spans several pools (a
-    graduated token's bonding curve plus the pool it migrated to). Every money field is a `{sol, usd}`
-    pair fixed at execution (lamports and micro-USD); each figure is null only when the row is flagged
-    unpriced in that currency and the figure is 0, so a row flagged unpriced still states the fees and
-    costs it paid. A quote-registry mint (SOL or a registered dollar) lists the legs whose base it is,
-    keyed by the leg, with no realized PnL. All time params are optional; with none supplied the latest
-    rows are returned. Trades go back 90 days. Supports RFC3339 from/to, Unix epoch from_ts/to_ts, and
-    cursor-based before_ts (returns the latest rows strictly older than the cursor — no lower bound, so
-    pagination crosses activity gaps). A page never ends inside a second: when `limit` falls inside a
-    second, the page stops before it and the next page returns it whole, so a page can hold fewer than
-    `limit` rows while older rows remain, and a page that is a single second returns that whole second,
-    up to 5000 rows. Page by passing the oldest returned row's second (`floor(ts_ms / 1000)`) as
-    before_ts until a page comes back empty; no row is skipped or repeated.
+     Returns trades filtered by `mint`, by one or more `trader`, or both; at least one is required.
+    `trader` and `pool` can be repeated or comma-separated, and several pools are combined with OR. Each
+    amount is a `{sol, usd}` pair fixed at execution, in lamports and micro-USD, `null` when it has no
+    price. Trades go back 90 days; without dates, the latest come first. To page, pass the second of the
+    oldest row (`floor(ts_ms / 1000)`) as `before_ts` until a page is empty. A page never stops inside a
+    second, so it can hold fewer rows than `limit`, or up to 5,000 when they all share one second.
 
     Args:
         mint (str | Unset):

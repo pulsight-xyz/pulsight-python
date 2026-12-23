@@ -56,117 +56,81 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         creator (str | Unset):
         decimals (int | Unset):
         dev_holdings (PulsightInternalCoreDomainAggregatorDevHoldings | Unset):
-        dust_float (bool | Unset): DustFloat reports that the holders' circulating float is under 0.1 % of
-            total supply: Top10Pct and the insiders' share measure dust, and the
-            risk score's concentration rules did not fire on them.
+        dust_float (bool | Unset): True when holders have less than 0.1% of the supply in circulation. The shares held
+            by the
+            top 10 and by insiders then mean little, and the risk score ignores them.
         fetch_status (str | Unset):
         first_seen_ts (str | Unset):
         freeze_authority (str | Unset):
-        holder_count (int | Unset): HolderCount is the number of wallets holding a positive balance of
-            this mint, off the sealed holder-stats family of the mint's row (pool
-            inventory excluded by token account); nil until the family is sealed.
+        holder_count (int | Unset): The number of wallets that hold the token. Null until it is known.
         honeypot (PulsightInternalCoreDomainAggregatorMintHoneypot | Unset):
         insiders (PulsightInternalCoreDomainAggregatorMintInsiders | Unset):
-        is_mayhem_mode (bool | Unset): IsMayhemMode flags a Pump.fun "Mayhem"-mode token (its trades route
-            through the Mayhem custody program). Populated on BOTH list and detail;
-            omitted when false.
+        is_mayhem_mode (bool | Unset): True for a token in pump.fun's Mayhem mode. Absent when false.
         last_trade_ts (str | Unset):
         logo_uri (str | Unset):
-        lp_burned (bool | Unset): LpBurned reports whether ANY LP burn is on file for the mint — the same
-            flag the `lp_burned=1` listing filter uses, so the audit glyph and the
-            filter can never disagree.
-        market_cap_usd (float | Unset): MarketCapUsd is the stored latest price × supply, in USD; nil when
-            either is unknown.
+        lp_burned (bool | Unset): True when some of the token's LP was burned, as the `lp_burned=1` filter reads it.
+        market_cap_usd (float | Unset): The latest price × the supply, in USD. Null when either is unknown.
         markets_count (int | Unset):
         matched_pool (PulsightInternalCoreDomainAggregatorMintMatchedPool | Unset):
-        metadata_uri (str | Unset): MetadataURI/FetchStatus are detail-only identity fields the
-            frontend's TokenIdentityCard renders (off-chain JSON link + enrich
-            status). nil on list rows.
+        metadata_uri (str | Unset): The link to the token's metadata. `fetch_status` says whether it could be read. Only
+            on the
+            detail of a token.
         mint (str | Unset):
-        mint_authority (str | Unset): MintAuthority/FreezeAuthority: non-nil = active authority pubkey;
-            nil with AuthoritiesObservedAt set = renounced; nil with
-            AuthoritiesObservedAt nil = unknown (not yet observed).
+        mint_authority (str | Unset): The address that can still mint the token. Null means renounced when
+            `authorities_observed_at` is set, and unknown when it is not. `freeze_authority` works the
+            same way.
         name (str | Unset):
-        price_basis_pool (str | Unset): PriceBasisPool is the pool behind PriceUsd, MarketCapUsd and the
-            windows' pool depth: the mint's reference pool, which a live leg has to
-            trade on to move them. nil when the mint has no priced reference pool.
-        price_sparkline (list[float] | Unset): PriceSparkline is the mint's recent price shape in USD per whole token,
-            oldest→newest, rounded to 6 significant digits: a SHAPE the client
-            normalises to its own min/max, not a price read. On the listing each
-            value is the mint's close at the end of one bucket of the regular grid
-            PriceSparklineGrid describes — the stamped USD price of its latest
-            priced trade on any of its pools, the rule the windows' price change
-            closes on — over the last 96 buckets or since its first traded bucket,
-            an outlier or a bucket with no trade carrying the previous close; on
-            the token page, the default market's closes of every traded minute of
-            the last 24h, at most 96. Omitted below 2 points.
+        price_basis_pool (str | Unset): The pool behind `price_usd`, `market_cap_usd` and the liquidity: the token's
+            main one. Null
+            when it has none with a price.
+        price_sparkline (list[float] | Unset): The token's recent prices in USD per whole token, oldest first, to draw a
+            small chart. In the
+            listing, one price per step of `price_sparkline_grid`, 96 at most; a step without a trade
+            repeats the price before it. On the detail of a token, the closes of the last 24 hours, 96 at
+            most. Absent under 2 points.
         price_sparkline_grid (PulsightInternalCoreDomainAggregatorPriceSparklineGrid | Unset):
-        price_usd (float | Unset): PriceUsd is the stored latest price per WHOLE token in USD (the
-            reference pool's per-raw-unit stamp scaled by the mint's decimals);
-            nil when the mint has no priced reference pool or unknown decimals.
-        risk_score (int | Unset): RiskScore/RiskVerdict are a fast at-a-glance risk score (0..100 +
-            low|caution|high|critical) computed from the signals already on this row
-            (authorities, honeypot/copycat/sell-trap, dev %, bundle, top-10
-            concentration, lifetime fees per tx, trader quality) via the same
-            domain ScoreRisk as the per-mint risk card. The listing omits the inputs
-            that need per-mint queries (snipers, insider %, liquidity), so this is a
-            LOWER BOUND of the card's full score — the token page is authoritative.
-            nil only if scoring was skipped.
+        price_usd (float | Unset): The latest price in USD per whole token. Null when unknown.
+        risk_score (int | Unset): How risky the token looks, from 0 to 100, with `risk_verdict` in words: low, caution,
+            high or
+            critical. In the listing it leaves out snipers, insiders and liquidity, so the score on
+            `/risk` can be higher. Null when it could not be computed.
         risk_verdict (str | Unset):
         sell_count (int | Unset):
-        short_windows_through (str | Unset): ShortWindowsThrough is, on the listing, the newest second of the mint's
-            trades its 1m, 5m and 1h windows count, read with them: a trade of a
-            later second is not in those windows. nil on the detail page.
-        sniper_pct (float | Unset): SniperPct is the share of circulating supply the mint's snipers hold, in
-            percent (0..100), off the same holder-stats plane as Top10Pct — the
-            figure the risk card's sniper cohort reads. nil until the plane has
-            measured the mint's sniper cohort.
+        short_windows_through (str | Unset): The second up to which the 1m, 5m and 1h windows count trades. Only in the
+            listing.
+        sniper_pct (float | Unset): The share of the supply the token's launch snipers hold, in percent. Null until it
+            is known.
         stats (PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset):
-        supply (str | Unset): Supply is the on-chain total supply (decimal string, raw
-            smallest units); nil until the enricher has decoded the mint account.
-            Populated on the list path to back the market-cap column.
-        swap_count (int | Unset): Activity counts, in trades: a wallet's buy or its sell of the token in
-            one transaction, however many pools it was routed through, arbitrage
-            left out. On the listing they count the `?hours` gate the page was
-            filtered on, off the board row's gate counters; on the detail page
-            SwapCount, BuyCount and SellCount are lifetime and TraderCount is 0.
-            MarketsCount is the number of pools the mint trades in. LastTradeTS is
-            the mint's newest trade the row counts: on the listing, its board
-            generation's, which the counts, the 24h window, TotalFeesSol and the
-            price fields include and a later trade is not in.
+        supply (str | Unset): The token's total supply on chain, in raw units, as a decimal string. Null until it is
+            known.
+        swap_count (int | Unset): The number of trades: a wallet's buy or sell of the token in one transaction, through
+            any
+            number of pools, arbitrage left out. In the listing, the counts cover the last `hours`. On
+            the detail of a token, they cover its whole life, and `trader_count` is 0.
         symbol (str | Unset):
         tax (PulsightInternalCoreDomainAggregatorTax | Unset):
-        tipped_share_pct (float | Unset): TippedSharePct — share of the mint's trades whose transaction paid a
-            landing tip, in percent, over every trade since tips were recorded and
-            arbitrage excluded. nil until 20 such trades.
-        top10_pct (float | Unset): Top10Pct is the top-10 holder concentration as a PERCENT of circulating
-            supply (0..100), off the mint's holder-stats plane — the figure the
-            listing's Distribution column leads with. nil until the plane has
-            folded the mint's holders.
-        top_dex (str | Unset): TopDex is the slug of the DEX the token mostly trades on: that of its
-            busiest pool by volume, or, once the token has graduated, that of the pool
-            it graduated to for as long as its closed launch curve is the busiest.
-            Same vocabulary as `?dex=`. Absent when unknown.
-        total_fees_sol (int | Unset): TotalFeesSol — LIFETIME network fees paid trading the mint, in
-            lamports: tx fees (base + priority) plus MEV tips over its trades.
-            Unlike the listing's counts above it is NOT hours-window-bound. nil
-            when the mint has no trades on file.
-        total_fees_usd (int | Unset): TotalFeesUsd is the same figure on the USD stamps (micro-USD).
-        total_tx_count (int | Unset): TotalTxCount — LIFETIME trade count for the mint, on the same basis as
-            TotalFeesSol. It is the fee figure's denominator: the bot-fee-pattern
-            risk rule scores fees PER transaction, so the two must share a basis —
-            the hours-window SwapCount would not. nil whenever TotalFeesSol is.
+        tipped_share_pct (float | Unset): The share of the token's trades that paid a landing tip, in percent, arbitrage
+            left out. Null
+            under 20 trades.
+        top10_pct (float | Unset): The share of the circulating supply the 10 largest holders have, in percent. Null
+            until it is
+            known.
+        top_dex (str | Unset): The DEX the token mostly trades on, with the same values as `dex`. After a graduation, it
+            is
+            the DEX of the new pool. Absent when unknown.
+        total_fees_sol (int | Unset): The network fees and tips paid to trade the token since its creation, in lamports.
+            Null when
+            it never traded.
+        total_fees_usd (int | Unset): The same figure in micro-USD.
+        total_tx_count (int | Unset): The number of trades since the token's creation, on the same basis as
+            `total_fees_sol`:
+            divide one by the other to get the fee per trade. Null when it never traded.
         trader_count (int | Unset):
         trader_quality (PulsightInternalCoreDomainAggregatorMintTraderQuality | Unset):
-        unique_traders (int | Unset): UniqueTraders is the LIFETIME number of distinct wallets that traded
-            this mint (the insert-time `mint_traders` plane on the detail path, the
-            holder-stats traders on the list path), as opposed to TraderCount, the
-            count over the `?hours` gate; nil when unavailable.
-        verified (bool | Unset): Verified marks a mint on the curated verified token list (Jupiter's,
-            refreshed hourly by the jupverified registry). Also the copycat
-            CANONICAL exemption: a verified member of a name-dupe farm keeps its
-            listing spot and loses the copycat badge while the clones stay
-            flagged. Omitted when false or when no registry is wired.
+        unique_traders (int | Unset): The number of wallets that ever traded the token, where `trader_count` covers the
+            last
+            `hours`. Null when unknown.
+        verified (bool | Unset): True for a token on Jupiter's verified list. Absent when false.
     """
 
     authorities_observed_at: str | Unset = UNSET

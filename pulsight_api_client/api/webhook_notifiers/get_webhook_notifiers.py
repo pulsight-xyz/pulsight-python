@@ -86,7 +86,7 @@ def sync_detailed(
 ]:
     """List Webhook Notifiers
 
-     Returns a list of webhook notifiers belonging to the authenticated user.
+     Returns your webhook notifiers.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -115,7 +115,7 @@ def sync(
 ):
     """List Webhook Notifiers
 
-     Returns a list of webhook notifiers belonging to the authenticated user.
+     Returns your webhook notifiers.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,7 +139,7 @@ async def asyncio_detailed(
 ]:
     """List Webhook Notifiers
 
-     Returns a list of webhook notifiers belonging to the authenticated user.
+     Returns your webhook notifiers.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,7 +166,7 @@ async def asyncio(
 ):
     """List Webhook Notifiers
 
-     Returns a list of webhook notifiers belonging to the authenticated user.
+     Returns your webhook notifiers.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

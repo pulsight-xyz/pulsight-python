@@ -44,12 +44,9 @@ def sync_detailed(
 ) -> Response[Any]:
     """Download the quotes launch venues declared
 
-     Streams, as Parquet (zstd), every mint a pool of a venue that names its base — PumpSwap, the pump
-    bonding curve, Raydium LaunchLab, Meteora DBC — quotes in, with the earliest first swap of such a
-    pool the ledger saw: mint_id (u64 ledger id), mint (base58) and first_slot. A pool counts by its
-    merged ledger row, when it names a quote and its base is neither that quote nor a money mint (WSOL
-    or a ledger dollar). The set only grows, except where a backfill dates a declaration earlier. Free,
-    and refused like the parts (400, 403, 429) before streaming.
+     Downloads, as a Parquet file, the tokens that PumpSwap, pump.fun bonding curve, Raydium LaunchLab
+    and Meteora DBC pools are quoted in, each with the first slot it was seen as a quote. Free. The
+    columns are described at https://pulsight.xyz/docs/legs-export
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -74,12 +71,9 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """Download the quotes launch venues declared
 
-     Streams, as Parquet (zstd), every mint a pool of a venue that names its base — PumpSwap, the pump
-    bonding curve, Raydium LaunchLab, Meteora DBC — quotes in, with the earliest first swap of such a
-    pool the ledger saw: mint_id (u64 ledger id), mint (base58) and first_slot. A pool counts by its
-    merged ledger row, when it names a quote and its base is neither that quote nor a money mint (WSOL
-    or a ledger dollar). The set only grows, except where a backfill dates a declaration earlier. Free,
-    and refused like the parts (400, 403, 429) before streaming.
+     Downloads, as a Parquet file, the tokens that PumpSwap, pump.fun bonding curve, Raydium LaunchLab
+    and Meteora DBC pools are quoted in, each with the first slot it was seen as a quote. Free. The
+    columns are described at https://pulsight.xyz/docs/legs-export
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

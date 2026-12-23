@@ -16,10 +16,10 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorPriceSparklineGrid")
 class PulsightInternalCoreDomainAggregatorPriceSparklineGrid:
     """
     Attributes:
-        as_of (str | Unset): AsOf is when the closes were read: a trade after it is not in them.
-        last_bucket (str | Unset): LastBucket is the start of the newest bucket, the one holding AsOf.
-        step_secs (int | Unset): StepSecs is the width of one bucket in seconds, the narrowest of 1, 5,
-            15, 30, 60, 300 and 900 whose 96 buckets cover the mint's age.
+        as_of (str | Unset): When the prices were read. A later trade is not in them.
+        last_bucket (str | Unset): The start of the newest step, the one that holds `as_of`.
+        step_secs (int | Unset): The length of a step in seconds: 1, 5, 15, 30, 60, 300 or 900, according to the token's
+            age.
     """
 
     as_of: str | Unset = UNSET

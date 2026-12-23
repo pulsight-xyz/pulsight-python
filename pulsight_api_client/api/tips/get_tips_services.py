@@ -92,10 +92,9 @@ def sync_detailed(
 ]:
     """Tip service dominance
 
-     Every tip service with a tipped transaction in the window, by tipped transactions descending: its
-    share of the tipped transactions and of the tips paid, the tips in both currencies, the mean, median
-    and 90th percentile tip, and `prev_share_pct`, its share over the window of equal length before
-    (null for `all` and when the ledger does not cover it).
+     Every tip service used in the window, most used first. Each has its share of the tipped transactions
+    and of the tips paid, its tips in both currencies, and the mean, median and 90th percentile tip.
+    `prev_share_pct` is its share over the window before, `null` for `all`.
 
     Args:
         window (str | Unset):
@@ -130,10 +129,9 @@ def sync(
 ):
     """Tip service dominance
 
-     Every tip service with a tipped transaction in the window, by tipped transactions descending: its
-    share of the tipped transactions and of the tips paid, the tips in both currencies, the mean, median
-    and 90th percentile tip, and `prev_share_pct`, its share over the window of equal length before
-    (null for `all` and when the ledger does not cover it).
+     Every tip service used in the window, most used first. Each has its share of the tipped transactions
+    and of the tips paid, its tips in both currencies, and the mean, median and 90th percentile tip.
+    `prev_share_pct` is its share over the window before, `null` for `all`.
 
     Args:
         window (str | Unset):
@@ -162,10 +160,9 @@ async def asyncio_detailed(
 ]:
     """Tip service dominance
 
-     Every tip service with a tipped transaction in the window, by tipped transactions descending: its
-    share of the tipped transactions and of the tips paid, the tips in both currencies, the mean, median
-    and 90th percentile tip, and `prev_share_pct`, its share over the window of equal length before
-    (null for `all` and when the ledger does not cover it).
+     Every tip service used in the window, most used first. Each has its share of the tipped transactions
+    and of the tips paid, its tips in both currencies, and the mean, median and 90th percentile tip.
+    `prev_share_pct` is its share over the window before, `null` for `all`.
 
     Args:
         window (str | Unset):
@@ -198,10 +195,9 @@ async def asyncio(
 ):
     """Tip service dominance
 
-     Every tip service with a tipped transaction in the window, by tipped transactions descending: its
-    share of the tipped transactions and of the tips paid, the tips in both currencies, the mean, median
-    and 90th percentile tip, and `prev_share_pct`, its share over the window of equal length before
-    (null for `all` and when the ledger does not cover it).
+     Every tip service used in the window, most used first. Each has its share of the tipped transactions
+    and of the tips paid, its tips in both currencies, and the mean, median and 90th percentile tip.
+    `prev_share_pct` is its share over the window before, `null` for `all`.
 
     Args:
         window (str | Unset):

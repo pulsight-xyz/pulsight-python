@@ -19,38 +19,33 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestExecutionCosts")
 class PulsightInternalCoreUsecasesBacktestExecutionCosts:
     """
     Attributes:
-        ata_rent_lamports (int | Unset): AtaRentLamports is the rent deposit of the token account a position
-            opens: it leaves the cash at the position's opening fill and comes back
-            when a sale closes the position entirely, so it is locked capital, never
-            P&L, and stays locked while any remainder rides. Default 2039280.
-        base_fee_lamports (int | Unset): BaseFeeLamports is the network fee each transaction pays per signature,
-            on every fill and every reverted fill. Default 5000.
-        buy_dropped_rate (float | Unset): BuyDroppedRate is the share of sent buys that never reach the chain
-            (dropped or expired): the buy fills nothing and pays nothing. 0..1,
-            default 0 until the live calibration is validated.
-        buy_failed_rate (float | Unset): BuyFailedRate is the share of sent buys that land on chain and fail for
-            a cause the run does not simulate itself: the buy fills nothing, burns
-            its priority fee and base fee, and its tip rolls back with it. 0..1,
+        ata_rent_lamports (int | Unset): The deposit of the token account a position opens, in lamports. It leaves the
+            cash when the
+            position opens and comes back when it is entirely sold. Default 2039280.
+        base_fee_lamports (int | Unset): The network fee of each transaction, in lamports. Default 5000.
+        buy_dropped_rate (float | Unset): The share of buys that never reach the chain: nothing is bought and nothing is
+            paid. 0 to 1,
             default 0.
-        landing_seed (int | Unset): LandingSeed seeds the draw that decides which transactions do not land:
-            each one is drawn from the seed, the mint, the side, the attempt and the
-            triggering swap's signature (a candle-driven fill's second otherwise),
-            so a run and its re-run lose the same transactions. Default 0.
-        sell_dropped_rate (float | Unset): SellDroppedRate is the share of sent sales that never reach the chain:
-            the position stays open and nothing is paid; the sale is sent again as
-            the exit's retry_attempts allow (3 times for a scope exit), else its
-            exit re-arms. 0..1, default 0.
-        sell_failed_rate (float | Unset): SellFailedRate is the share of sent sales that land on chain and fail:
-            as a dropped sale, plus its priority fee and base fee burned and its tip
-            rolled back. 0..1, default 0.
-        tip_providers (list[str] | Unset): TipProviders names the landing providers a live transaction is sent
-            through (helius, jito, nextblock, …). Each raises the exec node's tip to
-            its floor and, when the node sets none, pays its default tip. Empty
-            (default) charges the exec node's tip as it stands.
+        buy_failed_rate (float | Unset): The share of buys that land and fail: nothing is bought, and the priority and
+            network fees
+            are paid, not the tip. 0 to 1, default 0.
+        landing_seed (int | Unset): Chooses which transactions are lost. The same request with the same seed loses the
+            same ones.
+            Default 0.
+        sell_dropped_rate (float | Unset): The share of sales that never reach the chain: the position stays open and
+            nothing is paid.
+            The sale is sent again as `retry_attempts` allows. 0 to 1, default 0.
+        sell_failed_rate (float | Unset): The share of sales that land and fail: the position stays open, and the
+            priority and network
+            fees are paid, not the tip. 0 to 1, default 0.
+        tip_providers (list[str] | Unset): The services your transactions are sent through, such as helius, jito or
+            nextblock. Each
+            raises the tip to its minimum, and pays its default tip when the action sets none. Empty by
+            default: the action's tip is charged as it is.
         tip_submission (PulsightInternalCoreUsecasesBacktestTipSubmission | Unset):
-        wsol_rent_lamports (int | Unset): WsolRentLamports is the rent deposit of the run's WSOL account, taken
-            from the cash once, at the run's first buy, and locked for the rest of
-            the run. Default 2039280.
+        wsol_rent_lamports (int | Unset): The deposit of the run's WSOL account, in lamports, taken at its first buy and
+            locked until
+            the end. Default 2039280.
     """
 
     ata_rent_lamports: int | Unset = UNSET

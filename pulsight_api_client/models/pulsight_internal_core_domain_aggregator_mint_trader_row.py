@@ -16,32 +16,30 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorMintTraderRow")
 class PulsightInternalCoreDomainAggregatorMintTraderRow:
     """
     Attributes:
-        arb_tx_count (int | Unset): ArbTxCount is the position's arbitrage-flagged trade rows, as on
-            TraderTokenPosition.ArbTxCount: shown alongside buy/sell, never
-            subtracted.
+        arb_tx_count (int | Unset): How many of the position's trades were arbitrage. They are also in the buy and sell
+            counts.
         buy_tx_count (int | Unset):
         cost_basis_lamports (str | Unset):
-        cost_basis_usd (str | Unset): The Usd twins are the position's figures on its trades' USD stamps
-            (micro-USD); HoldingPnlUsd is the same realizable exit marked in USD.
-        directional_buy_tx_count (int | Unset): DirectionalBuyTxCount / DirectionalSellTxCount carry the same position
-            counters as buy_tx_count / sell_tx_count.
+        cost_basis_usd (str | Unset): The cost of the position in micro-USD at execution, like every field that ends in
+            `_usd`.
+        directional_buy_tx_count (int | Unset): The same count as `buy_tx_count`. `directional_sell_tx_count` is the
+            same as `sell_tx_count`.
         directional_sell_tx_count (int | Unset):
         first_buy_ts (str | Unset):
         holding_pnl_lamports (int | Unset):
         holding_pnl_usd (int | Unset):
-        initial_pct_of_supply (float | Unset): InitialPctOfSupply is a bundler's net launch acquisition as % of total
-            supply, set only on the bundlers path.
+        initial_pct_of_supply (float | Unset): What a bundler bought at launch, in percent of the supply. Only in the
+            list of bundlers.
         is_bundler (bool | Unset):
         is_insider (bool | Unset):
         is_sniper (bool | Unset):
-        label (str | Unset): Label/LabelType identify a known wallet (CEX/fee/...) from the
-            known-addresses registry; empty when unknown.
+        label (str | Unset): The name of a known wallet, such as "Bybit". `label_type` gives its kind, such as "cex".
+            Empty when unknown.
         label_type (str | Unset):
         last_active_ts (str | Unset):
-        pct_of_supply (float | Unset): PctOfSupply is the holder's % of circulating supply, set on the
-            top-holders and cohort paths (from the on-chain `holder_accounts`).
-            nil on the top-traders path. IsSniper/IsBundler/IsInsider flag cohort
-            membership on every per-mint trader list.
+        pct_of_supply (float | Unset): The share of the circulating supply the wallet holds, in percent. Null in the top
+            traders.
+            `is_sniper`, `is_bundler` and `is_insider` say whether the wallet is one of them.
         realized_profit (int | Unset):
         realized_profit_usd (int | Unset):
         sell_tx_count (int | Unset):

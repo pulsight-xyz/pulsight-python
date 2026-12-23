@@ -89,11 +89,11 @@ def sync_detailed(
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorProgramBoardSummary
 ]:
-    """Programs board summary
+    """Programs summary
 
-     Board-level aggregates (volume routed, revert share, revenue extracted, programs indexed, new today,
-    median, top-10 concentration) plus the log-binned volume distribution and per-metric filter
-    histograms, computed over the same derived rows the leaderboard serves.
+     The totals of the programs board (volume, share of failed transactions, revenue, programs, new
+    today, median, share of the top 10), with the distribution of the volume and of each filter's
+    figure.
 
     Args:
         board (str | Unset):
@@ -129,11 +129,11 @@ def sync(
     | PulsightInternalCoreDomainAggregatorProgramBoardSummary
     | None
 ):
-    """Programs board summary
+    """Programs summary
 
-     Board-level aggregates (volume routed, revert share, revenue extracted, programs indexed, new today,
-    median, top-10 concentration) plus the log-binned volume distribution and per-metric filter
-    histograms, computed over the same derived rows the leaderboard serves.
+     The totals of the programs board (volume, share of failed transactions, revenue, programs, new
+    today, median, share of the top 10), with the distribution of the volume and of each filter's
+    figure.
 
     Args:
         board (str | Unset):
@@ -163,11 +163,11 @@ async def asyncio_detailed(
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorProgramBoardSummary
 ]:
-    """Programs board summary
+    """Programs summary
 
-     Board-level aggregates (volume routed, revert share, revenue extracted, programs indexed, new today,
-    median, top-10 concentration) plus the log-binned volume distribution and per-metric filter
-    histograms, computed over the same derived rows the leaderboard serves.
+     The totals of the programs board (volume, share of failed transactions, revenue, programs, new
+    today, median, share of the top 10), with the distribution of the volume and of each filter's
+    figure.
 
     Args:
         board (str | Unset):
@@ -201,11 +201,11 @@ async def asyncio(
     | PulsightInternalCoreDomainAggregatorProgramBoardSummary
     | None
 ):
-    """Programs board summary
+    """Programs summary
 
-     Board-level aggregates (volume routed, revert share, revenue extracted, programs indexed, new today,
-    median, top-10 concentration) plus the log-binned volume distribution and per-metric filter
-    histograms, computed over the same derived rows the leaderboard serves.
+     The totals of the programs board (volume, share of failed transactions, revenue, programs, new
+    today, median, share of the top 10), with the distribution of the volume and of each filter's
+    figure.
 
     Args:
         board (str | Unset):

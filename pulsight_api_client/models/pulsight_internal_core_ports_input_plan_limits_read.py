@@ -24,24 +24,19 @@ class PulsightInternalCorePortsInputPlanLimitsRead:
     Attributes:
         can_use_tag_event_filters (bool | Unset):
         can_view_full_data (bool | Unset):
-        max_concurrent_backtests (int | Unset): MaxConcurrentBacktests caps the account's backtest runs pending or
-            running at once, 0 meaning unlimited. It carries the per-tier
-            `tier_plan_limits` override, not the compiled-in default.
+        max_concurrent_backtests (int | Unset): The most backtests the account can have waiting or running at once. 0
+            means unlimited.
         max_filters (int | Unset):
-        max_strategies (int | Unset): MaxStrategies is the strategy cap, 0 meaning UNLIMITED (see
-            subscription.PlanLimits.MaxStrategies). It carries the per-tier
-            `tier_plan_limits` override, not the compiled-in default.
+        max_strategies (int | Unset): The most strategies the account can save. 0 means unlimited.
         max_webhooks (int | Unset):
         mcp_access (bool | Unset):
-        stream_connections (int | Unset): StreamConnections caps the account's concurrent Datastream streams; 0 means
-            the plan has no stream.
-        stream_credits_per_mb (int | Unset): StreamCreditsPerMB is the credits a megabyte (10^6 bytes) of weighted
-            stream data costs.
-        stream_firehose (bool | Unset): StreamFirehose opens the firehose rooms.
-        stream_monthly_mb_cap (int | Unset): StreamMonthlyMBCap caps the unweighted megabytes streamed per UTC month; 0
-            means no cap.
+        stream_connections (int | Unset): The most streams the account can open at once. 0 means the plan has no stream.
+        stream_credits_per_mb (int | Unset): The credits a megabyte (10^6 bytes) of weighted stream data costs.
+        stream_firehose (bool | Unset): Whether the plan opens the firehose rooms.
+        stream_monthly_mb_cap (int | Unset): The most data the account can stream per UTC month, in megabytes. 0 means
+            no cap.
         stream_multipliers (PulsightInternalCorePortsInputStreamMultipliers | Unset):
-        stream_rooms (int | Unset): StreamRooms caps the rooms one stream may hold.
+        stream_rooms (int | Unset): The most rooms one stream can hold.
     """
 
     can_use_tag_event_filters: bool | Unset = UNSET

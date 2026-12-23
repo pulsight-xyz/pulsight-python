@@ -17,35 +17,26 @@ class PulsightInternalCoreDomainAggregatorProgramBoardRow:
     """
     Attributes:
         arb_txs (int | Unset):
-        category (str | Unset): Category is the RESOLVED category: assigned identity > embedded
-            program seed > 7d auto-arb rule > "unknown".
+        category (str | Unset): The program's category. "unknown" when Pulsight has none for it.
         censored (bool | Unset):
         failed_txs (int | Unset):
         first_seen_ms (int | Unset):
         last_seen_ms (int | Unset):
-        logo_uri (str | Unset): LogoURI is the program's assigned identity logo, falling back to the
-            embedded seed's self-hosted mirror path (/program-logos/…); empty
-            when the program has none.
-        name (str | Unset): Name is the program's assigned identity name, falling back to the
-            embedded seed name; empty when unnamed.
+        logo_uri (str | Unset): The program's logo. Empty when it has none.
+        name (str | Unset): The program's name. Empty when it has none.
         non_swap_rate (float | Unset):
         program_id (str | Unset):
         rank (int | Unset):
-        revenue_lamports (int | Unset): RevenueLamports is category-gated (ProgramRevenueLamports): net arb
-            extraction for arbitrage programs (can be negative — an unprofitable
-            bot), decoded venue fees for amm/dex programs, and 0 ("not measured")
-            for routers, unknowns and every other category.
+        revenue_lamports (int | Unset): The program's revenue, in lamports: the net profit of an arbitrage program,
+            which can be
+            negative, or the fees of a DEX. 0 for every other category, where it is not measured.
         spam_rate (float | Unset):
-        spark (list[int] | Unset): Spark is the program's daily volume over the trailing 7 days
-            (lamports, oldest first; role-matched like VolumeLamports). Only
-            populated on the rows a page actually returns.
+        spark (list[int] | Unset): The program's volume per day over the last 7 days, in lamports, oldest first.
         success_rate (float | Unset):
-        txs (int | Unset): Txs is the landed tx count (incl. no-CPI probes).
+        txs (int | Unset): The number of transactions that succeeded, with the arbitrage attempts that made no trade.
         unique_users (int | Unset):
-        volume_lamports (int | Unset): VolumeLamports is venue-executed volume for amm/dex-category
-            programs (true venue volume incl. routed flow) and tx-level primary
-            volume for everything else. WSOL-projected lamports; unpriced
-            quote flow is excluded, never guessed.
+        volume_lamports (int | Unset): The volume the program traded, in lamports. Trades without a SOL price are left
+            out.
     """
 
     arb_txs: int | Unset = UNSET

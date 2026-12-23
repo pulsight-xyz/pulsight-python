@@ -22,14 +22,11 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTipAdoption")
 class PulsightInternalCoreDomainAggregatorTipAdoption:
     """
     Attributes:
-        bucket_secs (int | Unset): BucketSecs is the bucket width in seconds, a whole number of hours;
-            buckets start on multiples of it since the Unix epoch.
-        from_ (int | Unset): From is the first bucket's start (unix seconds).
-        points (list[PulsightInternalCoreDomainAggregatorTipAdoptionPoint] | Unset): Points is ascending; a bucket with
-            neither tipped nor landed
-            transactions is absent.
-        to (int | Unset): To is the read time (unix seconds); the bucket containing it is still
-            filling.
+        bucket_secs (int | Unset): The length of a step in seconds, a whole number of hours.
+        from_ (int | Unset): The start of the first step, in unix seconds.
+        points (list[PulsightInternalCoreDomainAggregatorTipAdoptionPoint] | Unset): The steps, oldest first. One
+            without a transaction is absent.
+        to (int | Unset): When the figures were read, in unix seconds. The step it falls in is still filling.
         window (str | Unset):
     """
 

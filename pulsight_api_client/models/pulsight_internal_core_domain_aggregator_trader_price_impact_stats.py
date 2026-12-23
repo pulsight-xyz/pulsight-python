@@ -19,18 +19,12 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTraderPriceImpactSta
 class PulsightInternalCoreDomainAggregatorTraderPriceImpactStats:
     """
     Attributes:
-        avg_price_impact_bps (float | Unset): AvgBps is the mean and MedianBps the p50 over the wallet's measurable
-            legs in the window. Both are reported because the population is
-            heavy-tailed — a handful of large fills into thin curves dominate the
-            mean while the median describes the wallet's ordinary fill.
-
-            POINTERS, because 0 bps is a REAL answer (a wallet trading tiny size
-            into deep pools) and "we could not measure it" must not read as it.
-            Nil when Swaps is 0 — most often a wallet trading only concentrated
-            liquidity, whose vault balances are not a curve.
+        avg_price_impact_bps (float | Unset): The average price impact of the wallet's swaps in the window, in basis
+            points.
+            `median_price_impact_bps` is the median, closer to an ordinary trade: a few large ones pull
+            the average up. Null when no swap could be measured, which 0 does not mean.
         median_price_impact_bps (float | Unset):
-        price_impact_swaps (int | Unset): Swaps is how many legs were measurable, and is what tells "measured 0"
-            apart from "not measured" on the wire.
+        price_impact_swaps (int | Unset): The number of swaps whose price impact could be measured.
         pubkey (str | Unset):
         window (PulsightInternalCoreDomainAggregatorWindow | Unset):
     """

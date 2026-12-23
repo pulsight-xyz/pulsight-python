@@ -80,13 +80,9 @@ def sync_detailed(
 ]:
     """Program daily stats
 
-     One program's per-day activity over the trailing 3 months: landed txs by kind (swap/arb/other),
-    unique users, SOL-projected volume for both attribution roles, the raw arb + fee revenue components
-    (the client folds them by the program's resolved category), and the failed side (failed
-    swaps/arbs/other, landed no-CPI probes, fees burned). Days with no activity are absent. Also carries
-    the derived per-window figures ("7d"/"30d"/"3m" — volume both roles, users, category-gated revenue,
-    landed/failed txs, success/spam/non-swap rates), computed with the same formulas as the leaderboard
-    rows.
+     One program's activity per day over the last 3 months: transactions by kind (swap, arb, other),
+    users, volume, revenue, failed transactions and the fees they burned. Days without activity are
+    absent. The same figures over 7 days, 30 days and 3 months come with it.
 
     Args:
         program_id (str):
@@ -121,13 +117,9 @@ def sync(
 ):
     """Program daily stats
 
-     One program's per-day activity over the trailing 3 months: landed txs by kind (swap/arb/other),
-    unique users, SOL-projected volume for both attribution roles, the raw arb + fee revenue components
-    (the client folds them by the program's resolved category), and the failed side (failed
-    swaps/arbs/other, landed no-CPI probes, fees burned). Days with no activity are absent. Also carries
-    the derived per-window figures ("7d"/"30d"/"3m" — volume both roles, users, category-gated revenue,
-    landed/failed txs, success/spam/non-swap rates), computed with the same formulas as the leaderboard
-    rows.
+     One program's activity per day over the last 3 months: transactions by kind (swap, arb, other),
+    users, volume, revenue, failed transactions and the fees they burned. Days without activity are
+    absent. The same figures over 7 days, 30 days and 3 months come with it.
 
     Args:
         program_id (str):
@@ -156,13 +148,9 @@ async def asyncio_detailed(
 ]:
     """Program daily stats
 
-     One program's per-day activity over the trailing 3 months: landed txs by kind (swap/arb/other),
-    unique users, SOL-projected volume for both attribution roles, the raw arb + fee revenue components
-    (the client folds them by the program's resolved category), and the failed side (failed
-    swaps/arbs/other, landed no-CPI probes, fees burned). Days with no activity are absent. Also carries
-    the derived per-window figures ("7d"/"30d"/"3m" — volume both roles, users, category-gated revenue,
-    landed/failed txs, success/spam/non-swap rates), computed with the same formulas as the leaderboard
-    rows.
+     One program's activity per day over the last 3 months: transactions by kind (swap, arb, other),
+    users, volume, revenue, failed transactions and the fees they burned. Days without activity are
+    absent. The same figures over 7 days, 30 days and 3 months come with it.
 
     Args:
         program_id (str):
@@ -195,13 +183,9 @@ async def asyncio(
 ):
     """Program daily stats
 
-     One program's per-day activity over the trailing 3 months: landed txs by kind (swap/arb/other),
-    unique users, SOL-projected volume for both attribution roles, the raw arb + fee revenue components
-    (the client folds them by the program's resolved category), and the failed side (failed
-    swaps/arbs/other, landed no-CPI probes, fees burned). Days with no activity are absent. Also carries
-    the derived per-window figures ("7d"/"30d"/"3m" — volume both roles, users, category-gated revenue,
-    landed/failed txs, success/spam/non-swap rates), computed with the same formulas as the leaderboard
-    rows.
+     One program's activity per day over the last 3 months: transactions by kind (swap, arb, other),
+    users, volume, revenue, failed transactions and the fees they burned. Days without activity are
+    absent. The same figures over 7 days, 30 days and 3 months come with it.
 
     Args:
         program_id (str):

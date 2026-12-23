@@ -85,7 +85,7 @@ def sync_detailed(
 ) -> Response[Any | InternalAdaptersPrimaryHttpHandlerErrorResponse]:
     """Delete Token Filter
 
-     Permanently removes a Tokens-board filter preset belonging to the authenticated user.
+     Deletes one of your token filter presets.
 
     Args:
         id (str):
@@ -116,7 +116,7 @@ def sync(
 ) -> Any | InternalAdaptersPrimaryHttpHandlerErrorResponse | None:
     """Delete Token Filter
 
-     Permanently removes a Tokens-board filter preset belonging to the authenticated user.
+     Deletes one of your token filter presets.
 
     Args:
         id (str):
@@ -142,7 +142,7 @@ async def asyncio_detailed(
 ) -> Response[Any | InternalAdaptersPrimaryHttpHandlerErrorResponse]:
     """Delete Token Filter
 
-     Permanently removes a Tokens-board filter preset belonging to the authenticated user.
+     Deletes one of your token filter presets.
 
     Args:
         id (str):
@@ -171,7 +171,7 @@ async def asyncio(
 ) -> Any | InternalAdaptersPrimaryHttpHandlerErrorResponse | None:
     """Delete Token Filter
 
-     Permanently removes a Tokens-board filter preset belonging to the authenticated user.
+     Deletes one of your token filter presets.
 
     Args:
         id (str):

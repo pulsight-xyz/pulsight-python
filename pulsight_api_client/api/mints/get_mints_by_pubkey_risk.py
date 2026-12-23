@@ -87,9 +87,9 @@ def sync_detailed(
 ]:
     """Token Risk Report
 
-     Scored token risk assessment: normalised score + named risks, top-10 concentration, dev %,
-    mint/freeze authority state, snipers, liquidity, honeypot/copycat. Wallet lists are behind
-    /risk/cohorts.
+     The token's risk score and the risks found, with the share of the top 10 holders, the creator's
+    holdings, the mint and freeze authorities, the snipers, the liquidity, and signs of a honeypot or a
+    copy. The wallets are listed by /risk/cohorts.
 
     Args:
         pubkey (str):
@@ -124,9 +124,9 @@ def sync(
 ):
     """Token Risk Report
 
-     Scored token risk assessment: normalised score + named risks, top-10 concentration, dev %,
-    mint/freeze authority state, snipers, liquidity, honeypot/copycat. Wallet lists are behind
-    /risk/cohorts.
+     The token's risk score and the risks found, with the share of the top 10 holders, the creator's
+    holdings, the mint and freeze authorities, the snipers, the liquidity, and signs of a honeypot or a
+    copy. The wallets are listed by /risk/cohorts.
 
     Args:
         pubkey (str):
@@ -155,9 +155,9 @@ async def asyncio_detailed(
 ]:
     """Token Risk Report
 
-     Scored token risk assessment: normalised score + named risks, top-10 concentration, dev %,
-    mint/freeze authority state, snipers, liquidity, honeypot/copycat. Wallet lists are behind
-    /risk/cohorts.
+     The token's risk score and the risks found, with the share of the top 10 holders, the creator's
+    holdings, the mint and freeze authorities, the snipers, the liquidity, and signs of a honeypot or a
+    copy. The wallets are listed by /risk/cohorts.
 
     Args:
         pubkey (str):
@@ -190,9 +190,9 @@ async def asyncio(
 ):
     """Token Risk Report
 
-     Scored token risk assessment: normalised score + named risks, top-10 concentration, dev %,
-    mint/freeze authority state, snipers, liquidity, honeypot/copycat. Wallet lists are behind
-    /risk/cohorts.
+     The token's risk score and the risks found, with the share of the top 10 holders, the creator's
+    holdings, the mint and freeze authorities, the snipers, the liquidity, and signs of a honeypot or a
+    copy. The wallets are listed by /risk/cohorts.
 
     Args:
         pubkey (str):

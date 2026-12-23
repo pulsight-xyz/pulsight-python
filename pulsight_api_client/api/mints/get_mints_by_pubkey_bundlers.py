@@ -119,11 +119,10 @@ def sync_detailed(
 ]:
     """List Mint Bundlers
 
-     Launch bundlers of one mint (wallets that bought in a same-slot cluster of ≥3 buyers taking ≥5% of
-    supply within 300s of the first observed swap) — the SAME set `/risk` counts — in the top-traders
-    row shape plus `initial_pct_of_supply` (net launch acquisition as % of total supply). sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via offset. Login required
-    (reveals wallet addresses).
+     The launch bundlers of a token: at least three wallets that bought in the same slot, within 300
+    seconds of the first swap, and took 5% of the supply or more together. They are the wallets `/risk`
+    counts. Each row is a top-traders row plus `initial_pct_of_supply`, the share it bought at launch.
+    Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -167,11 +166,10 @@ def sync(
 ):
     """List Mint Bundlers
 
-     Launch bundlers of one mint (wallets that bought in a same-slot cluster of ≥3 buyers taking ≥5% of
-    supply within 300s of the first observed swap) — the SAME set `/risk` counts — in the top-traders
-    row shape plus `initial_pct_of_supply` (net launch acquisition as % of total supply). sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via offset. Login required
-    (reveals wallet addresses).
+     The launch bundlers of a token: at least three wallets that bought in the same slot, within 300
+    seconds of the first swap, and took 5% of the supply or more together. They are the wallets `/risk`
+    counts. Each row is a top-traders row plus `initial_pct_of_supply`, the share it bought at launch.
+    Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -209,11 +207,10 @@ async def asyncio_detailed(
 ]:
     """List Mint Bundlers
 
-     Launch bundlers of one mint (wallets that bought in a same-slot cluster of ≥3 buyers taking ≥5% of
-    supply within 300s of the first observed swap) — the SAME set `/risk` counts — in the top-traders
-    row shape plus `initial_pct_of_supply` (net launch acquisition as % of total supply). sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via offset. Login required
-    (reveals wallet addresses).
+     The launch bundlers of a token: at least three wallets that bought in the same slot, within 300
+    seconds of the first swap, and took 5% of the supply or more together. They are the wallets `/risk`
+    counts. Each row is a top-traders row plus `initial_pct_of_supply`, the share it bought at launch.
+    Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -255,11 +252,10 @@ async def asyncio(
 ):
     """List Mint Bundlers
 
-     Launch bundlers of one mint (wallets that bought in a same-slot cluster of ≥3 buyers taking ≥5% of
-    supply within 300s of the first observed swap) — the SAME set `/risk` counts — in the top-traders
-    row shape plus `initial_pct_of_supply` (net launch acquisition as % of total supply). sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default balance). Paged via offset. Login required
-    (reveals wallet addresses).
+     The launch bundlers of a token: at least three wallets that bought in the same slot, within 300
+    seconds of the first swap, and took 5% of the supply or more together. They are the wallets `/risk`
+    counts. Each row is a top-traders row plus `initial_pct_of_supply`, the share it bought at launch.
+    Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):

@@ -108,8 +108,8 @@ def sync_detailed(
 ]:
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
-    one pulse column. The plan's saved-filter cap and the single default are per surface.
+     Creates a token filter preset for the listing or one of its three columns. Each has its own default
+    preset and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputTokenFilterCreateRequest):
@@ -144,8 +144,8 @@ def sync(
 ):
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
-    one pulse column. The plan's saved-filter cap and the single default are per surface.
+     Creates a token filter preset for the listing or one of its three columns. Each has its own default
+    preset and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputTokenFilterCreateRequest):
@@ -174,8 +174,8 @@ async def asyncio_detailed(
 ]:
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
-    one pulse column. The plan's saved-filter cap and the single default are per surface.
+     Creates a token filter preset for the listing or one of its three columns. Each has its own default
+    preset and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputTokenFilterCreateRequest):
@@ -208,8 +208,8 @@ async def asyncio(
 ):
     """Create Token Filter
 
-     Creates a new Tokens-board filter preset for the authenticated user, on one surface: the listing or
-    one pulse column. The plan's saved-filter cap and the single default are per surface.
+     Creates a token filter preset for the listing or one of its three columns. Each has its own default
+    preset and its own limit, set by your plan.
 
     Args:
         body (PulsightInternalCorePortsInputTokenFilterCreateRequest):

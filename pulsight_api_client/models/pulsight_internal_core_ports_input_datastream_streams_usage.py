@@ -16,9 +16,8 @@ T = TypeVar("T", bound="PulsightInternalCorePortsInputDatastreamStreamsUsage")
 class PulsightInternalCorePortsInputDatastreamStreamsUsage:
     """
     Attributes:
-        cap (int | Unset): Cap is the plan's cap on concurrent streams; 0 means the plan has no stream. Example: 3.
-        open_ (int | Unset): Open is the account's streams open now across every gateway replica; null when they cannot
-            be read. Example: 1.
+        cap (int | Unset): The plan's cap on concurrent streams; 0 means the plan has no stream. Example: 3.
+        open_ (int | Unset): The account's streams open now. Null when they cannot be read. Example: 1.
     """
 
     cap: int | Unset = UNSET

@@ -17,9 +17,9 @@ T = TypeVar("T", bound="ServiceIncidentUpdate")
 class ServiceIncidentUpdate:
     """
     Attributes:
-        created_at (str | Unset): CreatedAt is when it was posted.
-        message (str | Unset): Message is the update's text.
-        status (ServiceIncidentUpdateStatus | Unset): Status is the status the update moved the incident to.
+        created_at (str | Unset): When it was posted.
+        message (str | Unset): The update's text.
+        status (ServiceIncidentUpdateStatus | Unset): The status the update moved the incident to.
     """
 
     created_at: str | Unset = UNSET

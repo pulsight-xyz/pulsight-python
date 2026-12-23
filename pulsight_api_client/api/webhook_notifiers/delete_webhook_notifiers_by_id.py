@@ -85,7 +85,7 @@ def sync_detailed(
 ) -> Response[Any | InternalAdaptersPrimaryHttpHandlerErrorResponse]:
     """Delete Webhook Notifier
 
-     Deletes a webhook notifier owned by the authenticated user.
+     Deletes one of your webhook notifiers.
 
     Args:
         id (str):
@@ -116,7 +116,7 @@ def sync(
 ) -> Any | InternalAdaptersPrimaryHttpHandlerErrorResponse | None:
     """Delete Webhook Notifier
 
-     Deletes a webhook notifier owned by the authenticated user.
+     Deletes one of your webhook notifiers.
 
     Args:
         id (str):
@@ -142,7 +142,7 @@ async def asyncio_detailed(
 ) -> Response[Any | InternalAdaptersPrimaryHttpHandlerErrorResponse]:
     """Delete Webhook Notifier
 
-     Deletes a webhook notifier owned by the authenticated user.
+     Deletes one of your webhook notifiers.
 
     Args:
         id (str):
@@ -171,7 +171,7 @@ async def asyncio(
 ) -> Any | InternalAdaptersPrimaryHttpHandlerErrorResponse | None:
     """Delete Webhook Notifier
 
-     Deletes a webhook notifier owned by the authenticated user.
+     Deletes one of your webhook notifiers.
 
     Args:
         id (str):

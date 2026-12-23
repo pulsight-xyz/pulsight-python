@@ -22,11 +22,10 @@ T = TypeVar("T", bound="ServiceStatus")
 class ServiceStatus:
     """
     Attributes:
-        checked_at (str | Unset): CheckedAt is when the services were last checked.
-        incidents (list[ServiceIncident] | Unset): Incidents are the open incidents and those of the history window,
-            newest first.
-        services (list[ServiceStatusEntry] | Unset): Services are the public services in display order.
-        state (ServiceStatusState | Unset): State is the worst state among the services.
+        checked_at (str | Unset): When the services were last checked.
+        incidents (list[ServiceIncident] | Unset): The open incidents and the recent ones, newest first.
+        services (list[ServiceStatusEntry] | Unset): The public services in display order.
+        state (ServiceStatusState | Unset): The worst state among the services.
     """
 
     checked_at: str | Unset = UNSET

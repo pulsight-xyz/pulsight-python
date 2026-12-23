@@ -53,9 +53,8 @@ def sync_detailed(
 ) -> Response[Any]:
     """Cancel Backtest
 
-     Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run
-    cancelled before its token selection resolves is refunded the credits it was charged; one cancelled
-    later keeps its price. Idempotent.
+     Stops a pending or running backtest. The trades it recorded stay. If its tokens are not known yet,
+    its credits are refunded; later, it keeps its price. You can call it twice without harm.
 
     Args:
         id (str):
@@ -86,9 +85,8 @@ async def asyncio_detailed(
 ) -> Response[Any]:
     """Cancel Backtest
 
-     Stops a pending or running backtest, which keeps the trades it recorded and ends cancelled. A run
-    cancelled before its token selection resolves is refunded the credits it was charged; one cancelled
-    later keeps its price. Idempotent.
+     Stops a pending or running backtest. The trades it recorded stay. If its tokens are not known yet,
+    its credits are refunded; later, it keeps its price. You can call it twice without harm.
 
     Args:
         id (str):

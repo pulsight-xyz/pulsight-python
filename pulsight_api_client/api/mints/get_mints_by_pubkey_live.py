@@ -87,12 +87,9 @@ def sync_detailed(
 ]:
     """Get Mint Live Metrics
 
-     Returns the mint's live header figures — latest price, market cap and lifetime distinct traders — on
-    the same basis as the corresponding fields of GET /api/mints/{pubkey}, from sources that update with
-    ingest rather than on a refresh cadence. Intended for polling: it reads none of the identity row's
-    enrichment (authorities, bonding curve, dev holdings, risk cohorts). Fields are independently
-    optional — an unpriceable mint reports no price, and a quote-registry mint (WSOL, the USD stables)
-    reports no trader count.
+     Returns the token's latest price, market cap and number of traders, the same figures as `GET
+    /api/mints/{pubkey}` but refreshed with each trade. Made to be polled. A figure that is unknown is
+    absent, and SOL and the dollar stablecoins have no number of traders.
 
     Args:
         pubkey (str):
@@ -127,12 +124,9 @@ def sync(
 ):
     """Get Mint Live Metrics
 
-     Returns the mint's live header figures — latest price, market cap and lifetime distinct traders — on
-    the same basis as the corresponding fields of GET /api/mints/{pubkey}, from sources that update with
-    ingest rather than on a refresh cadence. Intended for polling: it reads none of the identity row's
-    enrichment (authorities, bonding curve, dev holdings, risk cohorts). Fields are independently
-    optional — an unpriceable mint reports no price, and a quote-registry mint (WSOL, the USD stables)
-    reports no trader count.
+     Returns the token's latest price, market cap and number of traders, the same figures as `GET
+    /api/mints/{pubkey}` but refreshed with each trade. Made to be polled. A figure that is unknown is
+    absent, and SOL and the dollar stablecoins have no number of traders.
 
     Args:
         pubkey (str):
@@ -161,12 +155,9 @@ async def asyncio_detailed(
 ]:
     """Get Mint Live Metrics
 
-     Returns the mint's live header figures — latest price, market cap and lifetime distinct traders — on
-    the same basis as the corresponding fields of GET /api/mints/{pubkey}, from sources that update with
-    ingest rather than on a refresh cadence. Intended for polling: it reads none of the identity row's
-    enrichment (authorities, bonding curve, dev holdings, risk cohorts). Fields are independently
-    optional — an unpriceable mint reports no price, and a quote-registry mint (WSOL, the USD stables)
-    reports no trader count.
+     Returns the token's latest price, market cap and number of traders, the same figures as `GET
+    /api/mints/{pubkey}` but refreshed with each trade. Made to be polled. A figure that is unknown is
+    absent, and SOL and the dollar stablecoins have no number of traders.
 
     Args:
         pubkey (str):
@@ -199,12 +190,9 @@ async def asyncio(
 ):
     """Get Mint Live Metrics
 
-     Returns the mint's live header figures — latest price, market cap and lifetime distinct traders — on
-    the same basis as the corresponding fields of GET /api/mints/{pubkey}, from sources that update with
-    ingest rather than on a refresh cadence. Intended for polling: it reads none of the identity row's
-    enrichment (authorities, bonding curve, dev holdings, risk cohorts). Fields are independently
-    optional — an unpriceable mint reports no price, and a quote-registry mint (WSOL, the USD stables)
-    reports no trader count.
+     Returns the token's latest price, market cap and number of traders, the same figures as `GET
+    /api/mints/{pubkey}` but refreshed with each trade. Made to be polled. A figure that is unknown is
+    absent, and SOL and the dollar stablecoins have no number of traders.
 
     Args:
         pubkey (str):

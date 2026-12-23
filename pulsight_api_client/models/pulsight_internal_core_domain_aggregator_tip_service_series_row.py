@@ -17,7 +17,7 @@ class PulsightInternalCoreDomainAggregatorTipServiceSeriesRow:
     """
     Attributes:
         tip_service (str | Unset):
-        tipped_count (list[int] | Unset): TippedCount is aligned with `buckets`; a bucket without one is 0.
+        tipped_count (list[int] | Unset): One value per step of `buckets`, 0 where there was none.
     """
 
     tip_service: str | Unset = UNSET

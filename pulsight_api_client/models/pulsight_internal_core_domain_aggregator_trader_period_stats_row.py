@@ -16,72 +16,68 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow
 class PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow:
     """
     Attributes:
-        arb_pnl_lamports (int | Unset): ArbPnlLamports — the window's arbitrage take-home (tx-grain), ALREADY
-            included in RealizedProfit and NetRealizedProfit. Exposed so the UI can
-            show the split.
+        arb_pnl_lamports (int | Unset): The window's profit from arbitrage. `realized_profit` and `net_realized_profit`
+            already
+            include it.
         arb_pnl_usd (int | Unset):
-        arb_tx_ratio (float | Unset): ArbTxRatio is the fraction (0..1) of the window's transactions that
-            were arbitrage. 0 when the window has no trades.
+        arb_tx_ratio (float | Unset): The share of the window's transactions that were arbitrage, 0 to 1.
         buy_amount_lamports (int | Unset):
-        buy_amount_usd (int | Unset): The Usd twins are the same money figures on the trades' USD stamps
-            (micro-USD), with the win/loss split and winrate measured on them.
+        buy_amount_usd (int | Unset): The value bought in micro-USD, each trade valued when it executed. The other
+            fields that end
+            in `_usd` work the same way, wins, losses and win rate included.
         buy_sell_ratio (float | Unset):
-        cashback_claimed_lamports (int | Unset): CashbackClaimedLamports — pump cashback the wallet CLAIMED and kept in
-            the window (cash basis). A POSITIVE cost-block component.
+        cashback_claimed_lamports (int | Unset): The pump.fun cashback the wallet claimed and kept in the window. Net
+            PnL adds it.
         cashback_claimed_usd (int | Unset):
-        dex_fees (int | Unset): DexFees is the venue fees paid on top of the swap amounts, with the
-            cashback a venue charges on top.
+        dex_fees (int | Unset): The venue fees paid on top of the amounts swapped, with the cashback a venue adds to
+            them.
         dex_fees_usd (int | Unset):
-        didnt_buy_sells (int | Unset): DidntBuySells / SoldGtBoughtSells count the window's uncovered sells:
-            sells of a mint with no observed buy, and sells that exceeded the
-            observed bought balance.
-        failed_cost_lamports (int | Unset): FailedCostLamports — fees burned on failed venue-mentioning txs plus
-            the fees+tips of landed no-CPI arb probes. 0 when none were recorded.
+        didnt_buy_sells (int | Unset): The sells of a token with no known buy. `sold_gt_bought_sells` counts those that
+            sold more
+            than was bought. The tokens came another way, such as a transfer.
+        failed_cost_lamports (int | Unset): The fees burned on failed transactions, and the fees and tips of arbitrage
+            attempts that made
+            no trade.
         failed_cost_usd (int | Unset):
-        holder_rewards_lamports (int | Unset): HolderRewardsLamports — pump holder rewards the wallet RECEIVED in the
-            window, valued at receipt. Like the kept cashback, it is a gain
-            NetRealizedProfit adds and RealizedProfit leaves out.
+        holder_rewards_lamports (int | Unset): The pump.fun holder rewards the wallet received in the window.
+            `net_realized_profit` adds
+            them, `realized_profit` does not.
         holder_rewards_usd (int | Unset):
         loss_profit (int | Unset):
         loss_profit_usd (int | Unset):
         loss_sells (int | Unset):
         loss_sells_usd (int | Unset):
-        net_realized_profit (int | Unset): NetRealizedProfit is the board row's net PnL: RealizedProfit minus
-            TotalFees, Topups, TotalTips and FailedCostLamports, plus the kept
-            cashback and the holder rewards received — what the wallet actually
-            kept. This is the HEADLINE PnL; RealizedProfit is the pre-cost component
-            (accrual + arb take-home).
+        net_realized_profit (int | Unset): The net PnL: `realized_profit` less fees, tips, holder-reward deposits and
+            the cost of failed
+            transactions, plus the cashback claimed and the holder rewards received. It is what the
+            wallet kept.
         net_realized_profit_usd (int | Unset):
-        platform_fees (int | Unset): PlatformFees is what trading tools and routers charged.
+        platform_fees (int | Unset): What trading tools and routers charged.
         platform_fees_usd (int | Unset):
-        realized_profit (int | Unset): RealizedProfit is the window's PnL: accrual realized profit PLUS the
-            arbitrage take-home (ArbPnlLamports). The two are disjoint (an arb round
-            trip books zero realized), so the sum is exact.
+        realized_profit (int | Unset): The realized PnL before costs, with the profit of arbitrage.
         realized_profit_usd (int | Unset):
         sell_amount_lamports (int | Unset):
         sell_amount_usd (int | Unset):
         sold_gt_bought_sells (int | Unset):
         swap_count (int | Unset):
         token_num (int | Unset):
-        topups (int | Unset): Topups is what the wallet deposited into pump holder-rewards pots. It is
-            a cost, not a fee: TotalFees leaves it out and NetRealizedProfit
-            subtracts it.
+        topups (int | Unset): What the wallet put into pump.fun holder-rewards pots. It is a cost, not a fee:
+            `net_realized_profit` subtracts it, and `total_fees` leaves it out.
         topups_usd (int | Unset):
         total_buys (int | Unset):
-        total_fees (int | Unset): TotalFees is the window's execution costs other than tips: network fees
-            (base + priority) counted once per transaction, plus venue, platform and
-            cashback-on-top fees — TxFees + DexFees + PlatformFees.
+        total_fees (int | Unset): The window's costs other than tips: network fees, counted once per transaction, venue
+            fees
+            and platform fees.
         total_fees_usd (int | Unset):
         total_sells (int | Unset):
-        total_tips (int | Unset): TotalTips — builder/MEV tips paid on the window's successful txs.
+        total_tips (int | Unset): The landing tips paid on the window's transactions that succeeded.
         total_tips_usd (int | Unset):
         trader (str | Unset):
-        tx_fees (int | Unset): TxFees is the network fees (base + priority), counted once per
-            transaction.
+        tx_fees (int | Unset): The network and priority fees, counted once per transaction.
         tx_fees_usd (int | Unset):
-        uncovered_proceeds_lamports (int | Unset): UncoveredProceeds — proceeds of the window's sells of tokens with no
-            known cost (received by transfer, or beyond the recorded buys). Neither
-            RealizedProfit nor NetRealizedProfit includes them.
+        uncovered_proceeds_lamports (int | Unset): What the wallet got for tokens with no known cost, received by
+            transfer or beyond its
+            recorded buys. Neither `realized_profit` nor `net_realized_profit` includes it.
         uncovered_proceeds_usd (int | Unset):
         win_profit (int | Unset):
         win_profit_usd (int | Unset):

@@ -86,7 +86,7 @@ def sync_detailed(
 ]:
     """Get My Credits
 
-     Returns the caller's credit balance, per-cycle allowance and current period for the api credit pool.
+     Returns your credit balance, the credits of your plan and the current period.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -115,7 +115,7 @@ def sync(
 ):
     """Get My Credits
 
-     Returns the caller's credit balance, per-cycle allowance and current period for the api credit pool.
+     Returns your credit balance, the credits of your plan and the current period.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,7 +139,7 @@ async def asyncio_detailed(
 ]:
     """Get My Credits
 
-     Returns the caller's credit balance, per-cycle allowance and current period for the api credit pool.
+     Returns your credit balance, the credits of your plan and the current period.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,7 +166,7 @@ async def asyncio(
 ):
     """Get My Credits
 
-     Returns the caller's credit balance, per-cycle allowance and current period for the api credit pool.
+     Returns your credit balance, the credits of your plan and the current period.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

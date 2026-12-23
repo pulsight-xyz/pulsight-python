@@ -16,8 +16,7 @@ T = TypeVar("T", bound="InternalAdaptersPrimaryHttpHandlerNeighborStatsResponse"
 class InternalAdaptersPrimaryHttpHandlerNeighborStatsResponse:
     """
     Attributes:
-        realized_pnl_lamports (float | Unset): LAMPORTS — named for the unit, unlike the TraderStats field it comes
-            from.
+        realized_pnl_lamports (float | Unset): In lamports.
         realized_roi_pct (float | Unset):
         winrate (float | Unset):
     """

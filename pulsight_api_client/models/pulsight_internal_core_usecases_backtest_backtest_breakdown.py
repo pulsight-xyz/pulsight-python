@@ -36,7 +36,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestBreakdown:
         equity (PulsightInternalCoreUsecasesBacktestEquityCurve | Unset):
         mints (list[PulsightInternalCoreUsecasesBacktestMintBreakdown] | Unset):
         target (list[PulsightInternalCoreUsecasesBacktestTargetMintComparison] | Unset):
-        target_wallets (list[str] | Unset): TargetWallets are the mirrored wallets the target comparison reads.
+        target_wallets (list[str] | Unset): The copied wallets the comparison covers.
     """
 
     backtest_id: str | Unset = UNSET

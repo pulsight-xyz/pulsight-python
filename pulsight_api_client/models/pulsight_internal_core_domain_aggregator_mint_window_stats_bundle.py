@@ -25,16 +25,12 @@ class PulsightInternalCoreDomainAggregatorMintWindowStatsBundle:
         as_of (str | Unset):
         mint (str | Unset):
         stats (PulsightInternalCoreDomainAggregatorMintStatsByWindow | Unset):
-        total_fees_lifetime_sol (int | Unset): TotalFeesLifetimeSol — LIFETIME network fees paid trading the mint,
-            in lamports (`mint_activity_totals`, NOT bound to any window). Feeds
-            the token detail page's header bar. nil when the best-effort read
-            fails.
-        total_fees_lifetime_usd (int | Unset): TotalFeesLifetimeUsd is the same figure on the USD stamps (micro-USD).
-        total_tx_count_lifetime (int | Unset): TotalTxCountLifetime — LIFETIME trade count for the mint, from the same
-            `mint_activity_totals` read as TotalFeesLifetimeSol.
-            It is the denominator a windowless token-metric gate reads, and pairing
-            the two keeps a per-transaction fee figure on one basis. nil whenever
-            TotalFeesLifetimeSol is.
+        total_fees_lifetime_sol (int | Unset): The network fees and tips paid to trade the token since its creation, in
+            lamports, whatever
+            the window. Null when unknown.
+        total_fees_lifetime_usd (int | Unset): The same figure in micro-USD.
+        total_tx_count_lifetime (int | Unset): The number of trades since the token's creation, on the same basis as
+            `total_fees_lifetime_sol`. Null when that figure is.
     """
 
     as_of: str | Unset = UNSET

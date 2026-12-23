@@ -20,7 +20,7 @@ class PulsightInternalCoreDomainAggregatorLpEvent:
         base_mint (str | Unset):
         dex (str | Unset):
         ix_index (int | Unset):
-        lp_mint (str | Unset): LpMint is the LP-token mint; "" when unknown.
+        lp_mint (str | Unset): The LP token's address. Empty when unknown.
         lp_token_amount (str | Unset):
         op (str | Unset): Op ∈ {add, remove, burn}.
         pool (str | Unset):

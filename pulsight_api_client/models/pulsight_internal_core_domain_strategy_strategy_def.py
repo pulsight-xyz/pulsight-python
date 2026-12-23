@@ -29,9 +29,9 @@ class PulsightInternalCoreDomainStrategyStrategyDef:
         entry (PulsightInternalCoreDomainStrategySubGraph | Unset):
         exit_ (PulsightInternalCoreDomainStrategySubGraph | Unset):
         selection (PulsightInternalCoreDomainStrategySubGraph | Unset):
-        timeframe (str | Unset): Timeframe is the candle timeframe the strategy was built for, one of
-            the run timeframes; empty when it names none. A run still takes its
-            own timeframe.
+        timeframe (str | Unset): The timeframe the strategy was built for. Empty when it names none. A run still takes
+            its
+            own.
     """
 
     constraints: PulsightInternalCoreDomainStrategyGlobalConstraints | Unset = UNSET

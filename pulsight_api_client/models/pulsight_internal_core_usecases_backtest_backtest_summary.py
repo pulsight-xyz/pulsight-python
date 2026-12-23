@@ -31,195 +31,114 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestSummary")
 class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     """
     Attributes:
-        ata_rent_locked_sol (float | Unset): AtaRentLockedSol is the token-account rent still locked at the end of the
-            run: one deposit per position left open. Never P&L — it comes back when
-            the position closes.
-        avg_landing_drift_bps (float | Unset): AvgLandingDriftBps is the mean ADVERSE-signed drift (bps) actually
-            crossed by the run's FILLED copies — what latency cost on the fills that
-            went through (reverted ones are excluded; their cost shows as
-            RevertFeesSol + missed entries). Nil when the run had no landing fills.
-        base_fees_paid_sol (float | Unset): BaseFeesPaidSol is the network fee per signature every fill and every
-            reverted fill paid, folded out of realized PnL like priority fees.
-        buys_not_landed (int | Unset): BuysNotLanded counts the buys sent that did not land, by the run's
-            execution_costs failure rates (`not_landed` declines on the buy side).
+        ata_rent_locked_sol (float | Unset): The deposits of token accounts still open at the end of the run, one per
+            open position. They
+            are not a cost: each comes back when its position closes.
+        avg_landing_drift_bps (float | Unset): How far the price moved against you, on average, between the copied swap
+            and your copy, in
+            basis points. Failed copies are left out. Absent when no copy filled.
+        base_fees_paid_sol (float | Unset): The network fees paid per signature, on every fill and every failed copy.
+            Already taken from
+            the realized PnL.
+        buys_not_landed (int | Unset): The number of buys sent that did not land, from the failure rates in
+            `execution_costs`.
         capital_model (PulsightInternalCoreUsecasesBacktestCapitalModel | Unset):
-        capital_required_sol (float | Unset): CapitalRequiredSol is the starting balance that would have kept the cash
-            at or above zero along the same fills: max(StartingBalanceSol,
-            StartingBalanceSol-MinCashSol).
-        cash_declined_buys (int | Unset): CashDeclinedBuys counts the buy attempts the run declined before sending
-            because the cash left could not pay them (`insufficient_balance`,
-            tx_failed false), candle-driven Emit buys included; CashDeclinedSol is
-            the SOL they asked for. Each one also counts in CopiesDeclined or
-            EmitBuysDeclined.
+        capital_required_sol (float | Unset): The starting balance that would have kept the cash at or above zero for
+            the same trades.
+        cash_declined_buys (int | Unset): The buys declined because the cash left could not pay them.
+            `cash_declined_sol` is the SOL
+            they asked for. They also count in `copies_declined` or `emit_buys_declined`.
         cash_declined_sol (float | Unset):
-        cash_failed_buys (int | Unset): CashFailedBuys counts the buy attempts sent while the cash was at or
-            below zero, which failed and paid nothing (`insufficient_balance`,
-            tx_failed true), candle-driven Emit buys included; CashFailedSol is the
-            SOL they asked for. Each one also counts in CopiesDeclined or
-            EmitBuysDeclined.
+        cash_failed_buys (int | Unset): The buys sent while the cash was at or below zero: they failed and paid nothing.
+            `cash_failed_sol` is the SOL they asked for. They also count in `copies_declined` or
+            `emit_buys_declined`.
         cash_failed_sol (float | Unset):
-        copies_declined (int | Unset): CopiesDeclined counts target swaps a signal-driven exec wanted to act
-            on but that a RULE or the run's cash refused: cooldown, sizing,
-            max_buys_per_open_position, exposure cap, bracket placement, rate limit,
-            cash left too short, a buy that failed on an empty cash — plus the sells
-            this run sat out because the target only sold tokens it had never
-            mirrored. Reverts and unpriced skips have their own counters and are not
-            in here. Every one is persisted as a `backtest_declines` row with its reason, so the
-            trade history reads as a complete account of the target's swaps.
-            Additive JSONB field — old rows decode as 0.
-        copies_reverted (int | Unset): CopiesReverted counts copy fills the slippage gate REJECTED: the pool's
-            landing price had drifted past the exec's slippage_bps between the
-            target's swap and our simulated landing. Unlike CopiesSkippedUnpriced
-            this is an EXECUTION OUTCOME, not a coverage gap — the data was fine,
-            the market moved, and a real transaction would have landed and reverted.
-            Each revert still pays its priority fee and base fee (folded into
-            FeesPaidSol and BaseFeesPaidSol and broken out in RevertFeesSol). Only
-            possible on latency_slots > 0 runs. Additive JSONB field — old rows
-            decode as 0.
-        copies_skipped_non_sol_quote (int | Unset): CopiesSkippedNonSolQuote is the part of CopiesSkippedUnpriced whose
-            cause is the pool's quote: the target swapped in a USDC-, USDT- or
-            token-quoted pool whose leg carries no SOL price, so there is no route
-            to copy it and the run skips it (`non_sol_quote`). Additive JSONB
-            field — old rows decode as 0.
-        copies_skipped_pool_not_simulated (int | Unset): CopiesSkippedPoolNotSimulated counts target swaps a per-pool
-            run saw on a
-            market it carried no instrument for (past the per-mint pool cap, or a
-            pool the catalog does not know). They fold into the target book and are
-            recorded once as `pool_not_simulated`; nothing fills. A per-pool
-            artefact, not in CopiesSkippedUnpriced. Additive JSONB field.
-        copies_skipped_unpriced (int | Unset): CopiesSkippedUnpriced counts mirror BUYS that passed every rule and
-            would have fired, but whose triggering swap could not be priced honestly
-            — so they were NOT traded. A signal-driven exit on such a swap is never
-            skipped: it fills at a fallback mark (ExitsAtFallbackMark). Two causes,
-            both data-side:
-
-              1. no post-swap price on the leg at all (every Meteora DLMM leg, and
-                 every DAMM v2 / DBC leg ingested before those decoders were fixed);
-              2. a leg whose reserve is impossible for a post-swap snapshot, which
-                 means it is a PRE-swap one and its price is the pre-swap price
-                 (PumpSwap — see postSwapReserveConsistent).
-
-            A non-zero value means the run under-represents the strategy: it is a
-            COVERAGE gap, not a signal quality one. Cause 1 makes a launch-sniping
-            mirror over historical data skip most of its entries; cause 2 fires on
-            exactly the large launch buys such a strategy targets. Surfaced so a
-            mostly-skipped run reads as "not enough data" instead of quietly looking
-            like a thin strategy — or worse, than being filled at a fictional price
-            and looking profitable. Additive JSONB field — old rows decode as 0.
+        copies_declined (int | Unset): The copied trades that one of your limits or the run's cash refused, and the
+            sells left out
+            because the wallet only sold tokens you had not copied. Failed copies and swaps without a
+            price have their own counts. Each one is listed in the declines, with its reason.
+        copies_reverted (int | Unset): The copies that failed because the price had moved past `slippage_bps` before
+            they landed.
+            Each still paid its priority and network fees, in `revert_fees_sol`. Always 0 when
+            `latency_slots` is 0.
+        copies_skipped_non_sol_quote (int | Unset): The part of `copies_skipped_unpriced` whose pool is not quoted in
+            SOL and whose swap has no
+            SOL price.
+        copies_skipped_pool_not_simulated (int | Unset): The copied wallets' swaps on a pool the run did not simulate.
+            Only on a run that simulates
+            each pool. They are not in `copies_skipped_unpriced`.
+        copies_skipped_unpriced (int | Unset): The buys that passed every rule but were not copied, because the copied
+            swap had no reliable
+            price. A large number means the run saw only part of the strategy: read its result with care.
+            Sells are never skipped for this reason.
         edge (PulsightInternalCoreUsecasesBacktestEdgeStats | Unset):
-        emit_buys_declined (int | Unset): EmitBuysDeclined counts the candle closes on which an Emit buy whose
-            rule held was refused by a rule or the run's cash — sizing,
-            max_buys_per_open_position, exposure cap, bracket placement, rate limit,
-            cash left too short, a buy that failed on an empty cash — once per
-            refusal: an Emit buy refused on consecutive closes for the same reason
-            counts once, until it fills, a close finds it not ready to fire or the
-            reason (or, for insufficient_balance, tx_failed) changes. Each
-            one is persisted as a `backtest_declines` row with its reason, source
-            `emit_buy` and no triggering swap. An Emit buy a target's swap triggered
-            counts in CopiesDeclined instead. Additive JSONB field — old rows decode
-            as 0.
+        emit_buys_declined (int | Unset): The candle closes on which an `emit_buy` action was refused by one of your
+            limits or the
+            run's cash. The same refusal on consecutive closes counts once. Each one is listed in the
+            declines, with its reason. One started by a wallet's trade counts in `copies_declined`
+            instead.
         ending_balance_sol (float | Unset):
         execution_costs (PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset):
-        exits_at_fallback_mark (int | Unset): ExitsAtFallbackMark counts signal-driven exits whose triggering swap
-            could not be priced (no SOL price on the leg, or no honest post-swap
-            price) and that filled anyway on the run's own market: at the last mark
-            (the last candle close, or the latest priceable swap before the first
-            close) and its pool depth, else at the position's average cost. A copy
-            sell needs only the target's fraction and the run's own market, so the
-            run sells instead of holding the bag. Additive JSONB
-            field — old rows decode as 0.
-        exits_unmarked (int | Unset): ExitsUnmarked is the part of ExitsAtFallbackMark that found no mark at
-            all and filled at the position's average cost with no depth term, so
-            it realizes no price move, only its costs. Additive JSONB field — old rows
-            decode as 0.
+        exits_at_fallback_mark (int | Unset): The sells whose copied swap had no reliable price, and that filled at the
+            last known price of
+            the token, or else at the position's average cost.
+        exits_unmarked (int | Unset): The part of `exits_at_fallback_mark` with no known price at all, filled at the
+            position's
+            average cost.
         fees_paid_sol (float | Unset):
-        held_positions (list[PulsightInternalCoreUsecasesBacktestBacktestPosition] | Unset): HeldPositions is every mint
-            still open at run end — the bags the
-            strategy never sold, valued at their liquidity-aware exit (see
-            BacktestPosition). Their UnrealizedPnlSol sums into UnrealizedPnlSol
-            above. Empty when the strategy closed everything (all "Sold all").
-            Additive JSONB field — pre-existing rows decode as nil.
-        landing_contested_pct (float | Unset): LandingContestedPct is the share (0-100) of filled copies whose pool saw
-            at least one other tx inside the latency gap — how often somebody
-            reached the pool first. Nil when the run had no landing fills.
-        latency_slots (int | Unset): LatencySlots echoes the run's landing latency (req.LatencySlots) so a
-            result is readable as which fill model produced it. 0 ⇒ the zero-latency
-            model. Additive JSONB field — old rows decode as 0, which is what they
-            ran. When > 0, the four fields below describe the landing plane.
+        held_positions (list[PulsightInternalCoreUsecasesBacktestBacktestPosition] | Unset): The positions still open at
+            the end, valued at what a sale into the pool would bring. Their
+            `unrealized_pnl_sol` adds up to the run's. Empty when everything was sold.
+        landing_contested_pct (float | Unset): The share of copies, 0 to 100, where somebody else traded in the pool
+            before the copy landed.
+            Absent when no copy filled.
+        latency_slots (int | Unset): How many blocks late the copies landed, as asked for the run.
         losses (int | Unset):
         max_drawdown_sol (float | Unset):
-        min_cash_sol (float | Unset): MinCashSol is the low point of the run's cash, walked in replay order:
-            the starting balance minus every buy's size and costs, plus every sell's
-            proceeds net of costs, minus reverted fills' costs. Under the portfolio
-            capital model a buy the cash cannot pay never fills, so it dips below
-            zero only when a fill's fixed fees outrun the fee headroom a buy keeps;
-            under unlimited_capital, negative means the run spent SOL the starting
-            balance never had.
-        native_reserve_pct (float | Unset): NativeReservePct echoes the run's native reserve (req.NativeReservePct).
-        not_landed_fees_sol (float | Unset): NotLandedFeesSol is the priority fee and base fee total the transactions
-            that failed on chain burned. Already included in FeesPaidSol and
-            BaseFeesPaidSol.
-        our_avg_price_impact_pct (float | Unset): Price-impact rollups, in percent of mid. "Our*" averages over every
-            simulated trade that had a pool snapshot; "Target*" averages over the
-            copy trades that mirrored a target swap 1:1 (same timestamp). Zero when
-            no trade contributed (e.g. an indicator-only strategy, or a run with no
-            pool data). Additive JSONB fields — pre-existing rows decode as 0.
+        min_cash_sol (float | Unset): The lowest the run's cash went. It can go below zero with `unlimited_capital`,
+            which means
+            the run spent more than its starting balance, or by a few fees otherwise.
+        native_reserve_pct (float | Unset): The share of the cash the run kept away from buys, in percent.
+        not_landed_fees_sol (float | Unset): The priority and network fees of the transactions that failed on chain.
+            Already in
+            `fees_paid_sol` and `base_fees_paid_sol`.
+        our_avg_price_impact_pct (float | Unset): The average price impact of your trades, in percent. The figures that
+            start with `target` are
+            those of the swaps you copied. Zero when nothing could be measured.
         our_median_price_impact_pct (float | Unset):
-        per_pool (bool | Unset): PerPool records whether the run simulated each market as an INDEPENDENT
-            instrument (req.PerPool). It is persisted because it is the LEDGER
-            BOUNDARY, and a reader cannot recover it from the trades: per-pool
-            fidelity stamps every fill with the pool it priced against in EVERY mode,
-            so a token that graduates mid-window (bonding curve → PumpSwap) carries
-            two pools on ONE merged ledger and looks exactly like two independent
-            instruments. The result page's per-token rollup used to guess from that
-            stamp and split a graduating token in two — the buys on a row reading
-            0.000, the realizing sells and all of the profit on another. Additive
-            JSONB field; pre-existing rows decode as false, which is what all but an
-            opt-in run was.
-        platform_fee_bps (int | Unset): PlatformFeeBps is the platform fee rate the run charged: the account's
-            rate when the run was submitted.
-        platform_fees_paid_sol (float | Unset): PlatformFeesPaidSol is the platform fee paid across every fill, folded
-            out of realized PnL like priority fees and tips.
-        positions_opened_unmarked (int | Unset): PositionsOpenedUnmarked counts positions the run opened while it had NO
-            price to mark them with, so that every price-based exit rule
-            (take-profit, stop, trailing stop, max-drawdown) evaluated as undefined
-            and could not fire. A copy seeds the mark from its own triggering swap
-            until the first candle closes, so a run records 0; a non-zero value is a
-            run from before that rule. Additive JSONB field — old rows decode as 0.
+        per_pool (bool | Unset): Whether the run simulated each market of a token on its own.
+        platform_fee_bps (int | Unset): The platform fee the run charged: your account's rate when you submitted it.
+        platform_fees_paid_sol (float | Unset): The platform fees paid over every fill. Already taken from the realized
+            PnL.
+        positions_opened_unmarked (int | Unset): The positions opened while the token had no known price, so that stops
+            and take profits could
+            not work until it had one.
         realized_pnl_sol (float | Unset):
-        revert_fees_sol (float | Unset): RevertFeesSol is the priority fee and base fee total burned by
-            CopiesReverted fills — money spent on txs that opened or closed nothing,
-            their tips rolling back. Already included in FeesPaidSol and
-            BaseFeesPaidSol; broken out so the cost of a too-tight slippage setting
-            is visible on its own.
+        revert_fees_sol (float | Unset): The priority and network fees paid by the copies that failed. Already in
+            `fees_paid_sol` and
+            `base_fees_paid_sol`.
         roi_pct (float | Unset):
-        scope_exits_unpriced (int | Unset): ScopeExitsUnpriced counts the forced closes an `on_retire: sell` policy
-            could not fill because nothing had priced the token yet when it left
-            the selection: the position stays open, its exits keep firing, and
-            whatever is left at the end is marked in HeldPositions. Additive JSONB
-            field — old rows decode as 0.
-        sells_not_landed (int | Unset): SellsNotLanded counts the sales sent that did not land, every resend
-            included (`not_landed` declines on the sell side).
-        simulation_assumptions (list[str] | Unset): SimulationAssumptions is free-text notes about which real-world
-            cost components the simulator did NOT model (route hops, MEV,
-            partial fills, pre-trade gas estimation, etc.). Rendered
-            prominently on the result page so users don't read "won 4.2 SOL"
-            too literally. A run list carries them only with include=assumptions.
+        scope_exits_unpriced (int | Unset): The sales asked for when a token left the selection, and that could not fill
+            because the
+            token had no price yet. The position stays open and its exits keep working.
+        sells_not_landed (int | Unset): The number of sales sent that did not land, each new attempt included.
+        simulation_assumptions (list[str] | Unset): What the simulation leaves out, in plain sentences. A list of runs
+            carries it only with
+            `include=assumptions`.
         starting_balance_sol (float | Unset):
         target_avg_price_impact_pct (float | Unset):
         target_median_price_impact_pct (float | Unset):
         tips_paid_sol (float | Unset):
         total_pnl_sol (float | Unset):
         trades (int | Unset):
-        transfer_fees_paid_sol (float | Unset): TransferFeesPaidSol is the SOL value Token-2022 transfer fees took
-            across
-            every fill; it is already inside the fill prices, so it is not folded again.
+        transfer_fees_paid_sol (float | Unset): What the tokens' transfer fees took over every fill, in SOL. Already in
+            the fill prices.
         unrealized_pnl_sol (float | Unset):
-        warnings (list[str] | Unset): Warnings are caveats about this run's own inputs, such as a token
-            selection that stopped at its candidate cap. Additive JSONB field.
+        warnings (list[str] | Unset): What to know about this run's data, such as a token selection that stopped at its
+            limit.
         wins (int | Unset):
-        wsol_rent_sol (float | Unset): WsolRentSol is the WSOL account's rent the run's first buy locked; 0
-            when the run bought nothing.
+        wsol_rent_sol (float | Unset): The deposit of the run's WSOL account, taken at its first buy. 0 when it bought
+            nothing.
     """
 
     ata_rent_locked_sol: float | Unset = UNSET

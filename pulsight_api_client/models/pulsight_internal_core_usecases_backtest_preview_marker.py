@@ -23,8 +23,7 @@ class PulsightInternalCoreUsecasesBacktestPreviewMarker:
     """
     Attributes:
         pool_sol_at_trigger (float | Unset):
-        price (float | Unset): Price is the pessimistic execution price (slippage applied) so
-            the marker lines up with what a real run would have recorded.
+        price (float | Unset): The price of the trade with slippage applied, as a full run would record it.
         side (PulsightInternalCoreUsecasesBacktestSide | Unset):
         source (PulsightInternalCoreUsecasesBacktestTradeSource | Unset):
         ts (int | Unset): TS is epoch seconds.

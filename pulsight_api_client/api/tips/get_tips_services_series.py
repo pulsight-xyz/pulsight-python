@@ -85,9 +85,9 @@ def sync_detailed(
 ]:
     """Tip service series
 
-     Each tip service's tipped transactions per bucket over the window, on the bucket grid of
-    /api/tips/series: `buckets` lists every bucket start and each service's counts align with it, zero-
-    filled. Services are ordered by the window's tipped transactions, descending.
+     Each tip service's tipped transactions over time, on the same steps as /api/tips/series. `buckets`
+    lists the start of every step, and each service has one count per step, 0 included. The most used
+    service comes first.
 
     Args:
         window (str | Unset):
@@ -122,9 +122,9 @@ def sync(
 ):
     """Tip service series
 
-     Each tip service's tipped transactions per bucket over the window, on the bucket grid of
-    /api/tips/series: `buckets` lists every bucket start and each service's counts align with it, zero-
-    filled. Services are ordered by the window's tipped transactions, descending.
+     Each tip service's tipped transactions over time, on the same steps as /api/tips/series. `buckets`
+    lists the start of every step, and each service has one count per step, 0 included. The most used
+    service comes first.
 
     Args:
         window (str | Unset):
@@ -153,9 +153,9 @@ async def asyncio_detailed(
 ]:
     """Tip service series
 
-     Each tip service's tipped transactions per bucket over the window, on the bucket grid of
-    /api/tips/series: `buckets` lists every bucket start and each service's counts align with it, zero-
-    filled. Services are ordered by the window's tipped transactions, descending.
+     Each tip service's tipped transactions over time, on the same steps as /api/tips/series. `buckets`
+    lists the start of every step, and each service has one count per step, 0 included. The most used
+    service comes first.
 
     Args:
         window (str | Unset):
@@ -188,9 +188,9 @@ async def asyncio(
 ):
     """Tip service series
 
-     Each tip service's tipped transactions per bucket over the window, on the bucket grid of
-    /api/tips/series: `buckets` lists every bucket start and each service's counts align with it, zero-
-    filled. Services are ordered by the window's tipped transactions, descending.
+     Each tip service's tipped transactions over time, on the same steps as /api/tips/series. `buckets`
+    lists the start of every step, and each service has one count per step, 0 included. The most used
+    service comes first.
 
     Args:
         window (str | Unset):

@@ -25,30 +25,30 @@ class PulsightInternalCoreDomainAggregatorMintWindowStats:
         buy_swap_count (int | Unset):
         buy_volume_sol (int | Unset): SOL spent buying, in lamports.
         buy_volume_usd (int | Unset):
-        net_buy_sol (int | Unset): buy_volume_sol - sell_volume_sol, in lamports.
+        net_buy_sol (int | Unset): `buy_volume_sol` less `sell_volume_sol`, in lamports.
         net_buy_usd (int | Unset):
-        open_price_usd (float | Unset): OpenPriceUsd is the window's opening price in USD per whole token, the
-            open PriceChangePct is measured from; the listing fills it, nil
-            elsewhere and when the window has no priced leg.
+        open_price_usd (float | Unset): The price at the start of the window, in USD per whole token, which
+            `price_change_pct` is
+            measured from. Null outside the listing, and when the window has no price.
         pool_sol (int | Unset): The reference pool's latest quote-side depth, in lamports.
         pool_usd (int | Unset):
-        price_change_pct (float | Unset): (close - open) / open × 100 over the window, from trades in pools that
-            still have liquidity. null without both prices, for a token whose
-            liquidity is gone, and on the token listing for any token without a price.
+        price_change_pct (float | Unset): The change of the price over the window, in percent, from trades in pools that
+            still have
+            liquidity. Null without a price at both ends, and for a token whose liquidity is gone.
         sell_swap_count (int | Unset):
         sell_volume_sol (int | Unset): SOL received from sells, in lamports.
         sell_volume_usd (int | Unset):
-        swap_count (int | Unset): SwapCount is the window's trades: a wallet's buy or its sell of the
-            token in one transaction, however many pools it was routed through,
-            arbitrage left out. The token's markets and candles count every swap
-            executed in a pool instead, so their counts add up to more.
+        swap_count (int | Unset): The window's trades: a wallet's buy or sell of the token in one transaction, through
+            any
+            number of pools, arbitrage left out. The token's markets and candles count every swap in a
+            pool, so they add up to more.
         tail (PulsightInternalCoreDomainAggregatorMintWindowTail | Unset):
-        total_fees_sol (int | Unset): Total network fees paid trading the mint in the window, in lamports:
-            tx fees (base + priority) plus MEV tips over its trades.
+        total_fees_sol (int | Unset): The network fees and tips paid to trade the token in the window, in lamports.
         total_fees_usd (int | Unset):
         volume_sol (int | Unset): Total SOL traded (buy + sell), in lamports.
-        volume_usd (int | Unset): The Usd twins are the same figures on the trades' USD stamps
-            (micro-USD), never lamports converted by a later rate.
+        volume_usd (int | Unset): The volume in micro-USD, each trade valued when it executed, like every field that
+            ends in
+            `_usd`.
     """
 
     buy_swap_count: int | Unset = UNSET

@@ -16,13 +16,12 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorMintWindowTailBucket
 class PulsightInternalCoreDomainAggregatorMintWindowTailBucket:
     """
     Attributes:
-        open_usd (float | Unset): OpenUsd is the price in USD per whole token of the bucket's first priced
-            trade, the window's open while the bucket is its oldest priced one.
-            Omitted when no trade of the bucket is priced.
-        s (int | Unset): S is the bucket's first second, in unix seconds.
-        volume_sol (int | Unset): VolumeSol is the bucket's traded volume in lamports.
-        volume_usd (int | Unset): VolumeUsd is the bucket's traded volume in micro-USD, the stored twin of
-            VolumeSol.
+        open_usd (float | Unset): The first price of the step, in USD per whole token: the window's opening price while
+            this is
+            its oldest step. Absent when no trade of the step has a price.
+        s (int | Unset): The start of the step, in unix seconds.
+        volume_sol (int | Unset): The step's traded volume in lamports.
+        volume_usd (int | Unset): The step's traded volume in micro-USD.
     """
 
     open_usd: float | Unset = UNSET

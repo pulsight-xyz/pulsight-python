@@ -85,10 +85,9 @@ def sync_detailed(
 ]:
     """Tip series
 
-     The window's tip figures per bucket (60 s up to 4 h, or a day for the 90-day window; at most 180
-    buckets): tipped transactions, tips and priority fees in both currencies, and the median, 90th and
-    99th percentile tip. Buckets without a tipped transaction are absent; the last bucket is still
-    filling.
+     The window's tips over time, in at most 180 steps of 60 seconds to a day: transactions, tips and
+    priority fees in both currencies, and the median, 90th and 99th percentile tip. Steps without a
+    tipped transaction are absent. The last one is still filling.
 
     Args:
         window (str | Unset):
@@ -123,10 +122,9 @@ def sync(
 ):
     """Tip series
 
-     The window's tip figures per bucket (60 s up to 4 h, or a day for the 90-day window; at most 180
-    buckets): tipped transactions, tips and priority fees in both currencies, and the median, 90th and
-    99th percentile tip. Buckets without a tipped transaction are absent; the last bucket is still
-    filling.
+     The window's tips over time, in at most 180 steps of 60 seconds to a day: transactions, tips and
+    priority fees in both currencies, and the median, 90th and 99th percentile tip. Steps without a
+    tipped transaction are absent. The last one is still filling.
 
     Args:
         window (str | Unset):
@@ -155,10 +153,9 @@ async def asyncio_detailed(
 ]:
     """Tip series
 
-     The window's tip figures per bucket (60 s up to 4 h, or a day for the 90-day window; at most 180
-    buckets): tipped transactions, tips and priority fees in both currencies, and the median, 90th and
-    99th percentile tip. Buckets without a tipped transaction are absent; the last bucket is still
-    filling.
+     The window's tips over time, in at most 180 steps of 60 seconds to a day: transactions, tips and
+    priority fees in both currencies, and the median, 90th and 99th percentile tip. Steps without a
+    tipped transaction are absent. The last one is still filling.
 
     Args:
         window (str | Unset):
@@ -191,10 +188,9 @@ async def asyncio(
 ):
     """Tip series
 
-     The window's tip figures per bucket (60 s up to 4 h, or a day for the 90-day window; at most 180
-    buckets): tipped transactions, tips and priority fees in both currencies, and the median, 90th and
-    99th percentile tip. Buckets without a tipped transaction are absent; the last bucket is still
-    filling.
+     The window's tips over time, in at most 180 steps of 60 seconds to a day: transactions, tips and
+    priority fees in both currencies, and the median, 90th and 99th percentile tip. Steps without a
+    tipped transaction are absent. The last one is still filling.
 
     Args:
         window (str | Unset):

@@ -19,12 +19,10 @@ class PulsightInternalCoreDomainAggregatorMintActivityBase:
         fees_lamports (int | Unset):
         fees_micro_usd (int | Unset):
         swaps (int | Unset):
-        tip_trades (int | Unset): TipTrades is a point's tip_trades over everything before the range.
-            Served with the `tips` field.
-        tipped_trades (int | Unset): TippedTrades is a point's tipped_trades over everything before the
-            range. Served with the `tips` field.
-        traders (str | Unset): Traders packs the key of every wallet with a buy or sell row before the
-            range, as a point's traders. Served with the `trader_base` field.
+        tip_trades (int | Unset): `tip_trades` over everything before the range. Served with the `tips` field.
+        tipped_trades (int | Unset): `tipped_trades` over everything before the range. Served with the `tips` field.
+        traders (str | Unset): The wallets that traded before the range, one key each, as in a point's `traders`. Served
+            with the `trader_base` field.
     """
 
     fees_lamports: int | Unset = UNSET

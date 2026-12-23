@@ -108,8 +108,8 @@ def sync_detailed(
 ]:
     """Token Risk Cohort Wallets
 
-     Wallet list for one risk cohort. group ∈ {snipers,bundlers,insiders,holders}. Login required
-    (reveals wallet addresses).
+     The wallets behind one group of the risk report: snipers, bundlers, insiders or holders. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -150,8 +150,8 @@ def sync(
 ):
     """Token Risk Cohort Wallets
 
-     Wallet list for one risk cohort. group ∈ {snipers,bundlers,insiders,holders}. Login required
-    (reveals wallet addresses).
+     The wallets behind one group of the risk report: snipers, bundlers, insiders or holders. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -186,8 +186,8 @@ async def asyncio_detailed(
 ]:
     """Token Risk Cohort Wallets
 
-     Wallet list for one risk cohort. group ∈ {snipers,bundlers,insiders,holders}. Login required
-    (reveals wallet addresses).
+     The wallets behind one group of the risk report: snipers, bundlers, insiders or holders. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -226,8 +226,8 @@ async def asyncio(
 ):
     """Token Risk Cohort Wallets
 
-     Wallet list for one risk cohort. group ∈ {snipers,bundlers,insiders,holders}. Login required
-    (reveals wallet addresses).
+     The wallets behind one group of the risk report: snipers, bundlers, insiders or holders. Login
+    required, as it shows wallet addresses.
 
     Args:
         pubkey (str):

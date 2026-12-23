@@ -20,7 +20,7 @@ class InternalAdaptersPrimaryHttpHandlerSnapshotRow:
         avg_hold_secs (float | Unset):
         avg_reactivity_secs (float | Unset):
         avg_rp_1d (float | Unset): lamports
-        avg_rp_1d_usd (float | Unset): micro-USD twins of the eight figures above
+        avg_rp_1d_usd (float | Unset): micro-USD
         avg_rp_30d (float | Unset): lamports
         avg_rp_30d_usd (float | Unset): micro-USD
         avg_rp_7d (float | Unset): lamports
@@ -45,16 +45,16 @@ class InternalAdaptersPrimaryHttpHandlerSnapshotRow:
         med_rp_all_usd (float | Unset): micro-USD
         med_sells_per_token (float | Unset):
         median_buy_impact_pct_30d (float | Unset):
-        median_buy_impact_pct_7d (float | Unset): Buy-impact figures of the snapshot's wallet, the same fields and null
-            rules as the trader listing: percent price move per constant-product
-            buy, quote reserve before it in SOL, buys measured.
+        median_buy_impact_pct_7d (float | Unset): The median price move of the wallet's buys over the last 7 days, in
+            percent, as in the list
+            of traders.
         median_entry_pool_sol_30d (float | Unset):
         median_entry_pool_sol_7d (float | Unset):
         oldest_trade_at (str | Unset):
         p90_buy_impact_pct_30d (float | Unset):
         p90_buy_impact_pct_7d (float | Unset):
         pnl_distribution (list[int] | Unset):
-        pnl_distribution_usd (list[int] | Unset): the buckets measured on the USD stamps
+        pnl_distribution_usd (list[int] | Unset): the same spread, measured in USD
         pnl_sparkline_30d (list[float] | Unset): lamports per day, window=30d only
         pnl_sparkline_30d_usd (list[float] | Unset): micro-USD per day, window=30d only
         pnl_sparkline_7d (list[float] | Unset): lamports per day

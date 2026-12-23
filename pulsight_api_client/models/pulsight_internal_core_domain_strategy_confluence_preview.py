@@ -25,17 +25,17 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainStrategyConfluencePreview")
 class PulsightInternalCoreDomainStrategyConfluencePreview:
     """
     Attributes:
-        capped (bool | Unset): Capped is true when the wallets' trades exceeded what one preview reads; the counts are
-            then lower bounds.
-        fires (list[PulsightInternalCoreDomainStrategyConfluenceFire] | Unset): Fires lists the 50 most recent of those
-            instants, newest first.
-        fires_7d (int | Unset): Fires7d counts the instants the condition became true inside the window, across every
-            token.
-        same_operator (list[PulsightInternalCoreDomainStrategySameOperatorPair] | Unset): SameOperator lists up to 20
-            wallet pairs that bought the same tokens within 1 second of each other, highest rate first.
-        tokens_7d (int | Unset): Tokens7d counts the tokens on which it became true at least once.
-        window_from (int | Unset): WindowFrom is the start of the 7-day window, unix seconds.
-        window_to (int | Unset): WindowTo is the end of the window (now), unix seconds.
+        capped (bool | Unset): True when the wallets traded more than a preview can read. The real counts are then
+            higher.
+        fires (list[PulsightInternalCoreDomainStrategyConfluenceFire] | Unset): The 50 most recent of those instants,
+            newest first.
+        fires_7d (int | Unset): How many times the condition became true in the window, over every token.
+        same_operator (list[PulsightInternalCoreDomainStrategySameOperatorPair] | Unset): Up to 20 wallet pairs that
+            bought the same tokens within 1 second of each other, highest rate
+            first.
+        tokens_7d (int | Unset): The number of tokens on which it became true at least once.
+        window_from (int | Unset): The start of the 7-day window, unix seconds.
+        window_to (int | Unset): The end of the window (now), unix seconds.
     """
 
     capped: bool | Unset = UNSET

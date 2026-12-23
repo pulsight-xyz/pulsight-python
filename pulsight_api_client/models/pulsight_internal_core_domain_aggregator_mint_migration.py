@@ -21,12 +21,9 @@ class PulsightInternalCoreDomainAggregatorMintMigration:
         mint (str | Unset):
         slot (int | Unset):
         source (str | Unset): Source ∈ {"observed","inferred"}.
-        source_pool (str | Unset): SourcePool is the bonding-curve pool the mint traded on BEFORE
-            graduating. Together with DestinationPool it is the mint's market
-            lineage — the pools /api/ohlcv merges into one continuous chart when
-            no pool is pinned. Empty when unknown (a venue whose migration
-            instruction doesn't expose the curve); treat '' as "no pre-graduation
-            side".
+        source_pool (str | Unset): The launch curve the token traded on before it graduated. With `destination_pool`, it
+            makes
+            the series `/api/ohlcv` charts when you name no pool. Empty when unknown.
         timestamp (str | Unset):
         to_dex (str | Unset):
     """

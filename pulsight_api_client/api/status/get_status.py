@@ -61,7 +61,7 @@ def sync_detailed(
     """Service status
 
      Each public service's state, its uptime and daily history over the last 90 days, and the incidents
-    of that window, newest first. No authentication required.
+    of that period, newest first. No sign-in needed.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -87,7 +87,7 @@ def sync(
     """Service status
 
      Each public service's state, its uptime and daily history over the last 90 days, and the incidents
-    of that window, newest first. No authentication required.
+    of that period, newest first. No sign-in needed.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,7 +109,7 @@ async def asyncio_detailed(
     """Service status
 
      Each public service's state, its uptime and daily history over the last 90 days, and the incidents
-    of that window, newest first. No authentication required.
+    of that period, newest first. No sign-in needed.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,7 +133,7 @@ async def asyncio(
     """Service status
 
      Each public service's state, its uptime and daily history over the last 90 days, and the incidents
-    of that window, newest first. No authentication required.
+    of that period, newest first. No sign-in needed.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

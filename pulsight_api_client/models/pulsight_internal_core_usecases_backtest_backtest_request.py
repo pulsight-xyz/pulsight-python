@@ -35,35 +35,26 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
     """
     Attributes:
         execution_costs (PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset):
-        latency_slots (int | Unset): LatencySlots is the copy-fill landing latency in slots (blocks),
-            0..MaxLatencySlots. 0 (default) keeps the zero-latency model: a copy
-            fills at the target's own post-swap price with slippage charged as a
-            flat haircut. 1..3 fills at the pool's EMPIRICAL resting price that many
-            slots after the target's swap, and the exec's slippage_bps becomes a
-            REVERT GATE instead of a charge — the fill is rejected (tip + priority
-            fee still paid) when the landing price drifted past the tolerance,
-            matching how a transaction's min_out floor behaves. Only copy-style
-            fills (Copy* and Target-signal-driven Emits) are affected; candle-driven
-            fills already price on the bucket close.
-        native_reserve_pct (float | Unset): NativeReservePct keeps that share of the run's cash (0..50, a percentage)
-            out of reach of buys, with a 0.01 SOL floor when above 0, as a live
-            session's native_reserve_pct does. 0 (default) reserves nothing, as a
-            paper session does. Refused with unlimited_capital.
-        per_pool (bool | Unset): PerPool, when true, simulates each of a mint's significant markets as an
-            INDEPENDENT instrument — its own candle stream, indicators, ledger and
-            (for copy strategies) the target swaps on THAT pool — instead of a single
-            dominant/pinned pool per mint. Off ⇒ the historical one-position-per-mint
-            behaviour. Mutually exclusive with a SingleMint pool pin (a pin already
-            selects one market). Fans out compute by up to MaxPoolsPerMint per mint,
-            reflected in the tick-budget estimate.
+        latency_slots (int | Unset): How many blocks late the copies land, 0 to 3. At 0, the default, a copy fills at
+            the price
+            the copied swap left, and slippage is always charged. From 1 to 3, it fills at the pool's
+            real price that many blocks later, and `slippage_bps` becomes a limit: past it, the buy fails
+            and pays its fees. Trades driven by candles are not affected.
+        native_reserve_pct (float | Unset): The share of the cash buys cannot use, in percent, 0 to 50, and at least
+            0.01 SOL when above
+            0. Default 0. Refused with `unlimited_capital`.
+        per_pool (bool | Unset): Simulates each important market of a token on its own, with its own candles and
+            positions, up
+            to 8 per token. Off by default: a token is simulated on one pool. Cannot be combined with a
+            chosen `pool`.
         scope (PulsightInternalCoreUsecasesBacktestTokenScope | Unset):
         starting_balance_sol (float | Unset):
         strategy_id (str | Unset):
         time_range (PulsightInternalCoreUsecasesBacktestTimeRange | Unset):
         timeframe (PulsightInternalCoreDomainAggregatorTimeframe | Unset):
-        unlimited_capital (bool | Unset): UnlimitedCapital lifts the run's cash gate: every buy fills whatever the
-            cash, which may go negative, as runs did before the gate existed. Off
-            (default), a buy the cash cannot pay is an `insufficient_balance` decline.
+        unlimited_capital (bool | Unset): Lets buys go past the cash, which can then be negative. Off by default: a buy
+            the cash cannot
+            pay is declined as `insufficient_balance`.
         venue (PulsightInternalCoreDomainStrategyVenueID | Unset):
     """
 

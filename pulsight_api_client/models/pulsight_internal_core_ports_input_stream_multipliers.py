@@ -16,11 +16,11 @@ T = TypeVar("T", bound="PulsightInternalCorePortsInputStreamMultipliers")
 class PulsightInternalCorePortsInputStreamMultipliers:
     """
     Attributes:
-        bulk (float | Unset): Bulk is the multiplier of the bulk rooms, which deliver every matching event. Example: 1.
-        conflated (float | Unset): Conflated is the multiplier of the conflated rooms, which deliver the latest state.
-            Example: 3.
-        discovery (float | Unset): Discovery is the multiplier of the discovery rooms, which deliver new tokens, pools
-            and other finds. Example: 10.
+        bulk (float | Unset): What a byte of the bulk rooms counts for. They send every matching event. Example: 1.
+        conflated (float | Unset): What a byte of the conflated rooms counts for. They send the latest state. Example:
+            3.
+        discovery (float | Unset): What a byte of the discovery rooms counts for. They send new tokens and pools.
+            Example: 10.
     """
 
     bulk: float | Unset = UNSET

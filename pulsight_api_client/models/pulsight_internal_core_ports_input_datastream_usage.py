@@ -33,17 +33,19 @@ class PulsightInternalCorePortsInputDatastreamUsage:
     Attributes:
         classes (PulsightInternalCorePortsInputDatastreamClassesUsage | Unset):
         credits_ (PulsightInternalCorePortsInputDatastreamCreditsUsage | Unset):
-        mode (PulsightInternalCorePortsInputDatastreamUsageMode | Unset): Mode is the metering mode the streams run
-            under: off counts nothing, shadow counts and debits nothing, enforce debits the credits. Example: shadow.
-        month (str | Unset): Month is the first instant of the UTC month the figures cover.
-        month_bytes (int | Unset): MonthBytes is the month's unweighted bytes over every class: the figure the monthly
-            cap counts, and the month_bytes a stream's usage message reports. Example: 1500000.
-        monthly_cap_bytes (int | Unset): MonthlyCapBytes is the plan's monthly data cap in bytes; null when the plan has
-            none. Example: 100000000.
-        monthly_cap_left_bytes (int | Unset): MonthlyCapLeftBytes is what is left of the monthly data cap in bytes, 0
-            once it is reached; null when the plan has none. Example: 98500000.
+        mode (PulsightInternalCorePortsInputDatastreamUsageMode | Unset): How streams are charged: `off` counts nothing,
+            `shadow` counts without charging, `enforce`
+            takes the credits. Example: shadow.
+        month (str | Unset): The first instant of the UTC month the figures cover.
+        month_bytes (int | Unset): The bytes of the month over every room, before multipliers. The monthly cap counts
+            them. Example: 1500000.
+        monthly_cap_bytes (int | Unset): The plan's monthly data cap, in bytes. Null when it has none. Example:
+            100000000.
+        monthly_cap_left_bytes (int | Unset): What is left of the monthly data cap, in bytes: 0 once it is reached, null
+            when the plan has
+            none. Example: 98500000.
         streams (PulsightInternalCorePortsInputDatastreamStreamsUsage | Unset):
-        weighted_total (int | Unset): WeightedTotal is the sum of the classes' weighted bytes. Example: 3500000.
+        weighted_total (int | Unset): The bytes of every room class after its multiplier. Example: 3500000.
     """
 
     classes: PulsightInternalCorePortsInputDatastreamClassesUsage | Unset = UNSET

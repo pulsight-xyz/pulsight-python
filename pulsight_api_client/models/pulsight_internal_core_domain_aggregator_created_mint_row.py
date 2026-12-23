@@ -17,11 +17,9 @@ class PulsightInternalCoreDomainAggregatorCreatedMintRow:
     """
     Attributes:
         decimals (int | Unset):
-        first_seen_ts (str | Unset): FirstSeenTS proxies "created at" — the mint's first trade. nil when no
-            trade is on file.
-        graduated (bool | Unset): Graduated is true iff the mint has any `mint_migrations` row.
-        graduation_target_dex (str | Unset): GraduationTargetDex is the most-recent migration's to_dex; nil when not
-            graduated.
+        first_seen_ts (str | Unset): The time of the token's first trade. Null when it never traded.
+        graduated (bool | Unset): True when the token graduated.
+        graduation_target_dex (str | Unset): The DEX the token last graduated to. Null when it has not graduated.
         logo_uri (str | Unset):
         mint (str | Unset):
         name (str | Unset):

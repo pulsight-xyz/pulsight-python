@@ -29,65 +29,46 @@ class PulsightInternalCoreDomainAggregatorTraderCashbackStats:
     """
     Attributes:
         avg_cashback_bps (float | Unset):
-        cashback_volume_lamports (int | Unset): CashbackVolumeLamports — the window's quote-side volume on
-            cashback-enabled coins; TotalVolumeLamports the window's whole
-            quote-side volume (buy in + sell out). VolumeShare divides the two
-            (nil when no volume); AvgCashbackBps = earned / cashback volume in
-            basis points (nil when no cashback volume) — the effective rebate
-            rate, which is per-coin on-chain (30 and 90 bps both live).
+        cashback_volume_lamports (int | Unset): The window's volume on coins that pay cashback. `total_volume_lamports`
+            is the whole volume,
+            `volume_share` divides the two, and `avg_cashback_bps` is the average rate earned, in basis
+            points. The last two are null without volume.
         cashback_volume_usd (int | Unset):
         claim_count (int | Unset): Claim cadence, lifetime, all quote denominations.
-        claimable_lamports (int | Unset): ClaimableLamports is the unclaimed balance sitting in the wallet's
-            accumulators: cashback accrued SINCE its last claim. A claim sweeps the
-            accumulator in full, so the balance at that moment is 0 and everything
-            after it is unclaimed; the accrual is counted from the hour after the
-            claim, so the figure reads low, never high. Wallets that never claimed
-            report everything they have been observed to earn.
+        claimable_lamports (int | Unset): The cashback earned since the wallet's last claim, still to be claimed. It can
+            read slightly
+            low, never high.
         claimable_usd (int | Unset):
-        claimed_lamports (int | Unset): ClaimedLamports — WSOL cashback swept by claim_cashback in the window.
-            This is the cash-basis component net PnL ADDS (page, series, board —
-            all three fold the same claimed numbers, #c22).
+        claimed_lamports (int | Unset): The cashback the wallet claimed in the window. It is the part net PnL adds.
         claimed_usd (int | Unset):
-        earned_lamports (int | Unset): EarnedLamports — cashback ACCRUED by the window's swaps (the exact
-            per-swap amounts from the pump trade events, WSOL-quoted markets
-            only). Informational: the net-PnL formulas fold CLAIMED, not this.
-        earned_usd (int | Unset): The Usd twins are the same figures on the events' USD stamps
-            (micro-USD).
+        earned_lamports (int | Unset): The cashback the wallet earned in the window, claimed or not. Net PnL adds the
+            claims, not
+            this figure.
+        earned_usd (int | Unset): The cashback earned, in micro-USD at execution, like every field that ends in `_usd`.
         holder_reward_payouts (int | Unset):
-        holder_rewards_lamports (int | Unset): The holder-reward half of the same panel. pump PUSHES these, so there
-            is no accrued/claimed pair and nothing to claim: HolderRewardsLamports
-            is already a receipt, and the payout count is the cadence figure
-            ClaimCount is for cashback. Lifetime is exact, but both lamport figures
-            count only payouts whose quote could be priced in SOL, because a coin
-            paired with another token pays in that token.
+        holder_rewards_lamports (int | Unset): The holder rewards the wallet received in the window. pump.fun pays them
+            without a claim.
+            `holder_reward_payouts` counts the payouts, including those with no SOL price, which add no
+            lamports.
         holder_rewards_usd (int | Unset):
         last_claim_at (str | Unset):
         lifetime_claimed_lamports (int | Unset):
         lifetime_claimed_usd (int | Unset):
-        lifetime_earned_lamports (int | Unset): LifetimeEarnedLamports and LifetimeClaimedLamports are the lifetime
-            families of the wallet's board row. ProgramTotals below carries the
-            program's own all-time figures beside them.
+        lifetime_earned_lamports (int | Unset): The cashback the wallet earned since its first trade known to Pulsight.
+            `lifetime_claimed_lamports` is what it claimed.
         lifetime_earned_usd (int | Unset):
         lifetime_holder_reward_payouts (int | Unset):
         lifetime_holder_rewards_lamports (int | Unset):
         lifetime_holder_rewards_usd (int | Unset):
-        program_totals (list[PulsightInternalCoreDomainAggregatorCashbackProgramTotals] | Unset): ProgramTotals — the
-            lifetime running totals the pump program itself
-            stamped on the wallet's LATEST claim event, one row per program
-            (pumpfun = bonding curve, pumpswap = AMM), read from
-            `cashback_claim_anchors`. They cover history from before the ledger
-            began and are surfaced verbatim as
-            "program-reported" — DISPLAY ONLY. Never fold them into a lamport
-            figure: the on-chain counter is one u64 per accumulator and cashback
-            is not SOL-only (~7% of sampled claims carried a USDC quote), so
-            whether it mixes denominations is not observable from the event.
-            Empty array when the wallet never claimed.
+        program_totals (list[PulsightInternalCoreDomainAggregatorCashbackProgramTotals] | Unset): The all-time totals
+            pump.fun itself wrote on the wallet's last claim, one row per program.
+            They can go back further than Pulsight's data and can mix tokens, so do not add them to a SOL
+            amount. Empty when the wallet never claimed.
         pubkey (str | Unset):
-        recent_claims (list[PulsightInternalCoreDomainAggregatorCashbackClaimRow] | Unset): RecentClaims — the wallet's
-            latest REWARDS, newest first (≤10):
-            cashback claims and holder-reward payouts interleaved by timestamp,
-            told apart by Kind. AmountLamports is in the row's quote-mint base
-            units — lamports for WSOL rows, which is nearly all of the claims.
+        recent_claims (list[PulsightInternalCoreDomainAggregatorCashbackClaimRow] | Unset): The wallet's latest rewards,
+            newest first, at most 10: cashback claims and holder rewards,
+            told apart by `kind`. `amount_lamports` is in base units of the token paid, which are
+            lamports for SOL.
         total_volume_lamports (int | Unset):
         total_volume_usd (int | Unset):
         volume_share (float | Unset):

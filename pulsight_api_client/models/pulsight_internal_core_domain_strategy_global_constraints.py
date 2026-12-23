@@ -17,36 +17,17 @@ class PulsightInternalCoreDomainStrategyGlobalConstraints:
     """
     Attributes:
         max_buy_sol (float | Unset):
-        max_buys_per_open_position (int | Unset): MaxBuysPerOpenPosition is the max number of buys (initial open + adds)
-            allowed within ONE open position. An explicit value caps every buy exec.
-            Absent (0) resolves per exec kind — read it through BuyCapFor: an Emit
-            buy gets 1 (no adds — the historical single-buy-per-position behaviour;
-            raise it for DCA / pyramiding), a Copy buy gets NO cap, because a
-            mirror's add cadence is the target's, not ours — refusing their adds
-            while mirroring their sells pro-rata decays the position to dust.
+        max_buys_per_open_position (int | Unset): The most buys one position can take, the first included. When absent,
+            an `emit_buy` action
+            never adds to an open position, and a `copy_buy` one has no limit.
         max_buys_per_token_per_hour (int | Unset):
         max_buys_per_token_per_minute (int | Unset):
-        max_concurrent_tokens (int | Unset): MaxConcurrentTokens caps how many tokens the strategy may hold at
-            once, OVERRIDING the Token Selection root's MaxMints when set. Three
-            states, because "not set" and "unlimited" are different answers:
-
-              nil       ⇒ inherit — the Token Selection cap, or
-                          DefaultUniverseMaxMints for a def with no selection
-                          plane. Every def written before this field existed reads
-                          this way, so adding it changed no existing strategy.
-              &0        ⇒ unlimited.
-              &n        ⇒ n, whatever the Token Selection root says.
-
-            Resolve it through StrategyDef.ConcurrencyCap — inheritance needs the
-            selection plane, so the constraint alone cannot answer.
-
-            It is a POINTER on purpose: `uint32` + omitempty serializes an explicit
-            0 as absent, which would silently turn "unlimited" back into "inherit"
-            (the tightest cap) on every round-trip through the JSONB column.
-        max_position_exposure_sol (float | Unset): MaxPositionExposureSol caps the cumulative cost basis (SOL spent) of
-            a
-            single open position. 0 ⇒ unlimited. An add that would push the open
-            position's exposure over this cap is skipped.
+        max_concurrent_tokens (int | Unset): The most tokens the strategy may hold at once. Absent keeps the limit of
+            the Token Selection,
+            0 means unlimited, and any other number replaces that limit.
+        max_position_exposure_sol (float | Unset): The most SOL one position can cost. 0 means unlimited. A buy that
+            would go past it is
+            skipped.
         min_buy_sol (float | Unset):
     """
 

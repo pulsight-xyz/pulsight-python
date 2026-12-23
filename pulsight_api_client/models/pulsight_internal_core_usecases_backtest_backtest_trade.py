@@ -23,48 +23,37 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
     """
     Attributes:
         backtest_id (str | Unset):
-        base_fee_sol (float | Unset): BaseFeeSol is the network fee this fill's transaction paid per
-            signature, folded out of realized PnL like FeeSol.
+        base_fee_sol (float | Unset): The network fee of this trade. Already taken from the realized PnL.
         fee_sol (float | Unset):
         idx (int | Unset):
-        landing_drift_bps (float | Unset): LandingDriftBps is the ADVERSE-signed price drift this copy actually
-            crossed between the target's post-swap price and the landing price it
-            filled at, in basis points (positive = the gap cost you, for buys and
-            sells alike). Set only on fills of a latency_slots > 0 run; 0 means
-            nobody traded the pool inside the gap. Nil on zero-latency runs and
-            candle-driven fills.
+        landing_drift_bps (float | Unset): How far the price moved against you between the copied swap and your copy, in
+            basis points.
+            Positive means it cost you, on a buy or a sale. 0 means nobody traded in between. Absent on a
+            run without latency and on trades driven by candles.
         mint (str | Unset):
-        platform_fee_sol (float | Unset): PlatformFeeSol is the platform fee this fill pays, in SOL.
-        pool (str | Unset): Pool is the AMM market this trade executed in. For a COPY trade it's the
-            pool the mirrored target actually swapped in (per-leg dex_swaps); for an
-            EMIT trade it's the run's pinned pool (SingleMint pin) or nil when the
-            run resolved the mint's dominant pool (whose identity isn't surfaced).
+        platform_fee_sol (float | Unset): The platform fee of this trade, in SOL.
+        pool (str | Unset): The pool the trade executed in: the one the copied wallet used for a copy, or the one you
+            chose. Absent when the run took the token's main pool.
         pool_sol_at_trigger (float | Unset):
-        price_impact_pct (float | Unset): PriceImpactPct is OUR own price impact on this fill, as a percent of the
-            mid price (size / pool_sol, the constant-product average-fill premium).
-            Nil when the engine had no pool snapshot at the tick (impact unknown →
-            pricing degraded to slippage-only). A buy moves price up, a sell down;
-            the magnitude is recorded either way.
+        price_impact_pct (float | Unset): How far this trade moved the price, in percent: about its size divided by the
+            pool's SOL.
+            Absent when the pool's depth is unknown, and only slippage then applies.
         price_per_token (float | Unset):
         realized_pnl_sol (float | Unset):
-        rent_sol (float | Unset): RentSol is the account rent this fill moved out of the cash: the token
-            account's on the buy that opens a position, plus the WSOL account's on
-            the run's first buy; negative on the sale that closes the position, when
-            the token account's rent comes back. Locked capital, never P&L.
+        rent_sol (float | Unset): The account deposits this trade moved out of the cash: the token account's when a
+            position
+            opens, plus one for the run on its first buy. Negative when the position closes and the
+            deposit comes back. It is not a cost.
         side (PulsightInternalCoreUsecasesBacktestSide | Unset):
         sol_amount (float | Unset):
         source (PulsightInternalCoreUsecasesBacktestTradeSource | Unset):
-        swap_fee_bps (int | Unset): SwapFeeBps is the venue swap fee this fill paid, rounded to the nearest
-            basis point; the fill itself is charged to the millionth.
-        target_price_impact_pct (float | Unset): TargetPriceImpactPct is the MIRRORED trader's own price impact on the
-            swap we copied — set on copy trades triggered by a target swap, measured
-            against the reconstructed pre-swap reserve. It describes THEIR fill, so
-            it is reported the same under a landing-latency run; it is never folded
-            into our own price. Nil for candle-driven emit trades.
+        swap_fee_bps (int | Unset): The swap fee of this trade, rounded to the basis point.
+        target_price_impact_pct (float | Unset): How far the copied swap moved the price, in percent. It is given for
+            information and never
+            charged to you. Absent on trades driven by candles.
         tip_sol (float | Unset):
         token_amount (float | Unset):
-        transfer_fee_sol (float | Unset): TransferFeeSol is the SOL value the token's Token-2022 transfer fee took
-            from this fill.
+        transfer_fee_sol (float | Unset): What the token's transfer fee took from this trade, in SOL.
         triggering_swap_sig (str | Unset):
         ts (str | Unset):
     """

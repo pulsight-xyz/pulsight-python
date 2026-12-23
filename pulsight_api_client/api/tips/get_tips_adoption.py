@@ -85,9 +85,9 @@ def sync_detailed(
 ]:
     """Tip adoption series
 
-     The share of landed transactions and of traded value that paid a tip, per bucket of at least an hour
-    (at most about 180 buckets), with the counts and volumes in both currencies behind each share. A
-    share is null where its denominator is zero; the last bucket is still filling.
+     The share of transactions and of traded value that paid a tip, over time, in steps of an hour or
+    more, with the counts and volumes behind it. A share is `null` when nothing traded. The last step is
+    still filling.
 
     Args:
         window (str | Unset):
@@ -122,9 +122,9 @@ def sync(
 ):
     """Tip adoption series
 
-     The share of landed transactions and of traded value that paid a tip, per bucket of at least an hour
-    (at most about 180 buckets), with the counts and volumes in both currencies behind each share. A
-    share is null where its denominator is zero; the last bucket is still filling.
+     The share of transactions and of traded value that paid a tip, over time, in steps of an hour or
+    more, with the counts and volumes behind it. A share is `null` when nothing traded. The last step is
+    still filling.
 
     Args:
         window (str | Unset):
@@ -153,9 +153,9 @@ async def asyncio_detailed(
 ]:
     """Tip adoption series
 
-     The share of landed transactions and of traded value that paid a tip, per bucket of at least an hour
-    (at most about 180 buckets), with the counts and volumes in both currencies behind each share. A
-    share is null where its denominator is zero; the last bucket is still filling.
+     The share of transactions and of traded value that paid a tip, over time, in steps of an hour or
+    more, with the counts and volumes behind it. A share is `null` when nothing traded. The last step is
+    still filling.
 
     Args:
         window (str | Unset):
@@ -188,9 +188,9 @@ async def asyncio(
 ):
     """Tip adoption series
 
-     The share of landed transactions and of traded value that paid a tip, per bucket of at least an hour
-    (at most about 180 buckets), with the counts and volumes in both currencies behind each share. A
-    share is null where its denominator is zero; the last bucket is still filling.
+     The share of transactions and of traded value that paid a tip, over time, in steps of an hour or
+    more, with the counts and volumes behind it. A share is `null` when nothing traded. The last step is
+    still filling.
 
     Args:
         window (str | Unset):

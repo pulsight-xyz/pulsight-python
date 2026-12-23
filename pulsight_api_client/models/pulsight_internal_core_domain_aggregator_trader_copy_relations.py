@@ -22,23 +22,22 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTraderCopyRelations"
 class PulsightInternalCoreDomainAggregatorTraderCopyRelations:
     """
     Attributes:
-        available (bool | Unset): Available is false while the ledger does not serve copy relations:
-            every count then reads 0 and both lists are empty.
-        copied_by (list[PulsightInternalCoreDomainAggregatorCopyRelation] | Unset): CopiedBy lists the wallets that copy
-            this one, most tokens first, at
-            most CopiedByCount and 10 rows.
-        copied_by_count (int | Unset): CopiedByCount is the number of wallets that copy this one.
-        copied_tokens (int | Unset): CopiedTokens is the number of tokens this wallet bought right after a
-            wallet it copies, summed over those wallets.
-        copies (list[PulsightInternalCoreDomainAggregatorCopyRelation] | Unset): Copies lists the wallets this one
-            copies, most tokens first, at most
-            CopiesCount and 10 rows.
-        copies_count (int | Unset): CopiesCount is the number of wallets this one copies.
-        mature_tokens (int | Unset): MatureTokens is the number of distinct mature tokens this wallet
-            bought over the window: the denominator of its copy share.
-        wallet (str | Unset): Wallet is the subject wallet.
-        window_end (str | Unset): WindowEnd is the last UTC day (YYYY-MM-DD) the relations cover; null
-            when the wallet has no copy relation.
+        available (bool | Unset): False while copy relations cannot be read: the counts are then 0 and both lists are
+            empty.
+        copied_by (list[PulsightInternalCoreDomainAggregatorCopyRelation] | Unset): The wallets that copy this one, the
+            ones with the most tokens first, at most 10.
+        copied_by_count (int | Unset): The number of wallets that copy this one.
+        copied_tokens (int | Unset): The number of tokens this wallet bought right after a wallet it copies, summed over
+            those
+            wallets.
+        copies (list[PulsightInternalCoreDomainAggregatorCopyRelation] | Unset): The wallets this one copies, the ones
+            with the most tokens first, at most 10.
+        copies_count (int | Unset): The number of wallets this one copies.
+        mature_tokens (int | Unset): The number of tokens the wallet bought over the window, the newest ones left out.
+            Its share
+            of copied tokens is counted on it.
+        wallet (str | Unset): The wallet you asked for.
+        window_end (str | Unset): The last UTC day the relations cover (YYYY-MM-DD). Null when the wallet has none.
     """
 
     available: bool | Unset = UNSET

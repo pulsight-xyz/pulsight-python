@@ -23,19 +23,14 @@ class PulsightInternalCoreDomainAggregatorTraderBehavioralStats:
         avg_buy_count_per_token (float | Unset):
         avg_holding_time_secs (float | Unset):
         avg_reactivity_secs (float | Unset):
-        avg_realized_profit_lamports (float | Unset): Avg/MedianRealizedProfitLamports are the window's realized profit
-            per
-            TOKEN — one figure per mint the wallet actually sold, then averaged and
-            medianed across them. Mints with no sell in the window are excluded
-            rather than counted as zero: an unclosed position has no realized
-            outcome, and zeros would drag the median toward it. The pair is the
-            per-window twin of the leaderboard's Avg RP / Med RP columns.
+        avg_realized_profit_lamports (float | Unset): The average realized PnL per token sold in the window.
+            `median_realized_profit_lamports` is
+            the median. Tokens the wallet did not sell are left out.
         avg_realized_profit_usd (float | Unset):
         avg_sell_count_per_token (float | Unset):
-        avg_trade_size_lamports (float | Unset): AvgTradeSizeLamports is TotalVolumeLamports over the window's swap
-            count — the wallet's typical clip. It is what makes the price-impact
-            figures legible: impact is size against pool depth, so the two are
-            read together.
+        avg_trade_size_lamports (float | Unset): The average size of a trade in the window. Read it beside the price
+            impact, which grows with
+            size.
         avg_trade_size_usd (float | Unset):
         median_buy_count_per_token (float | Unset):
         median_holding_time_secs (float | Unset):
@@ -48,10 +43,10 @@ class PulsightInternalCoreDomainAggregatorTraderBehavioralStats:
         profit_per_trade_usd (float | Unset):
         pubkey (str | Unset):
         rebalancing_ratio (float | Unset):
-        total_volume_lamports (int | Unset): TotalVolumeLamports is the window's traded value, buys and sells,
-            stamped in SOL at execution.
-        total_volume_usd (int | Unset): The Usd twins are the same figures on the trades' USD stamps
-            (micro-USD).
+        total_volume_lamports (int | Unset): The value of the window's buys and sells, in SOL at execution.
+        total_volume_usd (int | Unset): The volume in micro-USD, each trade valued when it executed, like every field
+            that ends in
+            `_usd`.
         window (PulsightInternalCoreDomainAggregatorWindow | Unset):
     """
 

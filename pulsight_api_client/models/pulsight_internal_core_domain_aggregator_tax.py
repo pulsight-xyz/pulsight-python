@@ -28,53 +28,40 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTax")
 class PulsightInternalCoreDomainAggregatorTax:
     """
     Attributes:
-        buy_bps (int | Unset): BuyBps is the tax a buy pays, SwapFeeBps plus TransferFeeBps. Absent
-            while either is unknown: the tax is then at least TransferFeeBps, plus
-            SwapFeeMinBps when that is known.
-        buy_ppm (int | Unset): BuyPpm is the tax a buy pays in millionths of the traded value,
-            SwapFeePpm plus TransferFeeBps × 100: BuyBps exactly. Absent while
-            either is unknown.
-        dex (str | Unset): Dex is Pool's venue slug, same vocabulary as `?dex=`.
-        holder_rewards (bool | Unset): HolderRewards reports that the creator share inside SwapFeeBps is paid
-            to the coin's holders: the mint is a pump.fun holder-rewards coin and
-            the pool is its own pump.fun curve or PumpSwap pool. SwapFeeParts sizes
-            the share as `holder_rewards` when the pool's configuration is known.
-            Never set on a listing row, whose pool is not named.
-        pool (str | Unset): Pool is the pool SwapFeeBps was read from: on the token page's row the
-            mint's reference pool, the one its price is read from. Omitted on a
-            listing row and on a market row, which is its own pool.
-        sell_bps (int | Unset): SellBps is the tax a sell pays, on the same components as BuyBps.
-        sell_ppm (int | Unset): SellPpm is the tax a sell pays in millionths, on the same components as
-            BuyPpm.
-        swap_fee_at (str | Unset): SwapFeeAt is the minute a recorded SwapFeeBps was recorded in. Omitted on
-            a listing row and for a configured fee.
-        swap_fee_bps (int | Unset): SwapFeeBps is the pool's swap fee, the venue's whole schedule (LP,
-            protocol, creator and partner shares), rounded to the nearest basis
-            point: a known fee under half a basis point reads 0 here and exactly in
-            SwapFeePpm. Absent when it is unknown — never free.
-        swap_fee_min_bps (int | Unset): SwapFeeMinBps is a lower bound on the pool's swap fee, set only while
-            SwapFeeBps is unknown: the pool's configuration fixes a base fee and the
-            venue adds a variable fee on top that no recorded trade has priced yet.
-        swap_fee_min_ppm (int | Unset): SwapFeeMinPpm is SwapFeeMinBps in millionths, exactly.
-        swap_fee_parts (list[PulsightInternalCoreDomainAggregatorTaxPart] | Unset): SwapFeeParts splits SwapFeeBps into
-            the shares the venue defines,
-            summing to it: always for a configured fee, and for a recorded one where
-            the venue defines its split as shares of whatever fee it charges.
-            Absent when the swap fee is a lower bound or unknown, and on a listing
-            row.
-        swap_fee_ppm (int | Unset): SwapFeePpm is the pool's swap fee in millionths of the traded value, set
-            whenever SwapFeeBps is: a configured fee to the millionth, a recorded one
-            to the basis point.
-        swap_fee_source (PulsightInternalCoreDomainAggregatorTaxSwapFeeSource | Unset): SwapFeeSource says where the
-            swap fee comes from: `recorded`, the highest
-            fee the pool's trades recorded in the latest minute that recorded one;
-            `configured`, the pool's fee configuration read from chain. The
-            configuration stands while the trades record its total or one hop's share
-            of it, and a recorded fee it does not explain wins. Omitted on a listing
-            row.
-        transfer_fee_bps (int | Unset): TransferFeeBps is the mint's Token-2022 transfer fee, the higher of its
-            current and scheduled rate with its per-transfer cap not applied; 0 for
-            a mint without one. Absent until the mint account has been read.
+        buy_bps (int | Unset): The tax on a buy, in basis points: `swap_fee_bps` plus `transfer_fee_bps`. Absent while
+            either is unknown. The tax is then at least what is known, with `swap_fee_min_bps`.
+        buy_ppm (int | Unset): The tax on a buy in millionths of the traded value: `buy_bps`, exactly. Absent while a
+            part
+            of it is unknown.
+        dex (str | Unset): The pool's venue, with the same values as `dex`.
+        holder_rewards (bool | Unset): True when the creator's share of the swap fee goes to the coin's holders: a
+            pump.fun
+            holder-rewards coin on its own curve or PumpSwap pool. Never set in the listing.
+        pool (str | Unset): The pool the swap fee comes from: the token's main one. Absent in the listing, and on a
+            market, which is its own pool.
+        sell_bps (int | Unset): The tax on a sale, made of the same parts as `buy_bps`.
+        sell_ppm (int | Unset): The tax on a sale in millionths, made of the same parts as `buy_ppm`.
+        swap_fee_at (str | Unset): The minute the swap fee was recorded in. Absent in the listing and for a configured
+            fee.
+        swap_fee_bps (int | Unset): The pool's whole swap fee in basis points, rounded, with the shares of the LPs, the
+            protocol,
+            the creator and partners. Under half a basis point it reads 0, and `swap_fee_ppm` gives it
+            exactly. Absent when unknown, which does not mean free.
+        swap_fee_min_bps (int | Unset): The least the pool's swap fee can be, set only while `swap_fee_bps` is unknown.
+            The venue may
+            add a variable part.
+        swap_fee_min_ppm (int | Unset): `swap_fee_min_bps` in millionths, exactly.
+        swap_fee_parts (list[PulsightInternalCoreDomainAggregatorTaxPart] | Unset): How `swap_fee_bps` is shared, when
+            the venue defines it. Absent when the swap fee is unknown,
+            and in the listing.
+        swap_fee_ppm (int | Unset): The pool's swap fee in millionths of the traded value. Set whenever `swap_fee_bps`
+            is.
+        swap_fee_source (PulsightInternalCoreDomainAggregatorTaxSwapFeeSource | Unset): Where the swap fee comes from:
+            `recorded` from the pool's latest trades, or `configured` from
+            the pool's settings on chain. Absent in the listing.
+        transfer_fee_bps (int | Unset): The token's transfer fee, the higher of its current and scheduled rates, before
+            any cap per
+            transfer. 0 for a token without one, absent when unknown.
         via (PulsightInternalCoreDomainAggregatorTaxVia | Unset):
     """
 

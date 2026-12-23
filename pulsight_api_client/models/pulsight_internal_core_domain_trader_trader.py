@@ -50,9 +50,9 @@ class PulsightInternalCoreDomainTraderTrader:
         cashback_1d_usd (float | Unset):
         cashback_30d (float | Unset):
         cashback_30d_usd (float | Unset):
-        cashback_7d (float | Unset): Pump cashback, lamports. `Cashback*` is what ACCRUED in the window
-            (the screening signal); `CashbackClaimed*` is what was swept, and is
-            the component already folded into NetProfit* — do not add it again.
+        cashback_7d (float | Unset): The pump.fun cashback the wallet earned in the window, in lamports.
+            `cashback_claimed_7d` is
+            what it claimed, which net PnL already includes.
         cashback_7d_usd (float | Unset):
         cashback_all (float | Unset):
         cashback_all_usd (float | Unset):
@@ -82,8 +82,9 @@ class PulsightInternalCoreDomainTraderTrader:
         dex_fees_7d_usd (float | Unset):
         didnt_buy_sells_1d (int | Unset):
         didnt_buy_sells_30d (int | Unset):
-        didnt_buy_sells_7d (int | Unset): Uncovered-sell counters for the window: sells with no observed buy of
-            the mint / sells exceeding the observed bought balance.
+        didnt_buy_sells_7d (int | Unset): The sells of a token with no known buy. `sold_gt_bought_sells_7d` counts those
+            that sold more
+            than was bought.
         didnt_buy_sells_all (int | Unset):
         failed_txs_1d (int | Unset):
         failed_txs_30d (int | Unset):
@@ -102,8 +103,8 @@ class PulsightInternalCoreDomainTraderTrader:
         holder_rewards_all (float | Unset):
         holder_rewards_all_usd (float | Unset):
         id (str | Unset):
-        label (str | Unset): Label/LabelType identify a known wallet (CEX/fee/KOL/...) from the
-            known_addresses registry; empty when the wallet isn't labelled.
+        label (str | Unset): The name of a known wallet, such as "Bybit". `label_type` gives its kind, such as "cex" or
+            "kol". Empty when unknown.
         label_type (str | Unset):
         landed_txs_1d (int | Unset):
         landed_txs_30d (int | Unset):
@@ -126,13 +127,10 @@ class PulsightInternalCoreDomainTraderTrader:
         net_profit_1d_usd (float | Unset):
         net_profit_30d (float | Unset):
         net_profit_30d_usd (float | Unset):
-        net_profit_7d (float | Unset): Net-of-costs windowed figures, lamports. NetProfit is realized PnL
-            minus TotalCosts (fees, pot top-ups, tips and the fees burned on failed
-            / no-CPI transactions), plus the cashback claimed and the holder rewards
-            received — what the wallet actually kept. The gross figure stays on
-            RealizedProfit*d so both are readable. SuccessRate / SpamRate are nil
-            when the window observed no transactions at all (0 would read as
-            "never lands").
+        net_profit_7d (float | Unset): The net PnL of the window, in lamports: realized PnL less fees, holder-reward
+            deposits, tips
+            and the cost of failed transactions, plus the cashback claimed and the holder rewards
+            received. `success_rate_7d` and `spam_rate_7d` are null when no transaction was observed.
         net_profit_7d_usd (float | Unset):
         net_profit_all (float | Unset):
         net_profit_all_usd (float | Unset):
@@ -143,15 +141,13 @@ class PulsightInternalCoreDomainTraderTrader:
         platform_fees_30d_usd (float | Unset):
         platform_fees_7d (float | Unset):
         platform_fees_7d_usd (float | Unset):
-        realized_profit (float | Unset): RealizedProfit is the lifetime realized PnL in lamports.
-        realized_profit_1d (float | Unset): 1-day window. Same measures and same derivations as the 7d/30d
-            blocks, hydrated per page rather than read off the board — so these
-            are DISPLAY-only: neither sorting nor an `f=` clause can address them.
+        realized_profit (float | Unset): The realized PnL since the wallet's first trade known to Pulsight, in lamports.
+        realized_profit_1d (float | Unset): The same figures over 1 day. You cannot sort by them, nor filter on them
+            with `f=`.
         realized_profit_1d_usd (float | Unset):
         realized_profit_30d (float | Unset): 30-day period
         realized_profit_30d_usd (float | Unset):
-        realized_profit_7d (float | Unset): 7-day period. Money figures are lamports; TotalProfit7d and
-            TotalProfitPnl7d repeat the realized PnL and ROI.
+        realized_profit_7d (float | Unset): The realized PnL before costs over 7 days, in lamports.
         realized_profit_7d_usd (float | Unset):
         realized_profit_all_usd (float | Unset):
         realized_profit_pnl_30d (float | Unset):
@@ -160,10 +156,8 @@ class PulsightInternalCoreDomainTraderTrader:
         rewards_total_1d_usd (float | Unset):
         rewards_total_30d (float | Unset):
         rewards_total_30d_usd (float | Unset):
-        rewards_total_7d (float | Unset): Pump holder rewards, lamports. Pushed rather than claimed, so the one
-            figure is already a receipt and is what net PnL folds; the payout count
-            counts every payout, including one on a coin whose quote could not be
-            priced in SOL and therefore adds no lamports.
+        rewards_total_7d (float | Unset): The pump.fun holder rewards received in the window plus the cashback claimed,
+            in lamports.
         rewards_total_7d_usd (float | Unset):
         rewards_total_all (float | Unset):
         rewards_total_all_usd (float | Unset):
@@ -171,17 +165,16 @@ class PulsightInternalCoreDomainTraderTrader:
         roi_1d_usd (float | Unset):
         roi_30d_usd (float | Unset):
         roi_7d_usd (float | Unset):
-        roi_all (float | Unset): Lifetime window, also DISPLAY-only. The gross figure is RealizedProfit
-            above. There is deliberately no lifetime failure record: the failed-tx
-            planes are TTL-bounded to three months while the landed side is not,
-            so a lifetime success or spam rate would be structurally flattering.
+        roi_all (float | Unset): The same figures since the wallet's first trade known to Pulsight, to read only. The
+            rates of
+            success and spam have no lifetime figure.
         roi_all_usd (float | Unset):
         sell_1d (int | Unset):
         sell_30d (int | Unset):
         sell_7d (int | Unset):
         sell_all (int | Unset):
         similarity (PulsightInternalCoreDomainTraderSimilarity | Unset):
-        sol_balance (float | Unset): SolBalance is the wallet's SOL balance in lamports.
+        sol_balance (float | Unset): The wallet's SOL balance in lamports.
         sold_gt_bought_sells_1d (int | Unset):
         sold_gt_bought_sells_30d (int | Unset):
         sold_gt_bought_sells_7d (int | Unset):
@@ -192,7 +185,7 @@ class PulsightInternalCoreDomainTraderTrader:
         success_rate_1d (float | Unset):
         success_rate_30d (float | Unset):
         success_rate_7d (float | Unset):
-        tags (list[str] | Unset): Tags are derived from the ledger at read time (deriveTags).
+        tags (list[str] | Unset): The wallet's tags.
         token_num_1d (int | Unset):
         token_num_30d (int | Unset):
         token_num_7d (int | Unset):
@@ -219,10 +212,9 @@ class PulsightInternalCoreDomainTraderTrader:
         tx_fees_1d_usd (float | Unset):
         tx_fees_30d (float | Unset):
         tx_fees_30d_usd (float | Unset):
-        tx_fees_7d (float | Unset): TotalCosts lines: TxFees the network fees, DexFees the venue fees and
-            venue cashback charged on top, PlatformFees what trading tools and
-            routers charged, Topups what the wallet deposited into pump
-            holder-rewards pots. Tips and failed-tx burn are the rest.
+        tx_fees_7d (float | Unset): The network fees of the window. With `dex_fees_7d`, `platform_fees_7d`, `topups_7d`,
+            the tips
+            and the cost of failed transactions, they make up `total_costs_7d`.
         tx_fees_7d_usd (float | Unset):
         updated_at (str | Unset):
         wallet_address (str | Unset):

@@ -165,13 +165,10 @@ def sync_detailed(
 ]:
     """Programs leaderboard
 
-     On-chain programs ranked over a window: volume (SOL-projected; venue-executed for AMM-category
-    programs, tx-level otherwise), unique users, revenue (category-gated: net arb extraction for
-    arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
-    count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
-    seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
-    https://pulsight.xyz/docs/data-coverage
+     On-chain programs ranked over a window, up to 3 months: volume, users, revenue, transactions, and
+    the rates of success, spam and transactions that are not swaps. Revenue is the net profit of an
+    arbitrage program and the fees of a DEX; 0 means not measured. SOL filters are in whole SOL, rates
+    in percent. The DEXs covered are listed at https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):
@@ -266,13 +263,10 @@ def sync(
 ):
     """Programs leaderboard
 
-     On-chain programs ranked over a window: volume (SOL-projected; venue-executed for AMM-category
-    programs, tx-level otherwise), unique users, revenue (category-gated: net arb extraction for
-    arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
-    count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
-    seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
-    https://pulsight.xyz/docs/data-coverage
+     On-chain programs ranked over a window, up to 3 months: volume, users, revenue, transactions, and
+    the rates of success, spam and transactions that are not swaps. Revenue is the net profit of an
+    arbitrage program and the fees of a DEX; 0 means not measured. SOL filters are in whole SOL, rates
+    in percent. The DEXs covered are listed at https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):
@@ -361,13 +355,10 @@ async def asyncio_detailed(
 ]:
     """Programs leaderboard
 
-     On-chain programs ranked over a window: volume (SOL-projected; venue-executed for AMM-category
-    programs, tx-level otherwise), unique users, revenue (category-gated: net arb extraction for
-    arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
-    count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
-    seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
-    https://pulsight.xyz/docs/data-coverage
+     On-chain programs ranked over a window, up to 3 months: volume, users, revenue, transactions, and
+    the rates of success, spam and transactions that are not swaps. Revenue is the net profit of an
+    arbitrage program and the fees of a DEX; 0 means not measured. SOL filters are in whole SOL, rates
+    in percent. The DEXs covered are listed at https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):
@@ -460,13 +451,10 @@ async def asyncio(
 ):
     """Programs leaderboard
 
-     On-chain programs ranked over a window: volume (SOL-projected; venue-executed for AMM-category
-    programs, tx-level otherwise), unique users, revenue (category-gated: net arb extraction for
-    arbitrage programs, decoded venue fees for AMMs, 0 = not measured for routers/unknowns), landed tx
-    count, success / spam / non-swap rates, and a resolved category (assigned identity > curated AMM
-    seed > 7d arb-share auto-rule > unknown). Numeric filters are flat query params; SOL values in whole
-    SOL, rates in percent. The windows reach 3 months back. The DEXs whose swaps are read are listed at
-    https://pulsight.xyz/docs/data-coverage
+     On-chain programs ranked over a window, up to 3 months: volume, users, revenue, transactions, and
+    the rates of success, spam and transactions that are not swaps. Revenue is the net profit of an
+    arbitrage program and the fees of a DEX; 0 means not measured. SOL filters are in whole SOL, rates
+    in percent. The DEXs covered are listed at https://pulsight.xyz/docs/data-coverage
 
     Args:
         board (str | Unset):

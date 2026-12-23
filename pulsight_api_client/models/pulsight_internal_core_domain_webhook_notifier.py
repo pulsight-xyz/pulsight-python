@@ -26,21 +26,18 @@ class PulsightInternalCoreDomainWebhookNotifier:
     """
     Attributes:
         created_at (str | Unset):
-        delivery_broken_at (str | Unset): DeliveryBrokenAt is set once the platform refuses the destination for
-            good: nothing is sent until the destination is edited or is_active is
-            sent as true.
-        delivery_error (str | Unset): DeliveryError says why the last delivery failed, until one succeeds.
-        delivery_failed_at (str | Unset): DeliveryFailedAt is when that delivery failed.
+        delivery_broken_at (str | Unset): Set when the destination refused the messages for good. Nothing more is sent
+            until you change
+            the destination, or send `is_active` as true.
+        delivery_error (str | Unset): Why the last delivery failed, until one succeeds.
+        delivery_failed_at (str | Unset): When that delivery failed.
         filter_preset_id (str | Unset): Solana trader filter
         id (str | Unset):
         interval_hours (int | Unset):
         is_active (bool | Unset):
-        last_sent_at (str | Unset): LastSentAt is the time of the hourly run whose message was last
-            delivered; a run that matches nobody or fails to deliver leaves it.
-        latest_activity_seconds (int | Unset): LatestActivitySeconds restricts delivery to traders whose most recent
-            activity is within this many seconds (nil = off). Unlike the oldest-trade
-            knob, it has no leaderboard-clause equivalent: the dispatch worker
-            post-filters matched rows by last_active_timestamp.
+        last_sent_at (str | Unset): When a message was last delivered.
+        latest_activity_seconds (int | Unset): Keeps the traders whose last trade is within this many seconds. Absent
+            turns it off.
         name (str | Unset):
         oldest_trade_op (str | Unset): ">", "<", ">=", "<="
         oldest_trade_seconds (int | Unset):

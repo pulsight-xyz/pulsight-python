@@ -23,14 +23,13 @@ class ServiceIncident:
     """
     Attributes:
         id (str | Unset): ID identifies the incident.
-        impact (ServiceIncidentImpact | Unset): Impact is how badly the named services are affected while the incident
-            is open.
-        resolved_at (str | Unset): ResolvedAt is when it was resolved; null while open.
-        services (list[str] | Unset): Services are the keys of the services affected.
-        started_at (str | Unset): StartedAt is when the incident was opened.
-        status (ServiceIncidentStatus | Unset): Status is where the incident stands.
+        impact (ServiceIncidentImpact | Unset): How badly the named services are affected while the incident is open.
+        resolved_at (str | Unset): When it was resolved. Null while open.
+        services (list[str] | Unset): The keys of the services affected.
+        started_at (str | Unset): When the incident was opened.
+        status (ServiceIncidentStatus | Unset): Where the incident stands.
         title (str | Unset): Title names the incident.
-        updates (list[ServiceIncidentUpdate] | Unset): Updates are the incident's messages, newest first.
+        updates (list[ServiceIncidentUpdate] | Unset): The incident's messages, newest first.
     """
 
     id: str | Unset = UNSET

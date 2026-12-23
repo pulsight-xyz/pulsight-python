@@ -56,7 +56,7 @@ def sync_detailed(
 ) -> Response[GetHealthResponse200 | GetHealthResponse503]:
     """Get Health
 
-     Evaluates the connectivity of backing services and returns a system status overview.
+     Says whether the API and what it depends on work.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -81,7 +81,7 @@ def sync(
 ) -> GetHealthResponse200 | GetHealthResponse503 | None:
     """Get Health
 
-     Evaluates the connectivity of backing services and returns a system status overview.
+     Says whether the API and what it depends on work.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,7 +102,7 @@ async def asyncio_detailed(
 ) -> Response[GetHealthResponse200 | GetHealthResponse503]:
     """Get Health
 
-     Evaluates the connectivity of backing services and returns a system status overview.
+     Says whether the API and what it depends on work.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,7 +125,7 @@ async def asyncio(
 ) -> GetHealthResponse200 | GetHealthResponse503 | None:
     """Get Health
 
-     Evaluates the connectivity of backing services and returns a system status overview.
+     Says whether the API and what it depends on work.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

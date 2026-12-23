@@ -19,37 +19,28 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorBondingCurveState")
 class PulsightInternalCoreDomainAggregatorBondingCurveState:
     """
     Attributes:
-        complete (bool | Unset): The curve's condition is met: its program latched it, a price-target pool
-            reached its target, or a graduation out of this curve is on file. It never
-            returns to false.
-        done (str | Unset): How far the curve has gone, in its measure (decimal string): the tokens
-            sold, the quote held, or the sqrt price's rise above the pool's opening
-            one, 0 below it. null when no event of the curve stated it.
-        graduated (bool | Unset): True iff a graduation is on file for this mint.
-        graduation_target_dex (str | Unset): Destination dex of the graduation; nil when not graduated.
-        launchpad (str | Unset): Curve venue slug — pumpfun_amm | raydium_launchpad | meteora_dbc | meteora_dlmm_pro.
-        measure (PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure | Unset): The quantity done and target
-            count: the base token's raw units for
-            base_sold, the quote token's for quote_reserve, the pool's Q64.64 sqrt
-            price for price_target.
-        pool (str | Unset): The curve's pool address, the value a Datastream curve frame carries in
-            pool: this is the curve a frame reports when the two are equal. null when
-            the address cannot be resolved, as for a graduation with no curve on file.
-        progress_pct (float | Unset): How far the curve is toward completion, 0–100: the tokens sold over the
-            sale allocation on a base_sold curve, the quote raised over the migration
-            threshold on a quote_reserve one, the sqrt price's rise above the pool's
-            opening one over the rise its price-target phase requires on a
-            price_target one, as min(done ÷ target, 1) × 100, and 100 once complete.
-            null when it is unknown, never 0.
-        target (str | Unset): The quantity at which the curve completes, in its measure (decimal
-            string): the sale allocation, the migration threshold, or the rise of the
-            sqrt price the pool's price-target phase requires, the opening sqrt price
-            × (target_increase_bps − 10 000) ÷ 10 000. null when no event of the
-            curve stated it.
-        virtual_sol_lamports (int | Unset): Latest observed quote reserve of a pump.fun, LaunchLab or DBC curve, in
-            lamports. 0 on a DLMM Pro pool and for a graduation with no curve trade on file.
-        virtual_token (str | Unset): Latest observed base reserve of the curve (decimal string for JSON
-            safety). "0" when no curve trade is on file.
+        complete (bool | Unset): True once the curve is complete, or the token graduated from it. It never goes back to
+            false.
+        done (str | Unset): How far the curve has gone, as a decimal string: the tokens sold, the quote raised, or the
+            rise of the price, according to the curve's measure. Null when unknown.
+        graduated (bool | Unset): True when the token graduated.
+        graduation_target_dex (str | Unset): The DEX the token graduated to. Null when it has not graduated.
+        launchpad (str | Unset): The launch venue: pumpfun_amm, raydium_launchpad, meteora_dbc or meteora_dlmm_pro.
+        measure (PulsightInternalCoreDomainAggregatorBondingCurveStateMeasure | Unset): What `done` and `target` count:
+            `base_sold` for tokens sold, in raw units, `quote_reserve`
+            for the quote raised, in raw units, `price_target` for the pool's square root price, in
+            Q64.64.
+        pool (str | Unset): The curve's pool address. It is the `pool` of the curve's Datastream events. Null when
+            unknown.
+        progress_pct (float | Unset): How close the curve is to completion, from 0 to 100. Null when unknown, never 0.
+        target (str | Unset): The amount at which the curve completes, in the same measure as `done`, as a decimal
+            string.
+            Null when unknown.
+        virtual_sol_lamports (int | Unset): The latest SOL reserve of a pump.fun, LaunchLab or DBC curve, virtual SOL
+            included, in
+            lamports. 0 on a DLMM Pro pool, and when the curve has no known trade.
+        virtual_token (str | Unset): The latest token reserve of the curve, as a decimal string. "0" when it has no
+            known trade.
     """
 
     complete: bool | Unset = UNSET

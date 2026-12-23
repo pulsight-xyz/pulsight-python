@@ -20,19 +20,12 @@ class PulsightInternalCoreUsecasesBacktestTokenScope:
     """
     Attributes:
         kind (PulsightInternalCoreUsecasesBacktestTokenScopeKind | Unset):
-        max_mints (int | Unset): MaxMints is the strategy scope's token slot cap, stamped by the runner
-            at submit from the def's concurrency cap so the tick budget and the
-            credit hold have a token bound; requests don't set it. Legacy kinds
-            carried it on the wire.
-        mint (str | Unset): SingleMint
+        max_mints (int | Unset): Set by Pulsight from the strategy's own limit. Leave it out of a request.
+        mint (str | Unset): The token to simulate, for a run on a single token.
         mints (list[str] | Unset): Mints
-        pool (str | Unset): Pool optionally pins a SingleMint run to one specific market (the AMM
-            pool pubkey) of the mint. Empty ⇒ the candle source resolves the mint's
-            dominant pool within the replay window (the historical default). Only
-            valid on the SingleMint variant — a pool belongs to exactly one mint, so
-            it is meaningless on a multi-mint / dynamic scope. Mirrors the preview's
-            PreviewRequest.Pool so a pinned run replays the same market the builder
-            previewed.
+        pool (str | Unset): The pool to simulate, for a run on a single token. When empty, the token's main pool over
+            the
+            window is used.
     """
 
     kind: PulsightInternalCoreUsecasesBacktestTokenScopeKind | Unset = UNSET

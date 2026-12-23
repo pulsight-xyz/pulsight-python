@@ -16,9 +16,10 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTipSeriesPoint")
 class PulsightInternalCoreDomainAggregatorTipSeriesPoint:
     """
     Attributes:
-        bucket_ts (int | Unset): BucketTS is the bucket start, unix seconds.
-        p50_tip_lamports (float | Unset): P50TipLamports, P90TipLamports and P99TipLamports are the bucket's
-            median, 90th and 99th percentile tip.
+        bucket_ts (int | Unset): The start of the step, in unix seconds.
+        p50_tip_lamports (float | Unset): The median tip of the step. `p90_tip_lamports` and `p99_tip_lamports` are the
+            90th and 99th
+            percentiles.
         p90_tip_lamports (float | Unset):
         p99_tip_lamports (float | Unset):
         priority_fee_sum (int | Unset):

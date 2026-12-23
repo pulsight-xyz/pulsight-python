@@ -22,15 +22,12 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTipServiceSeries")
 class PulsightInternalCoreDomainAggregatorTipServiceSeries:
     """
     Attributes:
-        bucket_secs (int | Unset): BucketSecs is the bucket width in seconds; buckets start on multiples
-            of it since the Unix epoch.
-        buckets (list[int] | Unset): Buckets is every bucket start from `from` through the bucket
-            containing `to`, ascending.
-        from_ (int | Unset): From is the first bucket's start (unix seconds).
-        services (list[PulsightInternalCoreDomainAggregatorTipServiceSeriesRow] | Unset): Services is ordered by the
-            window's tipped transactions, descending.
-        to (int | Unset): To is the read time (unix seconds); the last bucket contains it and is
-            still filling.
+        bucket_secs (int | Unset): The length of a step in seconds.
+        buckets (list[int] | Unset): The start of every step from `from` to `to`, oldest first.
+        from_ (int | Unset): The start of the first step, in unix seconds.
+        services (list[PulsightInternalCoreDomainAggregatorTipServiceSeriesRow] | Unset): Ordered by the window's tipped
+            transactions, descending.
+        to (int | Unset): When the figures were read, in unix seconds. The last step is still filling.
         window (str | Unset):
     """
 

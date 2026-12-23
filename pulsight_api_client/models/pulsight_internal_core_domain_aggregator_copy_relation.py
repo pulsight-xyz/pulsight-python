@@ -16,16 +16,12 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorCopyRelation")
 class PulsightInternalCoreDomainAggregatorCopyRelation:
     """
     Attributes:
-        avg_lag_slots (float | Unset): AvgLagSlots is the copier's mean delay behind the leader, in slots
-            (0 = the same slot).
-        days_seen (int | Unset): DaysSeen is the number of days of the window the relation was seen on.
-        reverse_tokens (int | Unset): ReverseTokens is the same count in the other direction, at most a
-            quarter of Tokens.
-        same_slot_share (float | Unset): SameSlotShare is the share of Tokens bought in the leader's own slot,
-            0..1.
-        tokens (int | Unset): Tokens is the number of tokens the copier bought within 25 slots after
-            the leader over the window.
-        wallet (str | Unset): Wallet is the other wallet of the relation.
+        avg_lag_slots (float | Unset): The average delay of the copier, in slots. 0 is the same slot.
+        days_seen (int | Unset): The number of days of the window the relation was seen on.
+        reverse_tokens (int | Unset): The same count in the other direction. It is at most a quarter of `tokens`.
+        same_slot_share (float | Unset): The share of `tokens` bought in the same slot as the leader, 0 to 1.
+        tokens (int | Unset): The number of tokens the copier bought within 25 slots after the leader over the window.
+        wallet (str | Unset): The other wallet of the relation.
     """
 
     avg_lag_slots: float | Unset = UNSET

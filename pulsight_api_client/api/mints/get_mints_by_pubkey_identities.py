@@ -94,9 +94,8 @@ def sync_detailed(
 ]:
     """Count Mint Identity Traders
 
-     How many wallets labelled in each identity category of the known-address registry (pump.fun
-    profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed
-    every two minutes and whenever the registry changes. Login required.
+     How many known wallets of each category (pump.fun profiles, fomo profiles, KOLs) hold a position on
+    the token. Refreshed every two minutes. Login required.
 
     Args:
         pubkey (str):
@@ -131,9 +130,8 @@ def sync(
 ):
     """Count Mint Identity Traders
 
-     How many wallets labelled in each identity category of the known-address registry (pump.fun
-    profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed
-    every two minutes and whenever the registry changes. Login required.
+     How many known wallets of each category (pump.fun profiles, fomo profiles, KOLs) hold a position on
+    the token. Refreshed every two minutes. Login required.
 
     Args:
         pubkey (str):
@@ -162,9 +160,8 @@ async def asyncio_detailed(
 ]:
     """Count Mint Identity Traders
 
-     How many wallets labelled in each identity category of the known-address registry (pump.fun
-    profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed
-    every two minutes and whenever the registry changes. Login required.
+     How many known wallets of each category (pump.fun profiles, fomo profiles, KOLs) hold a position on
+    the token. Refreshed every two minutes. Login required.
 
     Args:
         pubkey (str):
@@ -197,9 +194,8 @@ async def asyncio(
 ):
     """Count Mint Identity Traders
 
-     How many wallets labelled in each identity category of the known-address registry (pump.fun
-    profiles, fomo profiles, KOLs) hold a position on the mint. Served from a per-mint memo refreshed
-    every two minutes and whenever the registry changes. Login required.
+     How many known wallets of each category (pump.fun profiles, fomo profiles, KOLs) hold a position on
+    the token. Refreshed every two minutes. Login required.
 
     Args:
         pubkey (str):

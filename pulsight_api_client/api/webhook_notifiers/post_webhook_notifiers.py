@@ -108,7 +108,7 @@ def sync_detailed(
 ]:
     """Create Webhook Notifier
 
-     Creates a new webhook notifier for the authenticated user.
+     Creates a webhook notifier.
 
     Args:
         body (InternalAdaptersPrimaryHttpHandlerWebhookNotifierCreateRequest):
@@ -143,7 +143,7 @@ def sync(
 ):
     """Create Webhook Notifier
 
-     Creates a new webhook notifier for the authenticated user.
+     Creates a webhook notifier.
 
     Args:
         body (InternalAdaptersPrimaryHttpHandlerWebhookNotifierCreateRequest):
@@ -172,7 +172,7 @@ async def asyncio_detailed(
 ]:
     """Create Webhook Notifier
 
-     Creates a new webhook notifier for the authenticated user.
+     Creates a webhook notifier.
 
     Args:
         body (InternalAdaptersPrimaryHttpHandlerWebhookNotifierCreateRequest):
@@ -205,7 +205,7 @@ async def asyncio(
 ):
     """Create Webhook Notifier
 
-     Creates a new webhook notifier for the authenticated user.
+     Creates a webhook notifier.
 
     Args:
         body (InternalAdaptersPrimaryHttpHandlerWebhookNotifierCreateRequest):

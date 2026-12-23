@@ -112,12 +112,10 @@ def sync_detailed(
 ]:
     """Mint Activity Seed
 
-     Returns the mint's per-minute swap count + network fees (tx fee + MEV tip, in lamports and in micro-
-    USD as stamped at execution) over [from, to), plus the lifetime totals strictly before `from`. Range
-    capped at 25 hours. `fields` opts into more: `tips` (the tipped-share counts per minute and before
-    the range), `traders` (each minute's trading wallets as packed keys), `trader_base` (the keys of
-    every wallet that traded before the range) and `launch` (the sealed launch bundle and the first
-    trade); the response's `fields` names what it carries.
+     Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
+    USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
+    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):
@@ -161,12 +159,10 @@ def sync(
 ):
     """Mint Activity Seed
 
-     Returns the mint's per-minute swap count + network fees (tx fee + MEV tip, in lamports and in micro-
-    USD as stamped at execution) over [from, to), plus the lifetime totals strictly before `from`. Range
-    capped at 25 hours. `fields` opts into more: `tips` (the tipped-share counts per minute and before
-    the range), `traders` (each minute's trading wallets as packed keys), `trader_base` (the keys of
-    every wallet that traded before the range) and `launch` (the sealed launch bundle and the first
-    trade); the response's `fields` names what it carries.
+     Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
+    USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
+    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):
@@ -204,12 +200,10 @@ async def asyncio_detailed(
 ]:
     """Mint Activity Seed
 
-     Returns the mint's per-minute swap count + network fees (tx fee + MEV tip, in lamports and in micro-
-    USD as stamped at execution) over [from, to), plus the lifetime totals strictly before `from`. Range
-    capped at 25 hours. `fields` opts into more: `tips` (the tipped-share counts per minute and before
-    the range), `traders` (each minute's trading wallets as packed keys), `trader_base` (the keys of
-    every wallet that traded before the range) and `launch` (the sealed launch bundle and the first
-    trade); the response's `fields` names what it carries.
+     Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
+    USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
+    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):
@@ -251,12 +245,10 @@ async def asyncio(
 ):
     """Mint Activity Seed
 
-     Returns the mint's per-minute swap count + network fees (tx fee + MEV tip, in lamports and in micro-
-    USD as stamped at execution) over [from, to), plus the lifetime totals strictly before `from`. Range
-    capped at 25 hours. `fields` opts into more: `tips` (the tipped-share counts per minute and before
-    the range), `traders` (each minute's trading wallets as packed keys), `trader_base` (the keys of
-    every wallet that traded before the range) and `launch` (the sealed launch bundle and the first
-    trade); the response's `fields` names what it carries.
+     Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
+    USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
+    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):

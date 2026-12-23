@@ -87,8 +87,8 @@ def sync_detailed(
 ]:
     """Get Mint
 
-     Returns the mint's identity row (symbol, name, logo_uri, decimals, creator) with its `mint_wide`
-    decorations. 404 when the mint is in neither the mint catalog nor the metadata catalog.
+     Returns one token: symbol, name, logo, decimals, creator, price, liquidity, tax and risk figures.
+    404 when Pulsight does not know the token.
 
     Args:
         pubkey (str):
@@ -123,8 +123,8 @@ def sync(
 ):
     """Get Mint
 
-     Returns the mint's identity row (symbol, name, logo_uri, decimals, creator) with its `mint_wide`
-    decorations. 404 when the mint is in neither the mint catalog nor the metadata catalog.
+     Returns one token: symbol, name, logo, decimals, creator, price, liquidity, tax and risk figures.
+    404 when Pulsight does not know the token.
 
     Args:
         pubkey (str):
@@ -153,8 +153,8 @@ async def asyncio_detailed(
 ]:
     """Get Mint
 
-     Returns the mint's identity row (symbol, name, logo_uri, decimals, creator) with its `mint_wide`
-    decorations. 404 when the mint is in neither the mint catalog nor the metadata catalog.
+     Returns one token: symbol, name, logo, decimals, creator, price, liquidity, tax and risk figures.
+    404 when Pulsight does not know the token.
 
     Args:
         pubkey (str):
@@ -187,8 +187,8 @@ async def asyncio(
 ):
     """Get Mint
 
-     Returns the mint's identity row (symbol, name, logo_uri, decimals, creator) with its `mint_wide`
-    decorations. 404 when the mint is in neither the mint catalog nor the metadata catalog.
+     Returns one token: symbol, name, logo, decimals, creator, price, liquidity, tax and risk figures.
+    404 when Pulsight does not know the token.
 
     Args:
         pubkey (str):

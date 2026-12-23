@@ -23,8 +23,9 @@ class PulsightInternalCoreDomainStrategyRecord:
     """
     Attributes:
         created_at (str | Unset):
-        created_by (str | Unset): CreatedBy is "automation" on a strategy an automated service wrote for
-            its owner; absent on a strategy the owner wrote or has since edited.
+        created_by (str | Unset): `automation` on a strategy written automatically for you. Absent on one you wrote or
+            have
+            edited.
         def_ (PulsightInternalCoreDomainStrategyStrategyDef | Unset):
         deleted_at (str | Unset):
         description (str | Unset):

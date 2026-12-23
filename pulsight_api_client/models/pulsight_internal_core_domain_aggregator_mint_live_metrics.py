@@ -23,29 +23,20 @@ class PulsightInternalCoreDomainAggregatorMintLiveMetrics:
     """
     Attributes:
         as_of (str | Unset):
-        circulating_supply (float | Unset): CirculatingSupply is the supply MarketCapUsd was computed against, in
-            WHOLE tokens (decimals already applied). It rides along so a client
-            patching the price can carry the market cap with it on the server's own
-            basis instead of re-deriving the figure from raw supply and decimals.
-            nil when supply or decimals are unknown, exactly when MarketCapUsd is.
+        circulating_supply (float | Unset): The supply behind `market_cap_usd`, in whole tokens. When you update the
+            price yourself,
+            multiply it by this figure to get the market cap. Null when unknown.
         market_cap_usd (float | Unset):
         mint (str | Unset):
-        price_basis_pool (str | Unset): PriceBasisPool is the pool PriceUsd was read from: the mint's reference
-            pool, which is the basis the whole price surface uses so a dust
-            side-market's prints cannot move the displayed number.
-            A client that patches the price from the live swap stream between reads
-            must believe prints from THIS pool only — and gets the answer from the
-            server precisely so it never has to resolve a dominant pool of its own.
-            nil whenever PriceUsd is.
-        price_usd (float | Unset): PriceUsd / MarketCapUsd carry MintRow.PriceUsd and MintRow.MarketCapUsd
-            verbatim, including their nil conditions (no priced reference pool,
-            unknown decimals, absent supply).
+        price_basis_pool (str | Unset): The pool `price_usd` comes from, the token's main one. If you update the price
+            from live
+            swaps, use the swaps of this pool only. Null when there is no price.
+        price_usd (float | Unset): The token's latest price in USD, as in `GET /api/mints/{pubkey}`. Null when it has
+            none.
         tax (PulsightInternalCoreDomainAggregatorTax | Unset):
-        unique_traders (int | Unset): UniqueTraders is read straight off the insert-time `mint_traders`
-            plane, so it is as fresh as ingest. nil when the plane has no row: this
-            route never falls back to a lifetime fold over positions, which is the
-            read it exists to stop paying at poll cadence. A quote-registry mint has
-            no rows on that plane and so never reports a count here.
+        unique_traders (int | Unset): The number of wallets that ever traded the token. Null when unknown, as for SOL
+            and the
+            dollar stablecoins.
     """
 
     as_of: str | Unset = UNSET

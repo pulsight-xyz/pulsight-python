@@ -25,8 +25,7 @@ class PulsightInternalCoreUsecasesBacktestEquityCurve:
         max_drawdown_at (str | Unset):
         max_drawdown_sol (float | Unset):
         points (list[PulsightInternalCoreUsecasesBacktestEquityPoint] | Unset):
-        sampled_every_n_steps (int | Unset): SampledEveryNSteps is 1 when every step is a point, more when the walk
-            was sampled to MaxEquityPoints.
+        sampled_every_n_steps (int | Unset): 1 when every trade has its point, more when the series was shortened.
     """
 
     max_drawdown_at: str | Unset = UNSET

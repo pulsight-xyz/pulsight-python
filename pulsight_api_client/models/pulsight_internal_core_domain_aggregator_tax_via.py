@@ -16,29 +16,21 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorTaxVia")
 class PulsightInternalCoreDomainAggregatorTaxVia:
     """
     Attributes:
-        bps (int | Unset): Bps is the most the hop adds: SwapFeeBps plus TransferFeeBps, what a SOL
-            trade pays when it swaps through Pool as a hop of its own. Absent while
-            either is unknown. A router that prices the two hops together can charge
-            less; see PumpRouted.
-        dex (str | Unset): Dex is Pool's venue slug.
-        pool (str | Unset): Pool is the hop's pool: the quote token's deepest pool paired with SOL,
-            else its reference pool.
-        ppm (int | Unset): Ppm is Bps in millionths of the traded value, exactly.
-        pump_routed (bool | Unset): PumpRouted reports that pump's own router (`multi_hop_swap`) serves this
-            route: Pool is a PumpSwap pool and the token's pool is a pump pool.
-            Through that router the hop adds nothing: pump charges the far pool's
-            protocol share on the hop instead of on the far pool, so a buyer it
-            routes pays the token's own tax alone.
-        quote_mint (str | Unset): QuoteMint is the quote token the hop swaps through.
-        quote_symbol (str | Unset): QuoteSymbol is QuoteMint's symbol, empty when unknown.
-        swap_fee_bps (int | Unset): SwapFeeBps is the swap fee of the hop's pool, on the basis of
-            Tax.SwapFeeBps; absent when unknown.
-        swap_fee_min_bps (int | Unset): SwapFeeMinBps is a lower bound on that swap fee, set only while
-            SwapFeeBps is unknown.
-        swap_fee_min_ppm (int | Unset): SwapFeeMinPpm is SwapFeeMinBps in millionths, exactly.
-        swap_fee_ppm (int | Unset): SwapFeePpm is SwapFeeBps in millionths, exactly.
-        transfer_fee_bps (int | Unset): TransferFeeBps is the quote token's Token-2022 transfer fee; absent
-            until its mint account has been read.
+        bps (int | Unset): The most the extra swap adds: `swap_fee_bps` plus `transfer_fee_bps`. Absent while either is
+            unknown. A router that prices both swaps together can charge less: see `pump_routed`.
+        dex (str | Unset): The pool's venue.
+        pool (str | Unset): The pool of the extra swap: the quote token's deepest pool against SOL, else its main one.
+        ppm (int | Unset): `bps` in millionths of the traded value, exactly.
+        pump_routed (bool | Unset): True when pump.fun's own router serves this route. Through it, the extra swap adds
+            nothing:
+            the buyer pays the token's own tax alone.
+        quote_mint (str | Unset): The quote token of the extra swap.
+        quote_symbol (str | Unset): The symbol of the quote token, empty when unknown.
+        swap_fee_bps (int | Unset): The swap fee of the extra swap's pool. Absent when unknown.
+        swap_fee_min_bps (int | Unset): The least that swap fee can be, set only while `swap_fee_bps` is unknown.
+        swap_fee_min_ppm (int | Unset): `swap_fee_min_bps` in millionths, exactly.
+        swap_fee_ppm (int | Unset): `swap_fee_bps` in millionths, exactly.
+        transfer_fee_bps (int | Unset): The quote token's transfer fee. Absent when unknown.
     """
 
     bps: int | Unset = UNSET

@@ -50,7 +50,7 @@ def sync_detailed(
 ) -> Response[GetHealthLiveResponse200]:
     """Liveness
 
-     Process-level liveness: 200 whenever the HTTP server responds. No dependency checks.
+     Answers 200 whenever the API is up.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -75,7 +75,7 @@ def sync(
 ) -> GetHealthLiveResponse200 | None:
     """Liveness
 
-     Process-level liveness: 200 whenever the HTTP server responds. No dependency checks.
+     Answers 200 whenever the API is up.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -96,7 +96,7 @@ async def asyncio_detailed(
 ) -> Response[GetHealthLiveResponse200]:
     """Liveness
 
-     Process-level liveness: 200 whenever the HTTP server responds. No dependency checks.
+     Answers 200 whenever the API is up.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -119,7 +119,7 @@ async def asyncio(
 ) -> GetHealthLiveResponse200 | None:
     """Liveness
 
-     Process-level liveness: 200 whenever the HTTP server responds. No dependency checks.
+     Answers 200 whenever the API is up.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -60,13 +60,9 @@ class PulsightInternalCoreDomainAggregatorTrade:
         price_source (str | Unset):
         primary_pool (str | Unset):
         primary_pool_id (int | Unset):
-        primary_pool_quote_mint (str | Unset): PrimaryPoolQuoteMint is the primary pool's counter asset from this
-            mint's side (its quote, or its base when the mint is the quote of a
-            token-quoted pair) — the rule that decides whether a copy can
-            execute there. REST decoration; absent when the catalog does not know
-            the pool.
-        qty (int | Unset): Signed raw quantity: positive when the trader gained the token, negative
-            when they gave it up. Can exceed 2^53.
+        primary_pool_quote_mint (str | Unset): The token the trade was paid in on its main pool. Absent when unknown.
+        qty (int | Unset): The quantity in raw units: positive when the trader received the token, negative when they
+            gave it. It can be larger than 2^53.
         realized (PulsightInternalCoreDomainAggregatorMoney | Unset):
         route (list[PulsightInternalCoreDomainAggregatorHop] | Unset):
         signature (str | Unset):

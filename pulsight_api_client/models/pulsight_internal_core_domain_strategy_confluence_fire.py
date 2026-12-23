@@ -16,9 +16,9 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainStrategyConfluenceFire")
 class PulsightInternalCoreDomainStrategyConfluenceFire:
     """
     Attributes:
-        at (int | Unset): At is the instant, unix seconds.
-        mint (str | Unset): Mint is the token's address.
-        votes (int | Unset): Votes is how many wallets the condition counted then, after merging same-second buys.
+        at (int | Unset): The instant, unix seconds.
+        mint (str | Unset): The token's address.
+        votes (int | Unset): How many wallets the condition counted then. Buys in the same second count as one.
     """
 
     at: int | Unset = UNSET

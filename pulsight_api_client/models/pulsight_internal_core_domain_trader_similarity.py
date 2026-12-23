@@ -37,18 +37,18 @@ class PulsightInternalCoreDomainTraderSimilarity:
         buy_size (PulsightInternalCoreDomainTraderMoneyTraitValue | Unset):
         label (PulsightInternalCoreDomainTraderSimilarityLabel | Unset):
         median_hold_secs (PulsightInternalCoreDomainTraderTraitValue | Unset):
-        score (int | Unset): Score is the similarity, 0–100, and the page's sort value rounded; null
-            when fewer than three traits are measured on both wallets.
+        score (int | Unset): The similarity, 0 to 100, which the page is sorted by. Null when fewer than three traits
+            are
+            measured on both wallets.
         tags (PulsightInternalCoreDomainTraderTagsTrait | Unset):
         tokens_traded (PulsightInternalCoreDomainTraderTraitValue | Unset):
         trades_per_token (PulsightInternalCoreDomainTraderTradesPerTokenTrait | Unset):
-        traits_total (int | Unset): TraitsTotal counts the traits the window carries: 6, or 5 at lifetime,
-            which has no token count.
-        traits_used (int | Unset): TraitsUsed counts the traits measured on both wallets.
-        volume (float | Unset): Volume is the window's bought plus sold value in lamports, with its USD
-            twin (micro-USD). It is shown beside the score, never part of it.
+        traits_total (int | Unset): The number of traits compared: 6, or 5 over the lifetime, which has no token count.
+        traits_used (int | Unset): The number of traits measured on both wallets.
+        volume (float | Unset): The value the wallet bought and sold in the window, in lamports. It is not part of the
+            score.
         volume_usd (float | Unset):
-        window (str | Unset): Window is the window the windowed traits are read at (the page's).
+        window (str | Unset): The window the traits are read over.
         winrate (PulsightInternalCoreDomainTraderTraitValue | Unset):
     """
 

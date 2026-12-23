@@ -16,9 +16,9 @@ T = TypeVar("T", bound="PulsightInternalCorePortsInputDatastreamCreditsUsage")
 class PulsightInternalCorePortsInputDatastreamCreditsUsage:
     """
     Attributes:
-        debited (int | Unset): Debited is the credits debited from the account's api pool, under enforce. Example: 0.
-        shadow (int | Unset): Shadow is the credits the streams would have been debited under shadow, never taken.
-            Example: 35.
+        debited (int | Unset): The credits taken from your balance. Example: 0.
+        shadow (int | Unset): The credits the streams would have cost while the metering mode is `shadow`. They are not
+            taken. Example: 35.
     """
 
     debited: int | Unset = UNSET

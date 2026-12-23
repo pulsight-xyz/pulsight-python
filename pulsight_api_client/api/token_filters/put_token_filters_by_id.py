@@ -113,7 +113,7 @@ def sync_detailed(
 ]:
     """Update Token Filter
 
-     Replaces an existing Tokens-board filter preset for the authenticated user.
+     Replaces one of your token filter presets.
 
     Args:
         id (str):
@@ -151,7 +151,7 @@ def sync(
 ):
     """Update Token Filter
 
-     Replaces an existing Tokens-board filter preset for the authenticated user.
+     Replaces one of your token filter presets.
 
     Args:
         id (str):
@@ -183,7 +183,7 @@ async def asyncio_detailed(
 ]:
     """Update Token Filter
 
-     Replaces an existing Tokens-board filter preset for the authenticated user.
+     Replaces one of your token filter presets.
 
     Args:
         id (str):
@@ -219,7 +219,7 @@ async def asyncio(
 ):
     """Update Token Filter
 
-     Replaces an existing Tokens-board filter preset for the authenticated user.
+     Replaces one of your token filter presets.
 
     Args:
         id (str):

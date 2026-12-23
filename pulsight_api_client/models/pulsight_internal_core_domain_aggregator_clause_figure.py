@@ -16,9 +16,10 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorClauseFigure")
 class PulsightInternalCoreDomainAggregatorClauseFigure:
     """
     Attributes:
-        value (float | Unset): Value is null when the wallet has no such measure.
-        value_usd (float | Unset): ValueUsd is the same figure read in USD (micro-USD for money), present
-            only where the currency changes it.
+        value (float | Unset): Null when the wallet has no such measure.
+        value_usd (float | Unset): The same figure read in USD, in micro-USD for an amount. Present only when the
+            currency
+            changes it.
     """
 
     value: float | Unset = UNSET

@@ -19,9 +19,8 @@ class PulsightInternalCoreDomainAggregatorBundlerEntry:
         balance (str | Unset):
         initial_balance (str | Unset):
         initial_pct_of_supply (float | Unset):
-        label (str | Unset): Label/LabelType identify a known wallet (e.g. "Bybit"/"cex") from the
-            known-addresses registry; empty when unknown. Same provenance as
-            HolderEntry.Label.
+        label (str | Unset): The name of a known wallet, such as "Bybit". `label_type` gives its kind, such as "cex".
+            Empty when unknown.
         label_type (str | Unset):
         pct_of_supply (float | Unset):
         slot (int | Unset):

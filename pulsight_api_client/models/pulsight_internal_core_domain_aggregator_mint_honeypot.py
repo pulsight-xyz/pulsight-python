@@ -16,23 +16,26 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorMintHoneypot")
 class PulsightInternalCoreDomainAggregatorMintHoneypot:
     """
     Attributes:
-        buy_count (int | Unset): BuyCount/SellCount/Buyers/Sellers back "buy_dominant": an all-time sell-trap
-            (> buyDominanceMinBuyShare buys over > buyDominanceMinSwaps swaps).
-            Buyers/Sellers are distinct wallets.
+        buy_count (int | Unset): The buys behind the "buy_dominant" reason: almost every trade of the token is a buy,
+            which
+            suggests holders cannot sell. `sell_count`, `buyers` and `sellers` go with it.
         buyers (int | Unset):
-        duplicate_count (int | Unset): DuplicateCount backs "copycat": how many mints share this (symbol, name).
+        duplicate_count (int | Unset): How many tokens share this name and symbol, behind the "copycat" reason.
         fee_sell_buy_ratio (float | Unset):
-        fee_trap_buckets (int | Unset): FeeTrapBuckets/FeeSellBuyRatio back "fee_trap" (confiscatory sell
-            tax): distinct 15-minute buckets in the last 7 days
-            whose sells executed below half that bucket's buy VWAP, and the
-            window's overall sell/buy exec-price ratio (display only).
-        freeze_count (int | Unset): FreezeCount/ThawCount back the "freezes_holders" reason.
+        fee_trap_buckets (int | Unset): The number of 15-minute periods, over the last 7 days, whose sells brought less
+            than half the
+            price of the buys. It is behind the "fee_trap" reason, a very high tax on sells.
+            `fee_sell_buy_ratio` is the ratio of the two prices over the 7 days.
+        freeze_count (int | Unset): The number of accounts frozen, behind the "freezes_holders" reason. `thaw_count` is
+            the
+            number released.
         reasons (list[str] | Unset):
         sell_count (int | Unset):
         sellers (int | Unset):
         thaw_count (int | Unset):
-        transfer_fee_bps (int | Unset): TransferFeeBps backs "transfer_fee" (Token-2022): the on-chain transfer
-            fee in basis points (max of the current and scheduled fee).
+        transfer_fee_bps (int | Unset): The token's transfer fee in basis points, the higher of its current and
+            scheduled rates,
+            behind the "transfer_fee" reason.
     """
 
     buy_count: int | Unset = UNSET

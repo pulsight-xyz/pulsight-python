@@ -16,10 +16,9 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainTraderAccountCounts")
 class PulsightInternalCoreDomainTraderAccountCounts:
     """
     Attributes:
-        favorited (int | Unset): Favorited counts the accounts that have the wallet in their favorites.
-        renamed (int | Unset): Renamed counts the accounts that gave the wallet a name of their own.
-        tracked (int | Unset): Tracked counts the accounts whose live tracker list holds the wallet, whatever its
-            switches.
+        favorited (int | Unset): The number of accounts that have the wallet in their favorites.
+        renamed (int | Unset): The number of accounts that gave the wallet a name of their own.
+        tracked (int | Unset): The number of accounts that track the wallet live.
     """
 
     favorited: int | Unset = UNSET

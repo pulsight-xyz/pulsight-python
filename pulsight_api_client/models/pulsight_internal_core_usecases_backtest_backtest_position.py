@@ -18,16 +18,13 @@ class PulsightInternalCoreUsecasesBacktestBacktestPosition:
     Attributes:
         cost_basis_sol (float | Unset):
         exit_value_sol (float | Unset):
-        final_price_sol (float | Unset): FinalPriceSol is the last candle mid (SOL/token), for reference next to
-            the discounted exit value.
+        final_price_sol (float | Unset): The last market price, in SOL per token, to compare with the exit value.
         mint (str | Unset):
-        pool (str | Unset): Pool is the market this held position was simulated on — set for a
-            pinned or PerPool instrument, empty when the run resolved the mint's
-            dominant pool. Disambiguates two open positions of the same mint on
-            different pools under PerPool.
-        pool_state (str | Unset): PoolState flags the exit liquidity used to value the position:
-            "ok" (priced into a live pool), "drained" (pool empty → unrealizable,
-            ~total loss), or "unknown" (no pool snapshot → valued at raw mid).
+        pool (str | Unset): The pool this position was simulated on, when you chose one or simulated each pool. Empty
+            otherwise.
+        pool_state (str | Unset): Whether the position can still be sold: `ok`, `drained` when the pool is empty, which
+            makes
+            it a near total loss, or `unknown`.
         remaining_tokens (float | Unset):
         unrealized_pnl_sol (float | Unset):
     """

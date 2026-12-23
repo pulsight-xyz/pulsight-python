@@ -22,8 +22,8 @@ class PulsightInternalCorePortsInputTokenFilterCreateRequest:
         filters (list[int] | Unset):
         is_default (bool | Unset):
         name (str | Unset):
-        scope (PulsightInternalCorePortsInputTokenFilterCreateRequestScope | Unset): Surface the preset belongs to;
-            listing when omitted.
+        scope (PulsightInternalCorePortsInputTokenFilterCreateRequestScope | Unset): Where the preset is used: the
+            listing, when absent, or one of its three columns.
     """
 
     filters: list[int] | Unset = UNSET

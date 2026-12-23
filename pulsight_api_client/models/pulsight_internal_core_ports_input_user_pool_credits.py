@@ -21,14 +21,13 @@ class PulsightInternalCorePortsInputUserPoolCredits:
     Attributes:
         allowance (int | Unset): tier grant per cycle (the limit)
         balance (int | Unset): total remaining = cycle balance + gift
-        gifted (int | Unset): Gifted is the persistent gifted reserve still available. It is
-            spent down before the cycle allowance and survives tier changes.
-            Cycle tier balance remaining = Balance − Gifted.
+        gifted (int | Unset): The credits you were given and have not used. They are used before the plan's own, and
+            stay
+            when you change plan.
         period_end (str | Unset):
         period_start (str | Unset):
         pool (PulsightInternalCoreDomainCreditPool | Unset):
-        used (int | Unset): Used is the real consumption this cycle (positive), summed from the
-            ledger — not allowance−balance, which breaks once credits are gifted.
+        used (int | Unset): The credits used in this cycle.
     """
 
     allowance: int | Unset = UNSET

@@ -125,11 +125,9 @@ def sync_detailed(
 ]:
     """List Mint Identity Traders
 
-     The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the
-    mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain
-    balance and % of circulating supply, and the position's PnL and first buy. sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required
-    (reveals wallet addresses).
+     The known wallets of one category (pumpfun, fomo or kol) that hold a position on the token, at most
+    1,000: the wallets `/identities` counts. Each row gives the balance, its share of the supply, the
+    PnL and the first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -176,11 +174,9 @@ def sync(
 ):
     """List Mint Identity Traders
 
-     The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the
-    mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain
-    balance and % of circulating supply, and the position's PnL and first buy. sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required
-    (reveals wallet addresses).
+     The known wallets of one category (pumpfun, fomo or kol) that hold a position on the token, at most
+    1,000: the wallets `/identities` counts. Each row gives the balance, its share of the supply, the
+    PnL and the first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -221,11 +217,9 @@ async def asyncio_detailed(
 ]:
     """List Mint Identity Traders
 
-     The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the
-    mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain
-    balance and % of circulating supply, and the position's PnL and first buy. sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required
-    (reveals wallet addresses).
+     The known wallets of one category (pumpfun, fomo or kol) that hold a position on the token, at most
+    1,000: the wallets `/identities` counts. Each row gives the balance, its share of the supply, the
+    PnL and the first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):
@@ -270,11 +264,9 @@ async def asyncio(
 ):
     """List Mint Identity Traders
 
-     The wallets labelled in one identity category (pumpfun, fomo or kol) that hold a position on the
-    mint — the SAME set `/identities` counts, at most 1000 — in the top-traders row shape: on-chain
-    balance and % of circulating supply, and the position's PnL and first buy. sort ∈
-    {balance,holding_pnl,pnl,volume,swaps,recent} (default pnl). Paged via offset. Login required
-    (reveals wallet addresses).
+     The known wallets of one category (pumpfun, fomo or kol) that hold a position on the token, at most
+    1,000: the wallets `/identities` counts. Each row gives the balance, its share of the supply, the
+    PnL and the first buy. Paged with `offset`. Login required, as it shows wallet addresses.
 
     Args:
         pubkey (str):

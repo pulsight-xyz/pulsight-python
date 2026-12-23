@@ -88,11 +88,9 @@ def sync_detailed(
 ]:
     """Get Datastream usage
 
-     The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted
-    bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the
-    plan's monthly data cap and what is left of it, the metering mode, and the streams open now against
-    the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's
-    own account only. Costs no credits.
+     Your account's Datastream usage in the current UTC month: the bytes and the multiplier of each room
+    class, the credits, and what is left of the monthly data cap. It also counts the streams open now.
+    Read it with a session or an api token that has the `stream:read` scope. Costs no credits.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -121,11 +119,9 @@ def sync(
 ):
     """Get Datastream usage
 
-     The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted
-    bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the
-    plan's monthly data cap and what is left of it, the metering mode, and the streams open now against
-    the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's
-    own account only. Costs no credits.
+     Your account's Datastream usage in the current UTC month: the bytes and the multiplier of each room
+    class, the credits, and what is left of the monthly data cap. It also counts the streams open now.
+    Read it with a session or an api token that has the `stream:read` scope. Costs no credits.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,11 +145,9 @@ async def asyncio_detailed(
 ]:
     """Get Datastream usage
 
-     The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted
-    bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the
-    plan's monthly data cap and what is left of it, the metering mode, and the streams open now against
-    the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's
-    own account only. Costs no credits.
+     Your account's Datastream usage in the current UTC month: the bytes and the multiplier of each room
+    class, the credits, and what is left of the monthly data cap. It also counts the streams open now.
+    Read it with a session or an api token that has the `stream:read` scope. Costs no credits.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,11 +174,9 @@ async def asyncio(
 ):
     """Get Datastream usage
 
-     The calling account's Datastream usage in the current UTC month: each room class's bytes, weighted
-    bytes and multiplier in force now, their weighted total, the month's debited and shadow credits, the
-    plan's monthly data cap and what is left of it, the metering mode, and the streams open now against
-    the plan's cap. Read with a session or an api token carrying the stream:read scope, for the caller's
-    own account only. Costs no credits.
+     Your account's Datastream usage in the current UTC month: the bytes and the multiplier of each room
+    class, the credits, and what is left of the monthly data cap. It also counts the streams open now.
+    Read it with a session or an api token that has the `stream:read` scope. Costs no credits.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

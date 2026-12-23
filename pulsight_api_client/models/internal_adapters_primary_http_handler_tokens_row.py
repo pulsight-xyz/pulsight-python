@@ -16,9 +16,8 @@ T = TypeVar("T", bound="InternalAdaptersPrimaryHttpHandlerTokensRow")
 class InternalAdaptersPrimaryHttpHandlerTokensRow:
     """
     Attributes:
-        arb_tx_count (int | Unset): The position's arbitrage-flagged trade rows. Shown alongside buy/sell,
-            never subtracted from them: an arbitrage buy or sell is also counted
-            there. The frontend hides the segment at 0.
+        arb_tx_count (int | Unset): How many of the position's trades were arbitrage. They are also in the buy and sell
+            counts.
         buy_tx_count (int | Unset):
         cost_basis_lamports (str | Unset):
         cost_basis_usd (str | Unset): micro-USD, stamped at execution
@@ -34,10 +33,9 @@ class InternalAdaptersPrimaryHttpHandlerTokensRow:
         mint_name (str | Unset):
         mint_symbol (str | Unset):
         pool_liquidity (str | Unset):
-        pool_quote_reserves (float | Unset): Rug-aware effective quote reserves of the mint's pool (lamports) and the
-            exitability tier derived from them server-side. Together they let the row
-            explain WHY a bag marks at ~0. null / "" mean unknown; the frontend
-            renders no badge rather than a false rug.
+        pool_quote_reserves (float | Unset): The SOL left in the token's pool, in lamports. With `pool_liquidity`, it
+            says whether the
+            position can still be sold. Null when unknown.
         realized_profit (float | Unset):
         realized_profit_usd (float | Unset): micro-USD
         sell_tx_count (int | Unset):

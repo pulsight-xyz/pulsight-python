@@ -22,18 +22,13 @@ T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorMintWindowTail")
 class PulsightInternalCoreDomainAggregatorMintWindowTail:
     """
     Attributes:
-        buckets (list[PulsightInternalCoreDomainAggregatorMintWindowTailBucket] | Unset): Buckets are the window's
-            buckets with a trade that start before Until,
-            oldest first.
-        next_open_usd (float | Unset): NextOpenUsd is the opening price in USD per whole token of the window's
-            first priced bucket starting at or after Until: the window's open once
-            every priced bucket of Buckets has left it. Omitted when no trade of the
-            window from Until on is priced.
-        step_secs (int | Unset): StepSecs is the width of one bucket in seconds: 1 on the 1m window, 60
-            on the 5m and 1h windows, which sum whole minutes.
-        until (str | Unset): Until is the first second Buckets do not cover: every bucket of the
-            window that starts before it is in Buckets, and the next one starts at
-            or after it.
+        buckets (list[PulsightInternalCoreDomainAggregatorMintWindowTailBucket] | Unset): The steps with a trade that
+            start before `until`, oldest first.
+        next_open_usd (float | Unset): The price the window opens at once every step in `buckets` has left it, in USD
+            per whole
+            token. Absent when no later trade has a price.
+        step_secs (int | Unset): The length of a step in seconds: 1 for the 1m window, 60 for the 5m and 1h ones.
+        until (str | Unset): The first second `buckets` do not cover.
     """
 
     buckets: list[PulsightInternalCoreDomainAggregatorMintWindowTailBucket] | Unset = (

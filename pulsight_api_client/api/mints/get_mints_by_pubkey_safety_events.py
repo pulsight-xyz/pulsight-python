@@ -108,8 +108,7 @@ def sync_detailed(
 ]:
     """List Mint Safety Events
 
-     Recent token-safety events (burn|mint_to|freeze|thaw|authority_change) for a mint (newest first),
-    from `mint_safety_events`.
+     The token's latest safety events, newest first: burn, mint_to, freeze, thaw or authority_change.
 
     Args:
         pubkey (str):
@@ -150,8 +149,7 @@ def sync(
 ):
     """List Mint Safety Events
 
-     Recent token-safety events (burn|mint_to|freeze|thaw|authority_change) for a mint (newest first),
-    from `mint_safety_events`.
+     The token's latest safety events, newest first: burn, mint_to, freeze, thaw or authority_change.
 
     Args:
         pubkey (str):
@@ -186,8 +184,7 @@ async def asyncio_detailed(
 ]:
     """List Mint Safety Events
 
-     Recent token-safety events (burn|mint_to|freeze|thaw|authority_change) for a mint (newest first),
-    from `mint_safety_events`.
+     The token's latest safety events, newest first: burn, mint_to, freeze, thaw or authority_change.
 
     Args:
         pubkey (str):
@@ -226,8 +223,7 @@ async def asyncio(
 ):
     """List Mint Safety Events
 
-     Recent token-safety events (burn|mint_to|freeze|thaw|authority_change) for a mint (newest first),
-    from `mint_safety_events`.
+     The token's latest safety events, newest first: burn, mint_to, freeze, thaw or authority_change.
 
     Args:
         pubkey (str):

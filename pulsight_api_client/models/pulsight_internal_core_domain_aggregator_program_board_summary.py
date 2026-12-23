@@ -36,8 +36,9 @@ class PulsightInternalCoreDomainAggregatorProgramBoardSummary:
         negative_rev (int | Unset):
         new_today (int | Unset):
         programs_total (int | Unset):
-        rank2_volume_lamports (int | Unset): Rank2 volume anchors the table's magnitude-bar axis — the bar scale
-            breaks at #2 when #1 is an outlier. Zero below 2 programs.
+        rank2_volume_lamports (int | Unset): The volume of the second program, in lamports. Use it to scale a chart when
+            the first one is
+            far above the rest. Zero under 2 programs.
         revenue_total_lamports (int | Unset):
         txs_total (int | Unset):
         volume_total_lamports (int | Unset):

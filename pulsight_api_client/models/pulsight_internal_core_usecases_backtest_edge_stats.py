@@ -16,20 +16,20 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestEdgeStats")
 class PulsightInternalCoreUsecasesBacktestEdgeStats:
     """
     Attributes:
-        closed_positions (int | Unset): ClosedPositions is the sample size: positions opened and sold back to flat.
-        deflated_sharpe (float | Unset): DeflatedSharpe is the probability, between 0 and 1, that the true Sharpe beats
-            the best Sharpe expected by luck across Trials runs of the strategy.
-        expectancy_pct (float | Unset): ExpectancyPct is the mean per-position return, in percent of the SOL committed.
-        expectancy_sol (float | Unset): ExpectancySol is the mean net PnL per closed position, in SOL.
-        probabilistic_sharpe (float | Unset): ProbabilisticSharpe is the probability, between 0 and 1, that the true
-            Sharpe is above zero given the sample's length, skewness and kurtosis.
-        return_kurtosis (float | Unset): ReturnKurtosis is the returns' kurtosis (fourth standardised moment, 3 for a
-            normal law).
-        return_skewness (float | Unset): ReturnSkewness is the returns' skewness (third standardised moment).
-        sharpe (float | Unset): Sharpe is the mean per-position return over its sample standard deviation.
-        t_stat (float | Unset): TStat is the t-statistic of the mean return against zero: Sharpe × √n.
-        trials (int | Unset): Trials is the number of finished backtests of the strategy the deflation counts, this one
-            included.
+        closed_positions (int | Unset): The number of positions opened and entirely sold.
+        deflated_sharpe (float | Unset): The chance, 0 to 1, that the true Sharpe beats the best one luck would give
+            over `trials`
+            runs of the strategy.
+        expectancy_pct (float | Unset): The average return of a position, in percent of the SOL put in.
+        expectancy_sol (float | Unset): The average net PnL per closed position, in SOL.
+        probabilistic_sharpe (float | Unset): The chance, 0 to 1, that the true Sharpe is above zero.
+        return_kurtosis (float | Unset): The kurtosis of the returns. Above 3, a few extreme positions weigh a lot.
+        return_skewness (float | Unset): The skewness of the returns. Positive when a few large wins carry the result.
+        sharpe (float | Unset): The average return of a position divided by its standard deviation. Not annualised.
+        t_stat (float | Unset): The t-statistic of the average return. Above 2, it is unlikely to be zero by chance.
+        trials (int | Unset): The number of finished runs of the strategy, this one included, that `deflated_sharpe`
+            takes
+            into account.
     """
 
     closed_positions: int | Unset = UNSET

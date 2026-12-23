@@ -23,9 +23,7 @@ class PulsightInternalCoreDomainAggregatorCashbackClaimsPage:
     """
     Attributes:
         items (list[PulsightInternalCoreDomainAggregatorCashbackClaimRow] | Unset):
-        kind (str | Unset): Kind is the reward kind this page was filtered to, empty when it carries
-            both. Total counts the same set the items come from, so a caller never
-            pages one kind against the other's count.
+        kind (str | Unset): The kind of reward you filtered on, which `total` counts. Empty when the page has both.
         limit (int | Unset):
         offset (int | Unset):
         pubkey (str | Unset):

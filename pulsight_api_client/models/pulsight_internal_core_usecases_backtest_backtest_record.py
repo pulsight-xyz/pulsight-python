@@ -41,10 +41,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
     """
     Attributes:
         created_at (str | Unset):
-        credits_charged (int | Unset): CreditsCharged is what the run costs in api credits: the hold debited at
-            submit, lowered to the run's price once its token selection resolves,
-            and 0 once a failed run is refunded. Absent on a run that was not
-            metered.
+        credits_charged (int | Unset): What the run costs, in api credits. It can go down once the run's tokens are
+            known, and is 0
+            when a failed run is refunded. Absent on a run that was not charged.
         error (str | Unset):
         execution_costs (PulsightInternalCoreUsecasesBacktestExecutionCosts | Unset):
         finished_at (str | Unset):
@@ -54,9 +53,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         per_pool (bool | Unset):
         progress_note (str | Unset):
         progress_pct (int | Unset):
-        restarts (int | Unset): Restarts is how many times the run started over from the beginning by
-            itself, at no extra credits, after an interruption on our side. Absent when
-            it never did.
+        restarts (int | Unset): How many times the run started again by itself after an interruption on our side, at no
+            extra
+            cost. Absent when it never did.
         scope (PulsightInternalCoreUsecasesBacktestTokenScope | Unset):
         started_at (str | Unset):
         starting_balance_sol (float | Unset):

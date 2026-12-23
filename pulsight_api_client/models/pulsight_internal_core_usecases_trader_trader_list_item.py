@@ -69,8 +69,9 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         cashback_1d_usd (float | Unset):
         cashback_30d (float | Unset):
         cashback_30d_usd (float | Unset):
-        cashback_7d (float | Unset): Pump cashback: accrued in the window (the screening signal) and
-            swept. Claimed is ALREADY inside NetProfit7d — never add it on top.
+        cashback_7d (float | Unset): The pump.fun cashback earned in the window. `cashback_claimed_7d` is what was
+            claimed, which
+            net PnL already includes.
         cashback_7d_usd (float | Unset):
         cashback_all (float | Unset):
         cashback_all_usd (float | Unset):
@@ -100,16 +101,16 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         dex_fees_7d_usd (float | Unset):
         didnt_buy_sells_1d (int | Unset):
         didnt_buy_sells_30d (int | Unset):
-        didnt_buy_sells_7d (int | Unset): Uncovered-sell counters: sells with no observed buy of the mint /
-            sells exceeding the observed bought balance, scoped to the window.
+        didnt_buy_sells_7d (int | Unset): The sells of a token with no known buy. `sold_gt_bought_sells_7d` counts those
+            that sold more
+            than was bought.
         didnt_buy_sells_all (int | Unset):
         failed_txs_1d (int | Unset):
         failed_txs_30d (int | Unset):
         failed_txs_7d (int | Unset):
-        failed_txs_all (int | Unset): There is deliberately no lifetime success/spam rate here: their
-            denominator is the one read that cannot prune by partition, so it is
-            not paid per listing page. The trader-detail reliability panel serves
-            them per wallet.
+        failed_txs_all (int | Unset): The number of failed transactions since the wallet's first trade known to
+            Pulsight. The rates
+            of success and spam have no lifetime figure here.
         holder_reward_payouts_1d (int | Unset):
         holder_reward_payouts_30d (int | Unset):
         holder_reward_payouts_7d (int | Unset):
@@ -122,16 +123,12 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         holder_rewards_7d_usd (float | Unset):
         holder_rewards_all (float | Unset):
         holder_rewards_all_usd (float | Unset):
-        holding_pnl_lamports (float | Unset): HoldingPnlLamports is the wallet's current unrealised PnL across
-            all open positions, in lamports, off its board row. Nil when no held
-            position carries a mark.
-        holding_pnl_usd (float | Unset): HoldingPnlUsd, PnlDistributionUsd, PnlSparkline7dUsd and
-            PnlSparkline30dUsd are the USD twins of the four snapshot figures below
-            (micro-USD, stamped at execution), and TraderUsd carries the twin of
-            every windowed money figure on the row.
+        holding_pnl_lamports (float | Unset): The unrealized PnL of the wallet's open positions, in lamports. Absent
+            when none has a price.
+        holding_pnl_usd (float | Unset): The same figure in micro-USD.
         id (str | Unset):
-        label (str | Unset): Label/LabelType identify a known wallet (CEX/fee/KOL/...) from the
-            known_addresses registry; empty when the wallet isn't labelled.
+        label (str | Unset): The name of a known wallet, such as "Bybit". `label_type` gives its kind, such as "cex" or
+            "kol". Empty when unknown.
         label_type (str | Unset):
         landed_txs_1d (int | Unset):
         landed_txs_30d (int | Unset):
@@ -139,20 +136,17 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         landed_txs_all (int | Unset):
         last_active_timestamp (int | Unset):
         median_buy_count_per_token (float | Unset):
-        median_buy_impact_pct_30d (float | Unset): Median price move per buy over the last 30 days, in percent.
-        median_buy_impact_pct_7d (float | Unset): Median price move per buy over the last 7 days, in percent (2 = 2 %):
-            (B_pre/B_post)^2 - 1 on the pool's base reserve, capped at 1000 %.
-            Constant-product venues only (pump bonding curve, PumpSwap, Raydium
-            AMM v4/CPMM, Meteora pools, Fluxbeam, Heaven, Omnipair); about twice the
-            backtest's target_price_impact_pct for the same swap. Null until the
-            window is served or when no buy was measured. The figures fold a daily
-            plane: "7 days" spans 7 to 8 calendar days (the oldest UTC day counts
-            whole), "30 days" 30 to 31.
-        median_entry_pool_sol_30d (float | Unset): Median quote reserve of the pool before each buy over the last 30
-            days, in SOL.
-        median_entry_pool_sol_7d (float | Unset): Median quote reserve of the pool before each buy over the last 7 days,
-            in SOL; on the pump bonding curve it includes the curve's virtual SOL.
-            Null when no measured buy was valued.
+        median_buy_impact_pct_30d (float | Unset): The median price move of the wallet's buys over the last 30 days, in
+            percent.
+        median_buy_impact_pct_7d (float | Unset): The median price move of the wallet's buys over the last 7 days, in
+            percent (2 = 2%), at most
+            1,000. Measured on constant-product pools only, such as pump.fun, PumpSwap and Raydium CPMM.
+            It is about twice the `target_price_impact_pct` of a backtest for the same swap. Null when no
+            buy could be measured.
+        median_entry_pool_sol_30d (float | Unset): The median SOL in the pool before each buy, over the last 30 days.
+        median_entry_pool_sol_7d (float | Unset): The median SOL in the pool before each buy, over the last 7 days. On a
+            pump.fun curve it
+            includes the virtual SOL. Null when unknown.
         median_first_buy_reactivity (float | Unset):
         median_holding_time (float | Unset):
         median_realized_profit_1d (float | Unset):
@@ -168,46 +162,42 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         net_profit_1d_usd (float | Unset):
         net_profit_30d (float | Unset):
         net_profit_30d_usd (float | Unset):
-        net_profit_7d (float | Unset): Net-of-costs figures — see trader.Trader for the definitions.
+        net_profit_7d (float | Unset): The net PnL of the window, in lamports: realized PnL less every cost, plus the
+            rewards
+            received.
         net_profit_7d_usd (float | Unset):
         net_profit_all (float | Unset):
         net_profit_all_usd (float | Unset):
         oldest_trade_at (int | Unset):
-        p90_buy_impact_pct_30d (float | Unset): 90th-percentile price move per buy over the last 30 days, in percent.
-        p90_buy_impact_pct_7d (float | Unset): 90th-percentile price move per buy over the last 7 days, in percent.
-        periods (list[PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow] | Unset): Periods is one row per
-            canonical window (1d, 7d, 30d, all) off the
-            wallet's board row. Drives the period stats panel on the
-            trader-detail page.
+        p90_buy_impact_pct_30d (float | Unset): The 90th percentile of the price move of the wallet's buys over the last
+            30 days, in percent.
+        p90_buy_impact_pct_7d (float | Unset): The 90th percentile of the price move of the wallet's buys over the last
+            7 days, in percent.
+        periods (list[PulsightInternalCoreDomainAggregatorTraderPeriodStatsRow] | Unset): The wallet's figures over each
+            window: 1d, 7d, 30d and all.
         platform_fees_1d (float | Unset):
         platform_fees_1d_usd (float | Unset):
         platform_fees_30d (float | Unset):
         platform_fees_30d_usd (float | Unset):
         platform_fees_7d (float | Unset):
         platform_fees_7d_usd (float | Unset):
-        pnl_distribution (list[int] | Unset): PnlDistribution is the 5-bucket realised-PnL distribution for
-            the request window: [<-50%, -50–0%, 0–2×, 2–5×, >5×]. Nil when
-            the snapshot wasn't inlined.
+        pnl_distribution (list[int] | Unset): How the PnL of the wallet's tokens is spread: the number under -50%, from
+            -50% to 0%, from 0
+            to 2×, from 2 to 5× and above 5×. Absent when it was not read.
         pnl_distribution_usd (list[int] | Unset):
-        pnl_distributions (list[PulsightInternalCoreUsecasesTraderTraderPnlDistributionRow] | Unset): PnlDistributions
-            is one 5-bucket realised-PnL distribution row per
-            canonical window (1d, 7d, 30d, all), windowed for real — unlike the
-            list path's snapshot-folded PnlDistribution above, which is the
-            leaderboard's all-time buckets. Drives the trader-detail "PnL
-            distribution" chips and their window toggle.
-        pnl_sparkline_30d (list[float] | Unset): PnlSparkline30d is the net-PnL series over the last 30 UTC days,
-            one point per day, oldest first, in lamports per day. Only a 30d page
-            carries it.
+        pnl_distributions (list[PulsightInternalCoreUsecasesTraderTraderPnlDistributionRow] | Unset): The same spread
+            over each window: 1d, 7d, 30d and all.
+        pnl_sparkline_30d (list[float] | Unset): The net PnL per day over the last 30 days, oldest first, in lamports.
+            Only a page read over
+            30 days has it.
         pnl_sparkline_30d_usd (list[float] | Unset):
-        pnl_sparkline_7d (list[float] | Unset): PnlSparkline7d is the 7-day net-PnL series (NetProfit7d's measure,
-            one point per UTC day), oldest first, expressed in lamports per day
-            on the wire (the FormattedSol contract). Nil when the snapshot wasn't
-            inlined.
+        pnl_sparkline_7d (list[float] | Unset): The net PnL per day over the last 7 days, oldest first, in lamports.
+            Absent when it was not
+            read.
         pnl_sparkline_7d_usd (list[float] | Unset):
         realized_profit (float | Unset):
-        realized_profit_1d (float | Unset): 1-day window. Same measures and derivations as the 7d/30d blocks,
-            hydrated per page instead of read off the leaderboard — DISPLAY-only,
-            so neither `sort` nor an `f=` clause can address these.
+        realized_profit_1d (float | Unset): The same figures over 1 day. You cannot sort by them, nor filter on them
+            with `f=`.
         realized_profit_1d_usd (float | Unset):
         realized_profit_30d (float | Unset):
         realized_profit_30d_usd (float | Unset):
@@ -228,10 +218,7 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         roi_1d_usd (float | Unset):
         roi_30d_usd (float | Unset):
         roi_7d_usd (float | Unset):
-        roi_all (float | Unset): Lifetime window, also DISPLAY-only; the gross figure is
-            RealizedProfit. No lifetime failure record is served: the failed-tx
-            planes are TTL-bounded to three months while the landed side is not,
-            so a lifetime success or spam rate would be structurally flattering.
+        roi_all (float | Unset): The return since the wallet's first trade known to Pulsight, to read only.
         roi_all_usd (float | Unset):
         sell_1d (int | Unset):
         sell_30d (int | Unset):
@@ -254,10 +241,9 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         token_num_30d (int | Unset):
         token_num_7d (int | Unset):
         token_num_all (int | Unset):
-        tokens_created (int | Unset): TokensCreated / TokensGraduated are the wallet's lifetime
-            creator-token counts (distinct mints created, and the subset that
-            graduated). Inlined from the folded snapshot; nil when the snapshot
-            wasn't inlined. Mirror the creator_tokens_* leaderboard filters.
+        tokens_created (int | Unset): The number of tokens the wallet created. `tokens_graduated` is how many graduated.
+            Absent
+            when it was not read.
         tokens_graduated (int | Unset):
         topups_1d (float | Unset):
         topups_1d_usd (float | Unset):
@@ -271,9 +257,9 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         total_costs_30d_usd (float | Unset):
         total_costs_7d (float | Unset):
         total_costs_7d_usd (float | Unset):
-        total_costs_all (float | Unset): Every fee, tip and other cost the wallet paid over its whole history.
-            Null in a list of traders, which does not read it; set when the wallet
-            is read on its own.
+        total_costs_all (float | Unset): Every fee, tip and other cost the wallet ever paid. Null in a list of traders,
+            set when you
+            read one wallet.
         total_costs_all_usd (float | Unset):
         total_profit_30d (float | Unset):
         total_profit_7d (float | Unset):
@@ -283,9 +269,9 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         tx_fees_1d_usd (float | Unset):
         tx_fees_30d (float | Unset):
         tx_fees_30d_usd (float | Unset):
-        tx_fees_7d (float | Unset): The lines of TotalCosts7d beside tips and failed-tx burn: network fees,
-            venue fees (with venue cashback charged on top), platform fees, and
-            what the wallet deposited into pump holder-rewards pots.
+        tx_fees_7d (float | Unset): The network fees of the window. With `dex_fees_7d`, `platform_fees_7d`, `topups_7d`,
+            the tips
+            and the cost of failed transactions, they make up `total_costs_7d`.
         tx_fees_7d_usd (float | Unset):
         updated_at (str | Unset):
         wallet_address (str | Unset):

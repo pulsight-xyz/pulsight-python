@@ -106,8 +106,8 @@ def sync_detailed(
 ]:
     """List Mint LP Events
 
-     Recent liquidity-pool add/remove/burn events for a mint (newest first), from `lp_events`. Sparse
-    where upstream doesn't yet extract LP for a DEX; returns an empty array then.
+     The token's latest additions, removals and burns of liquidity, newest first. Empty when there is
+    none, or when Pulsight does not read them for that DEX.
 
     Args:
         pubkey (str):
@@ -148,8 +148,8 @@ def sync(
 ):
     """List Mint LP Events
 
-     Recent liquidity-pool add/remove/burn events for a mint (newest first), from `lp_events`. Sparse
-    where upstream doesn't yet extract LP for a DEX; returns an empty array then.
+     The token's latest additions, removals and burns of liquidity, newest first. Empty when there is
+    none, or when Pulsight does not read them for that DEX.
 
     Args:
         pubkey (str):
@@ -184,8 +184,8 @@ async def asyncio_detailed(
 ]:
     """List Mint LP Events
 
-     Recent liquidity-pool add/remove/burn events for a mint (newest first), from `lp_events`. Sparse
-    where upstream doesn't yet extract LP for a DEX; returns an empty array then.
+     The token's latest additions, removals and burns of liquidity, newest first. Empty when there is
+    none, or when Pulsight does not read them for that DEX.
 
     Args:
         pubkey (str):
@@ -224,8 +224,8 @@ async def asyncio(
 ):
     """List Mint LP Events
 
-     Recent liquidity-pool add/remove/burn events for a mint (newest first), from `lp_events`. Sparse
-    where upstream doesn't yet extract LP for a DEX; returns an empty array then.
+     The token's latest additions, removals and burns of liquidity, newest first. Empty when there is
+    none, or when Pulsight does not read them for that DEX.
 
     Args:
         pubkey (str):

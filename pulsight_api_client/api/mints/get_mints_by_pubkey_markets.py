@@ -154,16 +154,11 @@ def sync_detailed(
 ]:
     """List Mint Markets
 
-     Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
-    window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
-    tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
-    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
-    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
-    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
-    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
-    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
-    share of every market's volume. Without `limit` the response holds every market the filters keep.
+     Returns the token's markets over the window, each with its volume, its share of the token's SOL
+    volume (0 to 1) and the `tax` a trade pays there. `window=all` lists every market the token ever
+    traded on; a shorter one lists those that traded in it, unless you set `include_idle`. `is_default`
+    marks the market `/api/ohlcv` charts when you name none, and `X-Default-Pool` gives its address.
+    `X-Total-Count` is the number of markets your filters keep.
 
     Args:
         pubkey (str):
@@ -228,16 +223,11 @@ def sync(
 ):
     """List Mint Markets
 
-     Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
-    window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
-    tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
-    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
-    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
-    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
-    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
-    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
-    share of every market's volume. Without `limit` the response holds every market the filters keep.
+     Returns the token's markets over the window, each with its volume, its share of the token's SOL
+    volume (0 to 1) and the `tax` a trade pays there. `window=all` lists every market the token ever
+    traded on; a shorter one lists those that traded in it, unless you set `include_idle`. `is_default`
+    marks the market `/api/ohlcv` charts when you name none, and `X-Default-Pool` gives its address.
+    `X-Total-Count` is the number of markets your filters keep.
 
     Args:
         pubkey (str):
@@ -296,16 +286,11 @@ async def asyncio_detailed(
 ]:
     """List Mint Markets
 
-     Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
-    window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
-    tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
-    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
-    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
-    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
-    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
-    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
-    share of every market's volume. Without `limit` the response holds every market the filters keep.
+     Returns the token's markets over the window, each with its volume, its share of the token's SOL
+    volume (0 to 1) and the `tax` a trade pays there. `window=all` lists every market the token ever
+    traded on; a shorter one lists those that traded in it, unless you set `include_idle`. `is_default`
+    marks the market `/api/ohlcv` charts when you name none, and `X-Default-Pool` gives its address.
+    `X-Total-Count` is the number of markets your filters keep.
 
     Args:
         pubkey (str):
@@ -368,16 +353,11 @@ async def asyncio(
 ):
     """List Mint Markets
 
-     Returns per-(pool, dex) rollup with SOL-volume share (0..1) for a single mint over the requested
-    window. `window=all` lists every market the mint ever traded on — use it to resolve markets for
-    tokens with no recent activity. At most one pool carries `is_default: true` (window-independent):
-    the mint's default market, the same pool an unpinned `/api/ohlcv` chart resolves to, whose address
-    `X-Default-Pool` carries whether or not it is on the page. A window shorter than `all` lists only
-    the markets that traded in it unless `include_idle` is set. Every row carries the `tax` a trade of
-    the mint pays on that pool (its swap fee plus the mint's transfer fee). `q`, `pool` and
-    `min_tax`/`max_tax` filter every market of the window before `sort` ranks them and `limit`/`offset`
-    page them; `X-Total-Count` is the number of markets the filters keep, and `sol_volume_share` stays a
-    share of every market's volume. Without `limit` the response holds every market the filters keep.
+     Returns the token's markets over the window, each with its volume, its share of the token's SOL
+    volume (0 to 1) and the `tax` a trade pays there. `window=all` lists every market the token ever
+    traded on; a shorter one lists those that traded in it, unless you set `include_idle`. `is_default`
+    marks the market `/api/ohlcv` charts when you name none, and `X-Default-Pool` gives its address.
+    `X-Total-Count` is the number of markets your filters keep.
 
     Args:
         pubkey (str):

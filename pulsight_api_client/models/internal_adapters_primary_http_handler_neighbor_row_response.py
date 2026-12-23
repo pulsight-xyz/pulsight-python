@@ -24,13 +24,10 @@ class InternalAdaptersPrimaryHttpHandlerNeighborRowResponse:
     Attributes:
         follow_rate (float | Unset):
         hits (int | Unset):
-        med_slot_delta (int | Unset): MedSlotDelta is the median signed slot gap (neighbour minus subject), so
-            a negative value means the neighbour traded first. Real copy-trading
-            clusters at 1-2 slots, while coincidence scatters over tens of slots.
-            Zero means the SAME block, the
-            tightest gap this endpoint can report: the source data carries no
-            transaction index, so which of the two went first inside that block is
-            unknown, not absent.
+        med_slot_delta (int | Unset): The median gap in slots between the two wallets' trades. A negative value means
+            the neighbour
+            traded first. Copy trading sits at 1 or 2 slots, coincidence spreads over tens. Zero means
+            the same block, where the order is unknown.
         mutual_rate (float | Unset):
         neighbor_entries (int | Unset):
         stats (InternalAdaptersPrimaryHttpHandlerNeighborStatsResponse | Unset):

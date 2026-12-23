@@ -29,10 +29,10 @@ class PulsightInternalCoreDomainAggregatorMintActivitySeed:
     """
     Attributes:
         base (PulsightInternalCoreDomainAggregatorMintActivityBase | Unset):
-        fields (list[str] | Unset): Fields names the opt-in parts the response carries, in the request's
-            vocabulary.
-        first_trade_ts (int | Unset): FirstTradeTS is the mint's first trade, unix seconds, absent when it
-            has none. Served with the `launch` field.
+        fields (list[str] | Unset): The extra parts the response carries, named as in the request.
+        first_trade_ts (int | Unset): The token's first trade, in unix seconds. Absent when it has none. Served with the
+            `launch`
+            field.
         from_ (int | Unset):
         launch (PulsightInternalCoreDomainAggregatorMintLaunchBundle | Unset):
         mint (str | Unset):

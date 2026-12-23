@@ -101,7 +101,7 @@ def sync_detailed(
 ]:
     """Get Token Filter
 
-     Returns a specific Tokens-board filter preset by ID.
+     Returns one of your token filter presets.
 
     Args:
         id (str):
@@ -136,7 +136,7 @@ def sync(
 ):
     """Get Token Filter
 
-     Returns a specific Tokens-board filter preset by ID.
+     Returns one of your token filter presets.
 
     Args:
         id (str):
@@ -165,7 +165,7 @@ async def asyncio_detailed(
 ]:
     """Get Token Filter
 
-     Returns a specific Tokens-board filter preset by ID.
+     Returns one of your token filter presets.
 
     Args:
         id (str):
@@ -198,7 +198,7 @@ async def asyncio(
 ):
     """Get Token Filter
 
-     Returns a specific Tokens-board filter preset by ID.
+     Returns one of your token filter presets.
 
     Args:
         id (str):

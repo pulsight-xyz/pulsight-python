@@ -29,8 +29,7 @@ class PulsightInternalCoreDomainAggregatorCashbackBoardPage:
         limit (int | Unset):
         offset (int | Unset):
         total (int | Unset):
-        unit (str | Unset): Unit is the currency the page was ranked and filtered in (sol|usd);
-            every row carries both.
+        unit (str | Unset): The currency the page was ranked and filtered in (sol or usd). Every row carries both.
         window (PulsightInternalCoreDomainAggregatorWindow | Unset):
     """
 

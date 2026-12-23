@@ -112,8 +112,7 @@ def sync_detailed(
 ]:
     """Search Traders
 
-     Finds leaderboard traders by wallet address: a full base58 address matches exactly, anything shorter
-    matches as an address prefix.
+     Finds traders by wallet address, whole or by its first characters.
 
     Args:
         q (str | Unset):
@@ -154,8 +153,7 @@ def sync(
 ):
     """Search Traders
 
-     Finds leaderboard traders by wallet address: a full base58 address matches exactly, anything shorter
-    matches as an address prefix.
+     Finds traders by wallet address, whole or by its first characters.
 
     Args:
         q (str | Unset):
@@ -190,8 +188,7 @@ async def asyncio_detailed(
 ]:
     """Search Traders
 
-     Finds leaderboard traders by wallet address: a full base58 address matches exactly, anything shorter
-    matches as an address prefix.
+     Finds traders by wallet address, whole or by its first characters.
 
     Args:
         q (str | Unset):
@@ -230,8 +227,7 @@ async def asyncio(
 ):
     """Search Traders
 
-     Finds leaderboard traders by wallet address: a full base58 address matches exactly, anything shorter
-    matches as an address prefix.
+     Finds traders by wallet address, whole or by its first characters.
 
     Args:
         q (str | Unset):

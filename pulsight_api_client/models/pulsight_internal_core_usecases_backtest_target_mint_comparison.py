@@ -16,17 +16,17 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestTargetMintComparison
 class PulsightInternalCoreUsecasesBacktestTargetMintComparison:
     """
     Attributes:
-        followed_pct (float | Unset): FollowedPct is our buys over the target's, in percent; absent when the
-            target bought nothing.
+        followed_pct (float | Unset): Your buys compared with the copied wallets', in percent. Absent when they bought
+            nothing.
         mint (str | Unset):
         our_buys (int | Unset):
         our_realized_sol (float | Unset):
         our_sells (int | Unset):
         target_buys (int | Unset):
         target_sells (int | Unset):
-        target_sol_in (float | Unset): TargetSolIn and TargetSolOut are the SOL the target spent buying and
-            received selling in the window; their difference is a cash flow, not a
-            realized PnL, since a position can stay open.
+        target_sol_in (float | Unset): The SOL the copied wallets spent buying the token in the window. `target_sol_out`
+            is what
+            their sales brought. The difference is not a PnL, since a position can still be open.
         target_sol_out (float | Unset):
     """
 

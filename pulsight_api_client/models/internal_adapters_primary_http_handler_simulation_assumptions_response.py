@@ -18,8 +18,9 @@ T = TypeVar(
 class InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse:
     """
     Attributes:
-        simulation_assumptions (list[str] | Unset): SimulationAssumptions is the list every run's
-            summary.simulation_assumptions and every preview carry.
+        simulation_assumptions (list[str] | Unset): What a backtest leaves out, in plain sentences. It is the same list
+            as in each run's
+            `summary.simulation_assumptions`.
     """
 
     simulation_assumptions: list[str] | Unset = UNSET
