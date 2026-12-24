@@ -21,7 +21,7 @@ class PulsightInternalCoreUsecasesBacktestExecutionCosts:
     Attributes:
         ata_rent_lamports (int | Unset): The deposit of the token account a position opens, in lamports. It leaves the
             cash when the
-            position opens and comes back when it is entirely sold. Default 2039280.
+            position opens and comes back when it is entirely sold. Default 754475.
         base_fee_lamports (int | Unset): The network fee of each transaction, in lamports. Default 5000.
         buy_dropped_rate (float | Unset): The share of buys that never reach the chain: nothing is bought and nothing is
             paid. 0 to 1,
@@ -45,7 +45,7 @@ class PulsightInternalCoreUsecasesBacktestExecutionCosts:
         tip_submission (PulsightInternalCoreUsecasesBacktestTipSubmission | Unset):
         wsol_rent_lamports (int | Unset): The deposit of the run's WSOL account, in lamports, taken at its first buy and
             locked until
-            the end. Default 2039280.
+            the end. Default 754475.
     """
 
     ata_rent_lamports: int | Unset = UNSET
