@@ -391,6 +391,9 @@ from .pulsight_internal_core_domain_aggregator_program_board_summary import (
 from .pulsight_internal_core_domain_aggregator_program_board_summary_filters import (
     PulsightInternalCoreDomainAggregatorProgramBoardSummaryFilters,
 )
+from .pulsight_internal_core_domain_aggregator_program_category_count import (
+    PulsightInternalCoreDomainAggregatorProgramCategoryCount,
+)
 from .pulsight_internal_core_domain_aggregator_program_daily_series import (
     PulsightInternalCoreDomainAggregatorProgramDailySeries,
 )
@@ -1141,6 +1144,7 @@ __all__ = (
     "PulsightInternalCoreDomainAggregatorProgramBoardRow",
     "PulsightInternalCoreDomainAggregatorProgramBoardSummary",
     "PulsightInternalCoreDomainAggregatorProgramBoardSummaryFilters",
+    "PulsightInternalCoreDomainAggregatorProgramCategoryCount",
     "PulsightInternalCoreDomainAggregatorProgramDailySeries",
     "PulsightInternalCoreDomainAggregatorProgramDailySeriesWindows",
     "PulsightInternalCoreDomainAggregatorProgramDayStat",

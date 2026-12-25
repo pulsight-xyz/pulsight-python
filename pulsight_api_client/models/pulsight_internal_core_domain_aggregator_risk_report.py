@@ -64,7 +64,7 @@ class PulsightInternalCoreDomainAggregatorRiskReport:
         score_normalised (int | Unset): 0..100
         snipers (PulsightInternalCoreDomainAggregatorCohortStat | Unset):
         supply_known (bool | Unset):
-        top10 (float | Unset): % of circulating
+        top10 (float | Unset): % of circulating, accounts of programs and the Mayhem agent left out
         trader_quality (PulsightInternalCoreDomainAggregatorMintTraderQuality | Unset):
         verdict (str | Unset): low|caution|high|critical
     """

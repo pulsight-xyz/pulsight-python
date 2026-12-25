@@ -19,6 +19,7 @@ class PulsightInternalCoreDomainAggregatorProgramBoardCounts:
         all_ (int | Unset):
         amm (int | Unset):
         arbitrage (int | Unset):
+        other (int | Unset):
         router (int | Unset):
         unknown (int | Unset):
     """
@@ -26,6 +27,7 @@ class PulsightInternalCoreDomainAggregatorProgramBoardCounts:
     all_: int | Unset = UNSET
     amm: int | Unset = UNSET
     arbitrage: int | Unset = UNSET
+    other: int | Unset = UNSET
     router: int | Unset = UNSET
     unknown: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -36,6 +38,8 @@ class PulsightInternalCoreDomainAggregatorProgramBoardCounts:
         amm = self.amm
 
         arbitrage = self.arbitrage
+
+        other = self.other
 
         router = self.router
 
@@ -50,6 +54,8 @@ class PulsightInternalCoreDomainAggregatorProgramBoardCounts:
             field_dict["amm"] = amm
         if arbitrage is not UNSET:
             field_dict["arbitrage"] = arbitrage
+        if other is not UNSET:
+            field_dict["other"] = other
         if router is not UNSET:
             field_dict["router"] = router
         if unknown is not UNSET:
@@ -66,6 +72,8 @@ class PulsightInternalCoreDomainAggregatorProgramBoardCounts:
 
         arbitrage = d.pop("arbitrage", UNSET)
 
+        other = d.pop("other", UNSET)
+
         router = d.pop("router", UNSET)
 
         unknown = d.pop("unknown", UNSET)
@@ -74,6 +82,7 @@ class PulsightInternalCoreDomainAggregatorProgramBoardCounts:
             all_=all_,
             amm=amm,
             arbitrage=arbitrage,
+            other=other,
             router=router,
             unknown=unknown,
         )

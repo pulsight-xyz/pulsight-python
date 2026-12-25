@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_domain_aggregator_program_board_summary_filters import (
         PulsightInternalCoreDomainAggregatorProgramBoardSummaryFilters,
     )
+    from ..models.pulsight_internal_core_domain_aggregator_program_category_count import (
+        PulsightInternalCoreDomainAggregatorProgramCategoryCount,
+    )
 
 
 T = TypeVar("T", bound="PulsightInternalCoreDomainAggregatorProgramBoardSummary")
@@ -29,6 +32,9 @@ class PulsightInternalCoreDomainAggregatorProgramBoardSummary:
     """
     Attributes:
         board (str | Unset):
+        categories (list[PulsightInternalCoreDomainAggregatorProgramCategoryCount] | Unset): How many programs of the
+            board each category holds, the largest first. "amm" counts "dex" too,
+            and "router" counts "aggregator" too.
         counts (PulsightInternalCoreDomainAggregatorProgramBoardCounts | Unset):
         earners (int | Unset):
         failed_total (int | Unset):
@@ -46,6 +52,9 @@ class PulsightInternalCoreDomainAggregatorProgramBoardSummary:
     """
 
     board: str | Unset = UNSET
+    categories: (
+        list[PulsightInternalCoreDomainAggregatorProgramCategoryCount] | Unset
+    ) = UNSET
     counts: PulsightInternalCoreDomainAggregatorProgramBoardCounts | Unset = UNSET
     earners: int | Unset = UNSET
     failed_total: int | Unset = UNSET
@@ -64,6 +73,13 @@ class PulsightInternalCoreDomainAggregatorProgramBoardSummary:
 
     def to_dict(self) -> dict[str, Any]:
         board = self.board
+
+        categories: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.categories, Unset):
+            categories = []
+            for categories_item_data in self.categories:
+                categories_item = categories_item_data.to_dict()
+                categories.append(categories_item)
 
         counts: dict[str, Any] | Unset = UNSET
         if not isinstance(self.counts, Unset):
@@ -100,6 +116,8 @@ class PulsightInternalCoreDomainAggregatorProgramBoardSummary:
         field_dict.update({})
         if board is not UNSET:
             field_dict["board"] = board
+        if categories is not UNSET:
+            field_dict["categories"] = categories
         if counts is not UNSET:
             field_dict["counts"] = counts
         if earners is not UNSET:
@@ -135,9 +153,27 @@ class PulsightInternalCoreDomainAggregatorProgramBoardSummary:
         from ..models.pulsight_internal_core_domain_aggregator_program_board_summary_filters import (
             PulsightInternalCoreDomainAggregatorProgramBoardSummaryFilters,
         )
+        from ..models.pulsight_internal_core_domain_aggregator_program_category_count import (
+            PulsightInternalCoreDomainAggregatorProgramCategoryCount,
+        )
 
         d = dict(src_dict)
         board = d.pop("board", UNSET)
+
+        _categories = d.pop("categories", UNSET)
+        categories: (
+            list[PulsightInternalCoreDomainAggregatorProgramCategoryCount] | Unset
+        ) = UNSET
+        if _categories is not UNSET:
+            categories = []
+            for categories_item_data in _categories:
+                categories_item = (
+                    PulsightInternalCoreDomainAggregatorProgramCategoryCount.from_dict(
+                        categories_item_data
+                    )
+                )
+
+                categories.append(categories_item)
 
         _counts = d.pop("counts", UNSET)
         counts: PulsightInternalCoreDomainAggregatorProgramBoardCounts | Unset
@@ -184,6 +220,7 @@ class PulsightInternalCoreDomainAggregatorProgramBoardSummary:
 
         pulsight_internal_core_domain_aggregator_program_board_summary = cls(
             board=board,
+            categories=categories,
             counts=counts,
             earners=earners,
             failed_total=failed_total,

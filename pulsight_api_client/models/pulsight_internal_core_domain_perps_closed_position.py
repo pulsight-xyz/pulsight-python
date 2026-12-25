@@ -50,6 +50,7 @@ class PulsightInternalCoreDomainPerpsClosedPosition:
         realized (PulsightInternalCoreDomainPerpsMoney | Unset):
         return_ (float | None | Unset): `net` over the most margin it held, in dollars.
         side (PulsightInternalCoreDomainPerpsSide | Unset):
+        signature (str | Unset): The transaction that closed it. Empty when it is not on record.
         size (float | Unset): The most the position reached, like `value_usd`.
         value_usd (int | Unset):
         venue (PulsightInternalCoreDomainPerpsVenue | Unset):
@@ -75,6 +76,7 @@ class PulsightInternalCoreDomainPerpsClosedPosition:
     realized: PulsightInternalCoreDomainPerpsMoney | Unset = UNSET
     return_: float | None | Unset = UNSET
     side: PulsightInternalCoreDomainPerpsSide | Unset = UNSET
+    signature: str | Unset = UNSET
     size: float | Unset = UNSET
     value_usd: int | Unset = UNSET
     venue: PulsightInternalCoreDomainPerpsVenue | Unset = UNSET
@@ -152,6 +154,8 @@ class PulsightInternalCoreDomainPerpsClosedPosition:
         if not isinstance(self.side, Unset):
             side = self.side.value
 
+        signature = self.signature
+
         size = self.size
 
         value_usd = self.value_usd
@@ -205,6 +209,8 @@ class PulsightInternalCoreDomainPerpsClosedPosition:
             field_dict["return"] = return_
         if side is not UNSET:
             field_dict["side"] = side
+        if signature is not UNSET:
+            field_dict["signature"] = signature
         if size is not UNSET:
             field_dict["size"] = size
         if value_usd is not UNSET:
@@ -326,6 +332,8 @@ class PulsightInternalCoreDomainPerpsClosedPosition:
         else:
             side = PulsightInternalCoreDomainPerpsSide(_side)
 
+        signature = d.pop("signature", UNSET)
+
         size = d.pop("size", UNSET)
 
         value_usd = d.pop("value_usd", UNSET)
@@ -364,6 +372,7 @@ class PulsightInternalCoreDomainPerpsClosedPosition:
             realized=realized,
             return_=return_,
             side=side,
+            signature=signature,
             size=size,
             value_usd=value_usd,
             venue=venue,

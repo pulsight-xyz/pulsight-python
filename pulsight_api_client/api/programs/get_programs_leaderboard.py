@@ -22,6 +22,7 @@ def _get_kwargs(
     order: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    category: list[str] | Unset = UNSET,
     search: str | Unset = UNSET,
     min_volume_sol: float | Unset = UNSET,
     max_volume_sol: float | Unset = UNSET,
@@ -52,6 +53,12 @@ def _get_kwargs(
     params["limit"] = limit
 
     params["offset"] = offset
+
+    json_category: list[str] | Unset = UNSET
+    if not isinstance(category, Unset):
+        json_category = category
+
+    params["category"] = json_category
 
     params["search"] = search
 
@@ -144,6 +151,7 @@ def sync_detailed(
     order: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    category: list[str] | Unset = UNSET,
     search: str | Unset = UNSET,
     min_volume_sol: float | Unset = UNSET,
     max_volume_sol: float | Unset = UNSET,
@@ -177,6 +185,7 @@ def sync_detailed(
         order (str | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        category (list[str] | Unset):
         search (str | Unset):
         min_volume_sol (float | Unset):
         max_volume_sol (float | Unset):
@@ -208,6 +217,7 @@ def sync_detailed(
         order=order,
         limit=limit,
         offset=offset,
+        category=category,
         search=search,
         min_volume_sol=min_volume_sol,
         max_volume_sol=max_volume_sol,
@@ -241,6 +251,7 @@ def sync(
     order: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    category: list[str] | Unset = UNSET,
     search: str | Unset = UNSET,
     min_volume_sol: float | Unset = UNSET,
     max_volume_sol: float | Unset = UNSET,
@@ -275,6 +286,7 @@ def sync(
         order (str | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        category (list[str] | Unset):
         search (str | Unset):
         min_volume_sol (float | Unset):
         max_volume_sol (float | Unset):
@@ -307,6 +319,7 @@ def sync(
         order=order,
         limit=limit,
         offset=offset,
+        category=category,
         search=search,
         min_volume_sol=min_volume_sol,
         max_volume_sol=max_volume_sol,
@@ -334,6 +347,7 @@ async def asyncio_detailed(
     order: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    category: list[str] | Unset = UNSET,
     search: str | Unset = UNSET,
     min_volume_sol: float | Unset = UNSET,
     max_volume_sol: float | Unset = UNSET,
@@ -367,6 +381,7 @@ async def asyncio_detailed(
         order (str | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        category (list[str] | Unset):
         search (str | Unset):
         min_volume_sol (float | Unset):
         max_volume_sol (float | Unset):
@@ -398,6 +413,7 @@ async def asyncio_detailed(
         order=order,
         limit=limit,
         offset=offset,
+        category=category,
         search=search,
         min_volume_sol=min_volume_sol,
         max_volume_sol=max_volume_sol,
@@ -429,6 +445,7 @@ async def asyncio(
     order: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    category: list[str] | Unset = UNSET,
     search: str | Unset = UNSET,
     min_volume_sol: float | Unset = UNSET,
     max_volume_sol: float | Unset = UNSET,
@@ -463,6 +480,7 @@ async def asyncio(
         order (str | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        category (list[str] | Unset):
         search (str | Unset):
         min_volume_sol (float | Unset):
         max_volume_sol (float | Unset):
@@ -496,6 +514,7 @@ async def asyncio(
             order=order,
             limit=limit,
             offset=offset,
+            category=category,
             search=search,
             min_volume_sol=min_volume_sol,
             max_volume_sol=max_volume_sol,

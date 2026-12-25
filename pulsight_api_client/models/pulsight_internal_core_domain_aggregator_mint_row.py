@@ -112,9 +112,9 @@ class PulsightInternalCoreDomainAggregatorMintRow:
         tipped_share_pct (float | Unset): The share of the token's trades that paid a landing tip, in percent, arbitrage
             left out. Null
             under 20 trades.
-        top10_pct (float | Unset): The share of the circulating supply the 10 largest holders have, in percent. Null
-            until it is
-            known.
+        top10_pct (float | Unset): The share of the circulating supply the 10 largest holders have, in percent, the
+            accounts of
+            programs and the Mayhem agent left out. Null until it is known.
         top_dex (str | Unset): The DEX the token mostly trades on, with the same values as `dex`. After a graduation, it
             is
             the DEX of the new pool. Absent when unknown.

@@ -17,7 +17,9 @@ class PulsightInternalCoreDomainAggregatorProgramBoardRow:
     """
     Attributes:
         arb_txs (int | Unset):
-        category (str | Unset): The program's category. "unknown" when Pulsight has none for it.
+        category (str | Unset): The program's category. "other" when Pulsight knows the program but has no category for
+            it,
+            "unknown" when it does not know the program.
         censored (bool | Unset):
         failed_txs (int | Unset):
         first_seen_ms (int | Unset):

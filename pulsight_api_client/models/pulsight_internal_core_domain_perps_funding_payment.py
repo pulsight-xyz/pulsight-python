@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -33,7 +33,8 @@ class PulsightInternalCoreDomainPerpsFundingPayment:
         id (str | Unset):
         market (str | Unset):
         side (PulsightInternalCoreDomainPerpsSide | Unset):
-        size (float | Unset):
+        signature (str | Unset): Empty when the transaction is not on record.
+        size (float | None | Unset): Null when the position it was paid on is not known.
         venue (PulsightInternalCoreDomainPerpsVenue | Unset):
     """
 
@@ -42,7 +43,8 @@ class PulsightInternalCoreDomainPerpsFundingPayment:
     id: str | Unset = UNSET
     market: str | Unset = UNSET
     side: PulsightInternalCoreDomainPerpsSide | Unset = UNSET
-    size: float | Unset = UNSET
+    signature: str | Unset = UNSET
+    size: float | None | Unset = UNSET
     venue: PulsightInternalCoreDomainPerpsVenue | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -61,7 +63,13 @@ class PulsightInternalCoreDomainPerpsFundingPayment:
         if not isinstance(self.side, Unset):
             side = self.side.value
 
-        size = self.size
+        signature = self.signature
+
+        size: float | None | Unset
+        if isinstance(self.size, Unset):
+            size = UNSET
+        else:
+            size = self.size
 
         venue: str | Unset = UNSET
         if not isinstance(self.venue, Unset):
@@ -80,6 +88,8 @@ class PulsightInternalCoreDomainPerpsFundingPayment:
             field_dict["market"] = market
         if side is not UNSET:
             field_dict["side"] = side
+        if signature is not UNSET:
+            field_dict["signature"] = signature
         if size is not UNSET:
             field_dict["size"] = size
         if venue is not UNSET:
@@ -114,7 +124,16 @@ class PulsightInternalCoreDomainPerpsFundingPayment:
         else:
             side = PulsightInternalCoreDomainPerpsSide(_side)
 
-        size = d.pop("size", UNSET)
+        signature = d.pop("signature", UNSET)
+
+        def _parse_size(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        size = _parse_size(d.pop("size", UNSET))
 
         _venue = d.pop("venue", UNSET)
         venue: PulsightInternalCoreDomainPerpsVenue | Unset
@@ -129,6 +148,7 @@ class PulsightInternalCoreDomainPerpsFundingPayment:
             id=id,
             market=market,
             side=side,
+            signature=signature,
             size=size,
             venue=venue,
         )
