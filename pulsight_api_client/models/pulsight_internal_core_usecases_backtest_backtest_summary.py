@@ -13,6 +13,9 @@ from ..models.pulsight_internal_core_usecases_backtest_capital_model import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.pulsight_internal_core_usecases_backtest_backtest_act import (
+        PulsightInternalCoreUsecasesBacktestBacktestAct,
+    )
     from ..models.pulsight_internal_core_usecases_backtest_backtest_position import (
         PulsightInternalCoreUsecasesBacktestBacktestPosition,
     )
@@ -31,6 +34,9 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestSummary")
 class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     """
     Attributes:
+        acts (list[PulsightInternalCoreUsecasesBacktestBacktestAct] | Unset): The pauses, alerts and stop of the run, in
+            order. The first 200 only.
+        alerts (int | Unset): How many alerts the rules sent.
         ata_rent_locked_sol (float | Unset): The deposits of token accounts still open at the end of the run, one per
             open position. They
             are not a cost: each comes back when its position closes.
@@ -106,6 +112,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             start with `target` are
             those of the swaps you copied. Zero when nothing could be measured.
         our_median_price_impact_pct (float | Unset):
+        pauses (int | Unset): How many times a rule paused a token.
         per_pool (bool | Unset): Whether the run simulated each market of a token on its own.
         platform_fee_bps (int | Unset): The platform fee the run charged: your account's rate when you submitted it.
         platform_fees_paid_sol (float | Unset): The platform fees paid over every fill. Already taken from the realized
@@ -126,21 +133,25 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             carries it only with
             `include=assumptions`.
         starting_balance_sol (float | Unset):
+        stopped_at (int | Unset): When the strategy stopped itself, in epoch seconds. Absent when it ran to the end.
         target_avg_price_impact_pct (float | Unset):
         target_median_price_impact_pct (float | Unset):
         tips_paid_sol (float | Unset):
+        tokens_traded (int | Unset): How many tokens it traded. Absent when it traded none.
         total_pnl_sol (float | Unset):
         trades (int | Unset):
         transfer_fees_paid_sol (float | Unset): What the tokens' transfer fees took over every fill, in SOL. Already in
             the fill prices.
         unrealized_pnl_sol (float | Unset):
-        warnings (list[str] | Unset): What to know about this run's data, such as a token selection that stopped at its
-            limit.
+        warnings (list[str] | Unset): What to know about this run's data, such as a search for tokens that stopped at
+            its limit.
         wins (int | Unset):
         wsol_rent_sol (float | Unset): The deposit of the run's WSOL account, taken at its first buy. 0 when it bought
             nothing.
     """
 
+    acts: list[PulsightInternalCoreUsecasesBacktestBacktestAct] | Unset = UNSET
+    alerts: int | Unset = UNSET
     ata_rent_locked_sol: float | Unset = UNSET
     avg_landing_drift_bps: float | Unset = UNSET
     base_fees_paid_sol: float | Unset = UNSET
@@ -175,6 +186,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     not_landed_fees_sol: float | Unset = UNSET
     our_avg_price_impact_pct: float | Unset = UNSET
     our_median_price_impact_pct: float | Unset = UNSET
+    pauses: int | Unset = UNSET
     per_pool: bool | Unset = UNSET
     platform_fee_bps: int | Unset = UNSET
     platform_fees_paid_sol: float | Unset = UNSET
@@ -186,9 +198,11 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     sells_not_landed: int | Unset = UNSET
     simulation_assumptions: list[str] | Unset = UNSET
     starting_balance_sol: float | Unset = UNSET
+    stopped_at: int | Unset = UNSET
     target_avg_price_impact_pct: float | Unset = UNSET
     target_median_price_impact_pct: float | Unset = UNSET
     tips_paid_sol: float | Unset = UNSET
+    tokens_traded: int | Unset = UNSET
     total_pnl_sol: float | Unset = UNSET
     trades: int | Unset = UNSET
     transfer_fees_paid_sol: float | Unset = UNSET
@@ -199,6 +213,15 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        acts: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.acts, Unset):
+            acts = []
+            for acts_item_data in self.acts:
+                acts_item = acts_item_data.to_dict()
+                acts.append(acts_item)
+
+        alerts = self.alerts
+
         ata_rent_locked_sol = self.ata_rent_locked_sol
 
         avg_landing_drift_bps = self.avg_landing_drift_bps
@@ -274,6 +297,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         our_median_price_impact_pct = self.our_median_price_impact_pct
 
+        pauses = self.pauses
+
         per_pool = self.per_pool
 
         platform_fee_bps = self.platform_fee_bps
@@ -298,11 +323,15 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         starting_balance_sol = self.starting_balance_sol
 
+        stopped_at = self.stopped_at
+
         target_avg_price_impact_pct = self.target_avg_price_impact_pct
 
         target_median_price_impact_pct = self.target_median_price_impact_pct
 
         tips_paid_sol = self.tips_paid_sol
+
+        tokens_traded = self.tokens_traded
 
         total_pnl_sol = self.total_pnl_sol
 
@@ -323,6 +352,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if acts is not UNSET:
+            field_dict["acts"] = acts
+        if alerts is not UNSET:
+            field_dict["alerts"] = alerts
         if ata_rent_locked_sol is not UNSET:
             field_dict["ata_rent_locked_sol"] = ata_rent_locked_sol
         if avg_landing_drift_bps is not UNSET:
@@ -389,6 +422,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             field_dict["our_avg_price_impact_pct"] = our_avg_price_impact_pct
         if our_median_price_impact_pct is not UNSET:
             field_dict["our_median_price_impact_pct"] = our_median_price_impact_pct
+        if pauses is not UNSET:
+            field_dict["pauses"] = pauses
         if per_pool is not UNSET:
             field_dict["per_pool"] = per_pool
         if platform_fee_bps is not UNSET:
@@ -411,6 +446,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             field_dict["simulation_assumptions"] = simulation_assumptions
         if starting_balance_sol is not UNSET:
             field_dict["starting_balance_sol"] = starting_balance_sol
+        if stopped_at is not UNSET:
+            field_dict["stopped_at"] = stopped_at
         if target_avg_price_impact_pct is not UNSET:
             field_dict["target_avg_price_impact_pct"] = target_avg_price_impact_pct
         if target_median_price_impact_pct is not UNSET:
@@ -419,6 +456,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             )
         if tips_paid_sol is not UNSET:
             field_dict["tips_paid_sol"] = tips_paid_sol
+        if tokens_traded is not UNSET:
+            field_dict["tokens_traded"] = tokens_traded
         if total_pnl_sol is not UNSET:
             field_dict["total_pnl_sol"] = total_pnl_sol
         if trades is not UNSET:
@@ -438,6 +477,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pulsight_internal_core_usecases_backtest_backtest_act import (
+            PulsightInternalCoreUsecasesBacktestBacktestAct,
+        )
         from ..models.pulsight_internal_core_usecases_backtest_backtest_position import (
             PulsightInternalCoreUsecasesBacktestBacktestPosition,
         )
@@ -449,6 +491,19 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         )
 
         d = dict(src_dict)
+        _acts = d.pop("acts", UNSET)
+        acts: list[PulsightInternalCoreUsecasesBacktestBacktestAct] | Unset = UNSET
+        if _acts is not UNSET:
+            acts = []
+            for acts_item_data in _acts:
+                acts_item = PulsightInternalCoreUsecasesBacktestBacktestAct.from_dict(
+                    acts_item_data
+                )
+
+                acts.append(acts_item)
+
+        alerts = d.pop("alerts", UNSET)
+
         ata_rent_locked_sol = d.pop("ata_rent_locked_sol", UNSET)
 
         avg_landing_drift_bps = d.pop("avg_landing_drift_bps", UNSET)
@@ -549,6 +604,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         our_median_price_impact_pct = d.pop("our_median_price_impact_pct", UNSET)
 
+        pauses = d.pop("pauses", UNSET)
+
         per_pool = d.pop("per_pool", UNSET)
 
         platform_fee_bps = d.pop("platform_fee_bps", UNSET)
@@ -571,11 +628,15 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
 
         starting_balance_sol = d.pop("starting_balance_sol", UNSET)
 
+        stopped_at = d.pop("stopped_at", UNSET)
+
         target_avg_price_impact_pct = d.pop("target_avg_price_impact_pct", UNSET)
 
         target_median_price_impact_pct = d.pop("target_median_price_impact_pct", UNSET)
 
         tips_paid_sol = d.pop("tips_paid_sol", UNSET)
+
+        tokens_traded = d.pop("tokens_traded", UNSET)
 
         total_pnl_sol = d.pop("total_pnl_sol", UNSET)
 
@@ -592,6 +653,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
         wsol_rent_sol = d.pop("wsol_rent_sol", UNSET)
 
         pulsight_internal_core_usecases_backtest_backtest_summary = cls(
+            acts=acts,
+            alerts=alerts,
             ata_rent_locked_sol=ata_rent_locked_sol,
             avg_landing_drift_bps=avg_landing_drift_bps,
             base_fees_paid_sol=base_fees_paid_sol,
@@ -624,6 +687,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             not_landed_fees_sol=not_landed_fees_sol,
             our_avg_price_impact_pct=our_avg_price_impact_pct,
             our_median_price_impact_pct=our_median_price_impact_pct,
+            pauses=pauses,
             per_pool=per_pool,
             platform_fee_bps=platform_fee_bps,
             platform_fees_paid_sol=platform_fees_paid_sol,
@@ -635,9 +699,11 @@ class PulsightInternalCoreUsecasesBacktestBacktestSummary:
             sells_not_landed=sells_not_landed,
             simulation_assumptions=simulation_assumptions,
             starting_balance_sol=starting_balance_sol,
+            stopped_at=stopped_at,
             target_avg_price_impact_pct=target_avg_price_impact_pct,
             target_median_price_impact_pct=target_median_price_impact_pct,
             tips_paid_sol=tips_paid_sol,
+            tokens_traded=tokens_traded,
             total_pnl_sol=total_pnl_sol,
             trades=trades,
             transfer_fees_paid_sol=transfer_fees_paid_sol,

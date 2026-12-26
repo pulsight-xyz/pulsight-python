@@ -18,15 +18,22 @@ T = TypeVar(
 class InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse:
     """
     Attributes:
+        perp_simulation_assumptions (list[str] | Unset): The same for a backtest on perpetual markets, as in its
+            `perp_summary.simulation_assumptions`.
         simulation_assumptions (list[str] | Unset): What a backtest leaves out, in plain sentences. It is the same list
             as in each run's
             `summary.simulation_assumptions`.
     """
 
+    perp_simulation_assumptions: list[str] | Unset = UNSET
     simulation_assumptions: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        perp_simulation_assumptions: list[str] | Unset = UNSET
+        if not isinstance(self.perp_simulation_assumptions, Unset):
+            perp_simulation_assumptions = self.perp_simulation_assumptions
+
         simulation_assumptions: list[str] | Unset = UNSET
         if not isinstance(self.simulation_assumptions, Unset):
             simulation_assumptions = self.simulation_assumptions
@@ -34,6 +41,8 @@ class InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if perp_simulation_assumptions is not UNSET:
+            field_dict["perp_simulation_assumptions"] = perp_simulation_assumptions
         if simulation_assumptions is not UNSET:
             field_dict["simulation_assumptions"] = simulation_assumptions
 
@@ -42,9 +51,14 @@ class InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        perp_simulation_assumptions = cast(
+            list[str], d.pop("perp_simulation_assumptions", UNSET)
+        )
+
         simulation_assumptions = cast(list[str], d.pop("simulation_assumptions", UNSET))
 
         internal_adapters_primary_http_handler_simulation_assumptions_response = cls(
+            perp_simulation_assumptions=perp_simulation_assumptions,
             simulation_assumptions=simulation_assumptions,
         )
 

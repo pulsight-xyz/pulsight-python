@@ -32,6 +32,9 @@ class PulsightInternalCoreDomainStrategyStrategyDef:
         timeframe (str | Unset): The timeframe the strategy was built for. Empty when it names none. A run still takes
             its
             own.
+        version (int | Unset): The version of the format the strategy needs. Absent for the first one. Set when a
+            strategy is
+            saved.
     """
 
     constraints: PulsightInternalCoreDomainStrategyGlobalConstraints | Unset = UNSET
@@ -39,6 +42,7 @@ class PulsightInternalCoreDomainStrategyStrategyDef:
     exit_: PulsightInternalCoreDomainStrategySubGraph | Unset = UNSET
     selection: PulsightInternalCoreDomainStrategySubGraph | Unset = UNSET
     timeframe: str | Unset = UNSET
+    version: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,6 +64,8 @@ class PulsightInternalCoreDomainStrategyStrategyDef:
 
         timeframe = self.timeframe
 
+        version = self.version
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -73,6 +79,8 @@ class PulsightInternalCoreDomainStrategyStrategyDef:
             field_dict["selection"] = selection
         if timeframe is not UNSET:
             field_dict["timeframe"] = timeframe
+        if version is not UNSET:
+            field_dict["version"] = version
 
         return field_dict
 
@@ -118,12 +126,15 @@ class PulsightInternalCoreDomainStrategyStrategyDef:
 
         timeframe = d.pop("timeframe", UNSET)
 
+        version = d.pop("version", UNSET)
+
         pulsight_internal_core_domain_strategy_strategy_def = cls(
             constraints=constraints,
             entry=entry,
             exit_=exit_,
             selection=selection,
             timeframe=timeframe,
+            version=version,
         )
 
         pulsight_internal_core_domain_strategy_strategy_def.additional_properties = d

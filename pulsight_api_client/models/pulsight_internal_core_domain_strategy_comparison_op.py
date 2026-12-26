@@ -2,6 +2,8 @@ from enum import StrEnum
 
 
 class PulsightInternalCoreDomainStrategyComparisonOp(StrEnum):
+    COMPARISON_CROSSES_ABOVE = "crosses_above"
+    COMPARISON_CROSSES_BELOW = "crosses_below"
     COMPARISON_EQ = "eq"
     COMPARISON_GT = "gt"
     COMPARISON_GTE = "gte"

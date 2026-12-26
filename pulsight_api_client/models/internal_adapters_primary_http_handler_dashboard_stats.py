@@ -22,8 +22,9 @@ T = TypeVar("T", bound="InternalAdaptersPrimaryHttpHandlerDashboardStats")
 class InternalAdaptersPrimaryHttpHandlerDashboardStats:
     """
     Attributes:
-        aggregate_sim_pnl_sol (float | Unset):
-        backtested_trades (int | Unset):
+        aggregate_sim_pnl_sol (float | Unset): The runs on tokens only.
+        backtested_trades (int | Unset): The fills of every run on tokens, and the positions every run on perpetual
+            markets closed.
         best_run (InternalAdaptersPrimaryHttpHandlerBestRunRef | Unset):
         running_backtests (int | Unset):
         strategies_with_runs (int | Unset):

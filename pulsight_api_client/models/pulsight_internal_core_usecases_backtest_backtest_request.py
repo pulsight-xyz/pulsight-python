@@ -39,16 +39,20 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
             the price
             the copied swap left, and slippage is always charged. From 1 to 3, it fills at the pool's
             real price that many blocks later, and `slippage_bps` becomes a limit: past it, the buy fails
-            and pays its fees. Trades driven by candles are not affected.
+            and pays its fees. A trade driven by a candle fills at its close at 0, with slippage. From 1
+            to 3, it fills at the pool's real price one second later, without slippage or limit.
         native_reserve_pct (float | Unset): The share of the cash buys cannot use, in percent, 0 to 50, and at least
             0.01 SOL when above
-            0. Default 0. Refused with `unlimited_capital`.
+            0. Default 5. Refused with `unlimited_capital`, which keeps nothing aside.
         per_pool (bool | Unset): Simulates each important market of a token on its own, with its own candles and
             positions, up
             to 8 per token. Off by default: a token is simulated on one pool. Cannot be combined with a
             chosen `pool`.
         scope (PulsightInternalCoreUsecasesBacktestTokenScope | Unset):
         starting_balance_sol (float | Unset):
+        starting_balance_usd (float | Unset): The balance of a strategy on perpetual markets, in dollars. It takes the
+            place of
+            `starting_balance_sol`, and the options of tokens are left out.
         strategy_id (str | Unset):
         time_range (PulsightInternalCoreUsecasesBacktestTimeRange | Unset):
         timeframe (PulsightInternalCoreDomainAggregatorTimeframe | Unset):
@@ -64,6 +68,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
     per_pool: bool | Unset = UNSET
     scope: PulsightInternalCoreUsecasesBacktestTokenScope | Unset = UNSET
     starting_balance_sol: float | Unset = UNSET
+    starting_balance_usd: float | Unset = UNSET
     strategy_id: str | Unset = UNSET
     time_range: PulsightInternalCoreUsecasesBacktestTimeRange | Unset = UNSET
     timeframe: PulsightInternalCoreDomainAggregatorTimeframe | Unset = UNSET
@@ -87,6 +92,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
             scope = self.scope.to_dict()
 
         starting_balance_sol = self.starting_balance_sol
+
+        starting_balance_usd = self.starting_balance_usd
 
         strategy_id = self.strategy_id
 
@@ -119,6 +126,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
             field_dict["scope"] = scope
         if starting_balance_sol is not UNSET:
             field_dict["starting_balance_sol"] = starting_balance_sol
+        if starting_balance_usd is not UNSET:
+            field_dict["starting_balance_usd"] = starting_balance_usd
         if strategy_id is not UNSET:
             field_dict["strategy_id"] = strategy_id
         if time_range is not UNSET:
@@ -171,6 +180,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
 
         starting_balance_sol = d.pop("starting_balance_sol", UNSET)
 
+        starting_balance_usd = d.pop("starting_balance_usd", UNSET)
+
         strategy_id = d.pop("strategy_id", UNSET)
 
         _time_range = d.pop("time_range", UNSET)
@@ -205,6 +216,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestRequest:
             per_pool=per_pool,
             scope=scope,
             starting_balance_sol=starting_balance_sol,
+            starting_balance_usd=starting_balance_usd,
             strategy_id=strategy_id,
             time_range=time_range,
             timeframe=timeframe,

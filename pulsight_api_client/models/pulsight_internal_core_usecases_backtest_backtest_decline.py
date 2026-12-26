@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,6 +17,12 @@ from ..models.pulsight_internal_core_usecases_backtest_trade_source import (
     PulsightInternalCoreUsecasesBacktestTradeSource,
 )
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.pulsight_internal_core_usecases_backtest_order_rule import (
+        PulsightInternalCoreUsecasesBacktestOrderRule,
+    )
+
 
 T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestDecline")
 
@@ -40,6 +46,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
         reason (PulsightInternalCoreUsecasesBacktestDeclineReason | Unset):
         requested_sol (float | Unset): The SOL the trade would have spent or brought. 0 when its size could not be
             computed.
+        rule (PulsightInternalCoreUsecasesBacktestOrderRule | Unset):
         side (PulsightInternalCoreUsecasesBacktestSide | Unset):
         source (PulsightInternalCoreUsecasesBacktestTradeSource | Unset):
         tip_sol (float | Unset):
@@ -60,6 +67,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
     pool: str | Unset = UNSET
     reason: PulsightInternalCoreUsecasesBacktestDeclineReason | Unset = UNSET
     requested_sol: float | Unset = UNSET
+    rule: PulsightInternalCoreUsecasesBacktestOrderRule | Unset = UNSET
     side: PulsightInternalCoreUsecasesBacktestSide | Unset = UNSET
     source: PulsightInternalCoreUsecasesBacktestTradeSource | Unset = UNSET
     tip_sol: float | Unset = UNSET
@@ -90,6 +98,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
             reason = self.reason.value
 
         requested_sol = self.requested_sol
+
+        rule: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.rule, Unset):
+            rule = self.rule.to_dict()
 
         side: str | Unset = UNSET
         if not isinstance(self.side, Unset):
@@ -130,6 +142,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
             field_dict["reason"] = reason
         if requested_sol is not UNSET:
             field_dict["requested_sol"] = requested_sol
+        if rule is not UNSET:
+            field_dict["rule"] = rule
         if side is not UNSET:
             field_dict["side"] = side
         if source is not UNSET:
@@ -147,6 +161,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pulsight_internal_core_usecases_backtest_order_rule import (
+            PulsightInternalCoreUsecasesBacktestOrderRule,
+        )
+
         d = dict(src_dict)
         backtest_id = d.pop("backtest_id", UNSET)
 
@@ -172,6 +190,13 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
             reason = PulsightInternalCoreUsecasesBacktestDeclineReason(_reason)
 
         requested_sol = d.pop("requested_sol", UNSET)
+
+        _rule = d.pop("rule", UNSET)
+        rule: PulsightInternalCoreUsecasesBacktestOrderRule | Unset
+        if isinstance(_rule, Unset):
+            rule = UNSET
+        else:
+            rule = PulsightInternalCoreUsecasesBacktestOrderRule.from_dict(_rule)
 
         _side = d.pop("side", UNSET)
         side: PulsightInternalCoreUsecasesBacktestSide | Unset
@@ -206,6 +231,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestDecline:
             pool=pool,
             reason=reason,
             requested_sol=requested_sol,
+            rule=rule,
             side=side,
             source=source,
             tip_sol=tip_sol,

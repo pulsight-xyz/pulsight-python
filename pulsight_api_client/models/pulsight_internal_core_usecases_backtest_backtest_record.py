@@ -28,6 +28,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
         PulsightInternalCoreUsecasesBacktestExecutionCosts,
     )
+    from ..models.pulsight_internal_core_usecases_backtest_perp_summary import (
+        PulsightInternalCoreUsecasesBacktestPerpSummary,
+    )
     from ..models.pulsight_internal_core_usecases_backtest_token_scope import (
         PulsightInternalCoreUsecasesBacktestTokenScope,
     )
@@ -49,8 +52,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         finished_at (str | Unset):
         id (str | Unset):
         latency_slots (int | Unset):
-        native_reserve_pct (float | Unset):
+        native_reserve_pct (float | Unset): The share of the cash the run keeps away from buys, in percent.
         per_pool (bool | Unset):
+        perp_summary (PulsightInternalCoreUsecasesBacktestPerpSummary | Unset):
         progress_note (str | Unset):
         progress_pct (int | Unset):
         restarts (int | Unset): How many times the run started again by itself after an interruption on our side, at no
@@ -59,6 +63,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         scope (PulsightInternalCoreUsecasesBacktestTokenScope | Unset):
         started_at (str | Unset):
         starting_balance_sol (float | Unset):
+        starting_balance_usd (float | Unset): The starting balance of a run on perpetual markets, in dollars. Absent on
+            a run on tokens.
         status (PulsightInternalCoreUsecasesBacktestBacktestStatus | Unset):
         strategy_id (str | Unset):
         strategy_snapshot (PulsightInternalCoreDomainStrategyStrategyDef | Unset):
@@ -81,12 +87,14 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
     latency_slots: int | Unset = UNSET
     native_reserve_pct: float | Unset = UNSET
     per_pool: bool | Unset = UNSET
+    perp_summary: PulsightInternalCoreUsecasesBacktestPerpSummary | Unset = UNSET
     progress_note: str | Unset = UNSET
     progress_pct: int | Unset = UNSET
     restarts: int | Unset = UNSET
     scope: PulsightInternalCoreUsecasesBacktestTokenScope | Unset = UNSET
     started_at: str | Unset = UNSET
     starting_balance_sol: float | Unset = UNSET
+    starting_balance_usd: float | Unset = UNSET
     status: PulsightInternalCoreUsecasesBacktestBacktestStatus | Unset = UNSET
     strategy_id: str | Unset = UNSET
     strategy_snapshot: PulsightInternalCoreDomainStrategyStrategyDef | Unset = UNSET
@@ -121,6 +129,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
 
         per_pool = self.per_pool
 
+        perp_summary: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.perp_summary, Unset):
+            perp_summary = self.perp_summary.to_dict()
+
         progress_note = self.progress_note
 
         progress_pct = self.progress_pct
@@ -134,6 +146,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         started_at = self.started_at
 
         starting_balance_sol = self.starting_balance_sol
+
+        starting_balance_usd = self.starting_balance_usd
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -188,6 +202,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
             field_dict["native_reserve_pct"] = native_reserve_pct
         if per_pool is not UNSET:
             field_dict["per_pool"] = per_pool
+        if perp_summary is not UNSET:
+            field_dict["perp_summary"] = perp_summary
         if progress_note is not UNSET:
             field_dict["progress_note"] = progress_note
         if progress_pct is not UNSET:
@@ -200,6 +216,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
             field_dict["started_at"] = started_at
         if starting_balance_sol is not UNSET:
             field_dict["starting_balance_sol"] = starting_balance_sol
+        if starting_balance_usd is not UNSET:
+            field_dict["starting_balance_usd"] = starting_balance_usd
         if status is not UNSET:
             field_dict["status"] = status
         if strategy_id is not UNSET:
@@ -236,6 +254,9 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         from ..models.pulsight_internal_core_usecases_backtest_execution_costs import (
             PulsightInternalCoreUsecasesBacktestExecutionCosts,
         )
+        from ..models.pulsight_internal_core_usecases_backtest_perp_summary import (
+            PulsightInternalCoreUsecasesBacktestPerpSummary,
+        )
         from ..models.pulsight_internal_core_usecases_backtest_token_scope import (
             PulsightInternalCoreUsecasesBacktestTokenScope,
         )
@@ -268,6 +289,15 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
 
         per_pool = d.pop("per_pool", UNSET)
 
+        _perp_summary = d.pop("perp_summary", UNSET)
+        perp_summary: PulsightInternalCoreUsecasesBacktestPerpSummary | Unset
+        if isinstance(_perp_summary, Unset):
+            perp_summary = UNSET
+        else:
+            perp_summary = PulsightInternalCoreUsecasesBacktestPerpSummary.from_dict(
+                _perp_summary
+            )
+
         progress_note = d.pop("progress_note", UNSET)
 
         progress_pct = d.pop("progress_pct", UNSET)
@@ -284,6 +314,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
         started_at = d.pop("started_at", UNSET)
 
         starting_balance_sol = d.pop("starting_balance_sol", UNSET)
+
+        starting_balance_usd = d.pop("starting_balance_usd", UNSET)
 
         _status = d.pop("status", UNSET)
         status: PulsightInternalCoreUsecasesBacktestBacktestStatus | Unset
@@ -346,12 +378,14 @@ class PulsightInternalCoreUsecasesBacktestBacktestRecord:
             latency_slots=latency_slots,
             native_reserve_pct=native_reserve_pct,
             per_pool=per_pool,
+            perp_summary=perp_summary,
             progress_note=progress_note,
             progress_pct=progress_pct,
             restarts=restarts,
             scope=scope,
             started_at=started_at,
             starting_balance_sol=starting_balance_sol,
+            starting_balance_usd=starting_balance_usd,
             status=status,
             strategy_id=strategy_id,
             strategy_snapshot=strategy_snapshot,

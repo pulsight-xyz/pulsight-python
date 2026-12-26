@@ -16,8 +16,8 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestTimeRange")
 class PulsightInternalCoreUsecasesBacktestTimeRange:
     """
     Attributes:
-        from_ (str | Unset):
-        to (str | Unset):
+        from_ (str | Unset): First moment of the run.
+        to (str | Unset): End of the run, not included. A moment to come is read as now.
     """
 
     from_: str | Unset = UNSET

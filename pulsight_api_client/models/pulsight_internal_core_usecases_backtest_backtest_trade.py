@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,6 +15,12 @@ from ..models.pulsight_internal_core_usecases_backtest_trade_source import (
 )
 from ..types import UNSET, Unset
 
+if TYPE_CHECKING:
+    from ..models.pulsight_internal_core_usecases_backtest_order_rule import (
+        PulsightInternalCoreUsecasesBacktestOrderRule,
+    )
+
+
 T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestTrade")
 
 
@@ -26,14 +32,14 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
         base_fee_sol (float | Unset): The network fee of this trade. Already taken from the realized PnL.
         fee_sol (float | Unset):
         idx (int | Unset):
-        landing_drift_bps (float | Unset): How far the price moved against you between the copied swap and your copy, in
-            basis points.
-            Positive means it cost you, on a buy or a sale. 0 means nobody traded in between. Absent on a
-            run without latency and on trades driven by candles.
+        landing_drift_bps (float | Unset): How far the price moved against you before your trade landed, in basis
+            points. It starts from
+            the copied swap, or from the candle's close on a trade driven by candles. Positive means it
+            cost you, on a buy or a sale. 0 means nobody traded in between. Absent on a run without
+            latency.
         mint (str | Unset):
         platform_fee_sol (float | Unset): The platform fee of this trade, in SOL.
-        pool (str | Unset): The pool the trade executed in: the one the copied wallet used for a copy, or the one you
-            chose. Absent when the run took the token's main pool.
+        pool (str | Unset): The pool that set the trade's price: the copied trade's own, else the token's market.
         pool_sol_at_trigger (float | Unset):
         price_impact_pct (float | Unset): How far this trade moved the price, in percent: about its size divided by the
             pool's SOL.
@@ -44,6 +50,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
             position
             opens, plus one for the run on its first buy. Negative when the position closes and the
             deposit comes back. It is not a cost.
+        rule (PulsightInternalCoreUsecasesBacktestOrderRule | Unset):
         side (PulsightInternalCoreUsecasesBacktestSide | Unset):
         sol_amount (float | Unset):
         source (PulsightInternalCoreUsecasesBacktestTradeSource | Unset):
@@ -71,6 +78,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
     price_per_token: float | Unset = UNSET
     realized_pnl_sol: float | Unset = UNSET
     rent_sol: float | Unset = UNSET
+    rule: PulsightInternalCoreUsecasesBacktestOrderRule | Unset = UNSET
     side: PulsightInternalCoreUsecasesBacktestSide | Unset = UNSET
     sol_amount: float | Unset = UNSET
     source: PulsightInternalCoreUsecasesBacktestTradeSource | Unset = UNSET
@@ -109,6 +117,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
         realized_pnl_sol = self.realized_pnl_sol
 
         rent_sol = self.rent_sol
+
+        rule: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.rule, Unset):
+            rule = self.rule.to_dict()
 
         side: str | Unset = UNSET
         if not isinstance(self.side, Unset):
@@ -163,6 +175,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
             field_dict["realized_pnl_sol"] = realized_pnl_sol
         if rent_sol is not UNSET:
             field_dict["rent_sol"] = rent_sol
+        if rule is not UNSET:
+            field_dict["rule"] = rule
         if side is not UNSET:
             field_dict["side"] = side
         if sol_amount is not UNSET:
@@ -188,6 +202,10 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pulsight_internal_core_usecases_backtest_order_rule import (
+            PulsightInternalCoreUsecasesBacktestOrderRule,
+        )
+
         d = dict(src_dict)
         backtest_id = d.pop("backtest_id", UNSET)
 
@@ -214,6 +232,13 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
         realized_pnl_sol = d.pop("realized_pnl_sol", UNSET)
 
         rent_sol = d.pop("rent_sol", UNSET)
+
+        _rule = d.pop("rule", UNSET)
+        rule: PulsightInternalCoreUsecasesBacktestOrderRule | Unset
+        if isinstance(_rule, Unset):
+            rule = UNSET
+        else:
+            rule = PulsightInternalCoreUsecasesBacktestOrderRule.from_dict(_rule)
 
         _side = d.pop("side", UNSET)
         side: PulsightInternalCoreUsecasesBacktestSide | Unset
@@ -259,6 +284,7 @@ class PulsightInternalCoreUsecasesBacktestBacktestTrade:
             price_per_token=price_per_token,
             realized_pnl_sol=realized_pnl_sol,
             rent_sol=rent_sol,
+            rule=rule,
             side=side,
             sol_amount=sol_amount,
             source=source,

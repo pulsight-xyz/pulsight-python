@@ -21,6 +21,7 @@ def _get_kwargs(
     from_: int,
     to: int,
     fields: str | Unset = UNSET,
+    apart: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -30,6 +31,8 @@ def _get_kwargs(
     params["to"] = to
 
     params["fields"] = fields
+
+    params["apart"] = apart
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -106,6 +109,7 @@ def sync_detailed(
     from_: int,
     to: int,
     fields: str | Unset = UNSET,
+    apart: str | Unset = UNSET,
 ) -> Response[
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorMintActivitySeed
@@ -114,14 +118,16 @@ def sync_detailed(
 
      Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
     USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
-    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
-    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch`
+    (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers`
+    (packed keys). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):
         from_ (int):
         to (int):
         fields (str | Unset):
+        apart (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -136,6 +142,7 @@ def sync_detailed(
         from_=from_,
         to=to,
         fields=fields,
+        apart=apart,
     )
 
     response = client.get_httpx_client().request(
@@ -152,6 +159,7 @@ def sync(
     from_: int,
     to: int,
     fields: str | Unset = UNSET,
+    apart: str | Unset = UNSET,
 ) -> (
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorMintActivitySeed
@@ -161,14 +169,16 @@ def sync(
 
      Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
     USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
-    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
-    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch`
+    (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers`
+    (packed keys). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):
         from_ (int):
         to (int):
         fields (str | Unset):
+        apart (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -184,6 +194,7 @@ def sync(
         from_=from_,
         to=to,
         fields=fields,
+        apart=apart,
     ).parsed
 
 
@@ -194,6 +205,7 @@ async def asyncio_detailed(
     from_: int,
     to: int,
     fields: str | Unset = UNSET,
+    apart: str | Unset = UNSET,
 ) -> Response[
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorMintActivitySeed
@@ -202,14 +214,16 @@ async def asyncio_detailed(
 
      Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
     USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
-    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
-    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch`
+    (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers`
+    (packed keys). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):
         from_ (int):
         to (int):
         fields (str | Unset):
+        apart (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -224,6 +238,7 @@ async def asyncio_detailed(
         from_=from_,
         to=to,
         fields=fields,
+        apart=apart,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -238,6 +253,7 @@ async def asyncio(
     from_: int,
     to: int,
     fields: str | Unset = UNSET,
+    apart: str | Unset = UNSET,
 ) -> (
     InternalAdaptersPrimaryHttpHandlerErrorResponse
     | PulsightInternalCoreDomainAggregatorMintActivitySeed
@@ -247,14 +263,16 @@ async def asyncio(
 
      Returns the token's trades and network fees per minute over [from, to), in lamports and in micro-
     USD, with the totals before `from`. At most 25 hours. `fields` adds more: `tips`, `traders` (each
-    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range) and
-    `launch` (the launch bundle and the first trade). The response's `fields` names what it carries.
+    minute's wallets as packed keys), `trader_base` (the wallets that traded before the range), `launch`
+    (the launch bundle and the first trade), `volumes` (buys and sells apart), `buyers` and `sellers`
+    (packed keys). The response's `fields` names what it carries.
 
     Args:
         pubkey (str):
         from_ (int):
         to (int):
         fields (str | Unset):
+        apart (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -271,5 +289,6 @@ async def asyncio(
             from_=from_,
             to=to,
             fields=fields,
+            apart=apart,
         )
     ).parsed

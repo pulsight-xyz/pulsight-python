@@ -17,8 +17,8 @@ class PulsightInternalCoreUsecasesBacktestBacktestEstimate:
     """
     Attributes:
         credits_ (int | Unset): What the run should cost, in api credits: 10 per token and day, 20 below a one-minute
-            timeframe, doubled when each pool is simulated. At least 100, and never more than
-            `credits_hold`.
+            timeframe, doubled when each pool is simulated, and doubled again when the strategy uses an
+            `any_trade` block. At least 100, and never more than `credits_hold`.
         credits_hold (int | Unset): The credits taken before the run starts, for the most tokens it can have. What is
             above the
             run's price comes back once its tokens are known.
