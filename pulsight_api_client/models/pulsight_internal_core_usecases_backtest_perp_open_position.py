@@ -10,6 +10,9 @@ from typing_extensions import Self
 from ..models.pulsight_internal_core_domain_strategy_perp_side import (
     PulsightInternalCoreDomainStrategyPerpSide,
 )
+from ..models.pulsight_internal_core_domain_strategy_perp_venue import (
+    PulsightInternalCoreDomainStrategyPerpVenue,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestPerpOpenPosition")
@@ -31,6 +34,7 @@ class PulsightInternalCoreUsecasesBacktestPerpOpenPosition:
         result_usd (float | Unset):
         side (PulsightInternalCoreDomainStrategyPerpSide | Unset):
         size (float | Unset):
+        venue (PulsightInternalCoreDomainStrategyPerpVenue | Unset):
     """
 
     entry_price: float | Unset = UNSET
@@ -45,6 +49,7 @@ class PulsightInternalCoreUsecasesBacktestPerpOpenPosition:
     result_usd: float | Unset = UNSET
     side: PulsightInternalCoreDomainStrategyPerpSide | Unset = UNSET
     size: float | Unset = UNSET
+    venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -74,6 +79,10 @@ class PulsightInternalCoreUsecasesBacktestPerpOpenPosition:
 
         size = self.size
 
+        venue: str | Unset = UNSET
+        if not isinstance(self.venue, Unset):
+            venue = self.venue.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -101,6 +110,8 @@ class PulsightInternalCoreUsecasesBacktestPerpOpenPosition:
             field_dict["side"] = side
         if size is not UNSET:
             field_dict["size"] = size
+        if venue is not UNSET:
+            field_dict["venue"] = venue
 
         return field_dict
 
@@ -136,6 +147,13 @@ class PulsightInternalCoreUsecasesBacktestPerpOpenPosition:
 
         size = d.pop("size", UNSET)
 
+        _venue = d.pop("venue", UNSET)
+        venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset
+        if isinstance(_venue, Unset):
+            venue = UNSET
+        else:
+            venue = PulsightInternalCoreDomainStrategyPerpVenue(_venue)
+
         pulsight_internal_core_usecases_backtest_perp_open_position = cls(
             entry_price=entry_price,
             funding_usd=funding_usd,
@@ -149,6 +167,7 @@ class PulsightInternalCoreUsecasesBacktestPerpOpenPosition:
             result_usd=result_usd,
             side=side,
             size=size,
+            venue=venue,
         )
 
         pulsight_internal_core_usecases_backtest_perp_open_position.additional_properties = d

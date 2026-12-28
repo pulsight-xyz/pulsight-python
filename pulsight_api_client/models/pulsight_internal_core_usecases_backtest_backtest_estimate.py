@@ -16,21 +16,23 @@ T = TypeVar("T", bound="PulsightInternalCoreUsecasesBacktestBacktestEstimate")
 class PulsightInternalCoreUsecasesBacktestBacktestEstimate:
     """
     Attributes:
-        credits_ (int | Unset): What the run should cost, in api credits: 10 per token and day, 20 below a one-minute
-            timeframe, doubled when each pool is simulated, and doubled again when the strategy uses an
-            `any_trade` block. At least 100, and never more than `credits_hold`.
+        credits_ (int | Unset): What the run should cost, in api credits: 10 per token or perpetual market and day, 20
+            below
+            a one-minute timeframe, doubled when each pool is simulated, and doubled again when the
+            strategy uses an `any_trade` block. At least 100, and never more than `credits_hold`.
         credits_hold (int | Unset): The credits taken before the run starts, for the most tokens it can have. What is
             above the
             run's price comes back once its tokens are known.
-        estimated_ticks (int | Unset): The size of the run in ticks: the candles in the window, times its tokens, times
-            their pools
-            when each is simulated.
+        estimated_ticks (int | Unset): The size of the run in ticks: the candles in the window, times its tokens or
+            perpetual
+            markets, times the pools of a token when each is simulated.
         max_tick_budget (int | Unset): The largest run accepted, in ticks, whatever its price.
         max_window_secs (int | Unset): The longest window the timeframe allows, in seconds. 0 means unlimited.
         mints_count (int | Unset): How many tokens the run would have: the ones you listed, or those the strategy's own
-            selection finds over the window.
-        warnings (list[str] | Unset): What to know about the tokens found, such as a selection that stopped at its
-            limit.
+            selection finds over the window. On perpetual markets, how many markets: the ones it picks,
+            or those its traders trade over the window.
+        warnings (list[str] | Unset): What to know about the tokens or markets found, such as a selection that stopped
+            at its limit.
         within_budget (bool | Unset): True when `estimated_ticks` is within `max_tick_budget`.
         within_window (bool | Unset): True when the window is within `max_window_secs`.
     """

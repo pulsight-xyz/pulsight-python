@@ -36,7 +36,8 @@ class PulsightInternalCoreUsecasesBacktestRunOverview:
         error (str | Unset): Why the run failed. Absent when it did not.
         finished_at (str | Unset):
         id (str | Unset):
-        markets (list[str] | Unset): The perpetual markets it played. Absent on tokens.
+        markets (list[str] | Unset): The perpetual markets it played, each named once whatever its exchanges. Absent on
+            tokens.
         mint (str | Unset): The token of a run on a single one.
         progress_pct (int | Unset):
         result (PulsightInternalCoreUsecasesBacktestRunResult | Unset):

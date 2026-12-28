@@ -10,6 +10,9 @@ from typing_extensions import Self
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.pulsight_internal_core_domain_strategy_perp_venue_market import (
+        PulsightInternalCoreDomainStrategyPerpVenueMarket,
+    )
     from ..models.pulsight_internal_core_usecases_backtest_perp_open_position import (
         PulsightInternalCoreUsecasesBacktestPerpOpenPosition,
     )
@@ -32,6 +35,8 @@ class PulsightInternalCoreUsecasesBacktestPerpSummary:
         funding_usd (float | Unset): The funding received. Negative when it was paid.
         liquidated (int | Unset):
         lost (int | Unset):
+        markets (list[PulsightInternalCoreDomainStrategyPerpVenueMarket] | Unset): The markets it traded: the ones you
+            picked, or the ones your traders traded in the period.
         max_drawdown_pct (float | Unset):
         max_drawdown_usd (float | Unset): The largest fall from a high, in dollars and in percent.
         open_ (list[PulsightInternalCoreUsecasesBacktestPerpOpenPosition] | Unset): The positions still open at the end.
@@ -55,6 +60,7 @@ class PulsightInternalCoreUsecasesBacktestPerpSummary:
     funding_usd: float | Unset = UNSET
     liquidated: int | Unset = UNSET
     lost: int | Unset = UNSET
+    markets: list[PulsightInternalCoreDomainStrategyPerpVenueMarket] | Unset = UNSET
     max_drawdown_pct: float | Unset = UNSET
     max_drawdown_usd: float | Unset = UNSET
     open_: list[PulsightInternalCoreUsecasesBacktestPerpOpenPosition] | Unset = UNSET
@@ -90,6 +96,13 @@ class PulsightInternalCoreUsecasesBacktestPerpSummary:
         liquidated = self.liquidated
 
         lost = self.lost
+
+        markets: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.markets, Unset):
+            markets = []
+            for markets_item_data in self.markets:
+                markets_item = markets_item_data.to_dict()
+                markets.append(markets_item)
 
         max_drawdown_pct = self.max_drawdown_pct
 
@@ -141,6 +154,8 @@ class PulsightInternalCoreUsecasesBacktestPerpSummary:
             field_dict["liquidated"] = liquidated
         if lost is not UNSET:
             field_dict["lost"] = lost
+        if markets is not UNSET:
+            field_dict["markets"] = markets
         if max_drawdown_pct is not UNSET:
             field_dict["max_drawdown_pct"] = max_drawdown_pct
         if max_drawdown_usd is not UNSET:
@@ -168,6 +183,9 @@ class PulsightInternalCoreUsecasesBacktestPerpSummary:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.pulsight_internal_core_domain_strategy_perp_venue_market import (
+            PulsightInternalCoreDomainStrategyPerpVenueMarket,
+        )
         from ..models.pulsight_internal_core_usecases_backtest_perp_open_position import (
             PulsightInternalCoreUsecasesBacktestPerpOpenPosition,
         )
@@ -195,6 +213,19 @@ class PulsightInternalCoreUsecasesBacktestPerpSummary:
         liquidated = d.pop("liquidated", UNSET)
 
         lost = d.pop("lost", UNSET)
+
+        _markets = d.pop("markets", UNSET)
+        markets: list[PulsightInternalCoreDomainStrategyPerpVenueMarket] | Unset = UNSET
+        if _markets is not UNSET:
+            markets = []
+            for markets_item_data in _markets:
+                markets_item = (
+                    PulsightInternalCoreDomainStrategyPerpVenueMarket.from_dict(
+                        markets_item_data
+                    )
+                )
+
+                markets.append(markets_item)
 
         max_drawdown_pct = d.pop("max_drawdown_pct", UNSET)
 
@@ -240,6 +271,7 @@ class PulsightInternalCoreUsecasesBacktestPerpSummary:
             funding_usd=funding_usd,
             liquidated=liquidated,
             lost=lost,
+            markets=markets,
             max_drawdown_pct=max_drawdown_pct,
             max_drawdown_usd=max_drawdown_usd,
             open_=open_,

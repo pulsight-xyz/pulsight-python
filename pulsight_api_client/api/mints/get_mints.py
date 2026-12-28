@@ -19,6 +19,7 @@ def _get_kwargs(
     *,
     window: str,
     search: str | Unset = UNSET,
+    mint: list[str] | Unset = UNSET,
     sort: str | Unset = UNSET,
     dex: list[str] | Unset = UNSET,
     hours: GetMintsHours | Unset = UNSET,
@@ -47,6 +48,12 @@ def _get_kwargs(
     params["window"] = window
 
     params["search"] = search
+
+    json_mint: list[str] | Unset = UNSET
+    if not isinstance(mint, Unset):
+        json_mint = mint
+
+    params["mint"] = json_mint
 
     params["sort"] = sort
 
@@ -188,6 +195,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     window: str,
     search: str | Unset = UNSET,
+    mint: list[str] | Unset = UNSET,
     sort: str | Unset = UNSET,
     dex: list[str] | Unset = UNSET,
     hours: GetMintsHours | Unset = UNSET,
@@ -222,6 +230,7 @@ def sync_detailed(
     Args:
         window (str):
         search (str | Unset):
+        mint (list[str] | Unset):
         sort (str | Unset):
         dex (list[str] | Unset):
         hours (GetMintsHours | Unset):
@@ -255,6 +264,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         window=window,
         search=search,
+        mint=mint,
         sort=sort,
         dex=dex,
         hours=hours,
@@ -290,6 +300,7 @@ def sync(
     client: AuthenticatedClient,
     window: str,
     search: str | Unset = UNSET,
+    mint: list[str] | Unset = UNSET,
     sort: str | Unset = UNSET,
     dex: list[str] | Unset = UNSET,
     hours: GetMintsHours | Unset = UNSET,
@@ -325,6 +336,7 @@ def sync(
     Args:
         window (str):
         search (str | Unset):
+        mint (list[str] | Unset):
         sort (str | Unset):
         dex (list[str] | Unset):
         hours (GetMintsHours | Unset):
@@ -359,6 +371,7 @@ def sync(
         client=client,
         window=window,
         search=search,
+        mint=mint,
         sort=sort,
         dex=dex,
         hours=hours,
@@ -388,6 +401,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     window: str,
     search: str | Unset = UNSET,
+    mint: list[str] | Unset = UNSET,
     sort: str | Unset = UNSET,
     dex: list[str] | Unset = UNSET,
     hours: GetMintsHours | Unset = UNSET,
@@ -422,6 +436,7 @@ async def asyncio_detailed(
     Args:
         window (str):
         search (str | Unset):
+        mint (list[str] | Unset):
         sort (str | Unset):
         dex (list[str] | Unset):
         hours (GetMintsHours | Unset):
@@ -455,6 +470,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         window=window,
         search=search,
+        mint=mint,
         sort=sort,
         dex=dex,
         hours=hours,
@@ -488,6 +504,7 @@ async def asyncio(
     client: AuthenticatedClient,
     window: str,
     search: str | Unset = UNSET,
+    mint: list[str] | Unset = UNSET,
     sort: str | Unset = UNSET,
     dex: list[str] | Unset = UNSET,
     hours: GetMintsHours | Unset = UNSET,
@@ -523,6 +540,7 @@ async def asyncio(
     Args:
         window (str):
         search (str | Unset):
+        mint (list[str] | Unset):
         sort (str | Unset):
         dex (list[str] | Unset):
         hours (GetMintsHours | Unset):
@@ -558,6 +576,7 @@ async def asyncio(
             client=client,
             window=window,
             search=search,
+            mint=mint,
             sort=sort,
             dex=dex,
             hours=hours,

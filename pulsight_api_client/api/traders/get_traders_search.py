@@ -112,7 +112,8 @@ def sync_detailed(
 ]:
     """Search Traders
 
-     Finds traders by wallet address, whole or by its first characters.
+     Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's
+    name.
 
     Args:
         q (str | Unset):
@@ -153,7 +154,8 @@ def sync(
 ):
     """Search Traders
 
-     Finds traders by wallet address, whole or by its first characters.
+     Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's
+    name.
 
     Args:
         q (str | Unset):
@@ -188,7 +190,8 @@ async def asyncio_detailed(
 ]:
     """Search Traders
 
-     Finds traders by wallet address, whole or by its first characters.
+     Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's
+    name.
 
     Args:
         q (str | Unset):
@@ -227,7 +230,8 @@ async def asyncio(
 ):
     """Search Traders
 
-     Finds traders by wallet address, whole or by its first characters.
+     Finds traders by wallet address, whole or by its first characters, or by a part of a known wallet's
+    name.
 
     Args:
         q (str | Unset):

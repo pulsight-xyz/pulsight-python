@@ -33,6 +33,7 @@ def _get_kwargs(
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
     search: str | Unset = UNSET,
+    trader: list[str] | Unset = UNSET,
     market: str | Unset = UNSET,
     side: GetPerpsTradersSide | Unset = UNSET,
     tag: list[GetPerpsTradersTagItem] | Unset = UNSET,
@@ -116,6 +117,12 @@ def _get_kwargs(
     params["scope"] = json_scope
 
     params["search"] = search
+
+    json_trader: list[str] | Unset = UNSET
+    if not isinstance(trader, Unset):
+        json_trader = trader
+
+    params["trader"] = json_trader
 
     params["market"] = market
 
@@ -301,6 +308,7 @@ def sync_detailed(
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
     search: str | Unset = UNSET,
+    trader: list[str] | Unset = UNSET,
     market: str | Unset = UNSET,
     side: GetPerpsTradersSide | Unset = UNSET,
     tag: list[GetPerpsTradersTagItem] | Unset = UNSET,
@@ -364,6 +372,7 @@ def sync_detailed(
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
         search (str | Unset):
+        trader (list[str] | Unset):
         market (str | Unset):
         side (GetPerpsTradersSide | Unset):
         tag (list[GetPerpsTradersTagItem] | Unset):
@@ -425,6 +434,7 @@ def sync_detailed(
         unit=unit,
         scope=scope,
         search=search,
+        trader=trader,
         market=market,
         side=side,
         tag=tag,
@@ -488,6 +498,7 @@ def sync(
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
     search: str | Unset = UNSET,
+    trader: list[str] | Unset = UNSET,
     market: str | Unset = UNSET,
     side: GetPerpsTradersSide | Unset = UNSET,
     tag: list[GetPerpsTradersTagItem] | Unset = UNSET,
@@ -552,6 +563,7 @@ def sync(
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
         search (str | Unset):
+        trader (list[str] | Unset):
         market (str | Unset):
         side (GetPerpsTradersSide | Unset):
         tag (list[GetPerpsTradersTagItem] | Unset):
@@ -614,6 +626,7 @@ def sync(
         unit=unit,
         scope=scope,
         search=search,
+        trader=trader,
         market=market,
         side=side,
         tag=tag,
@@ -671,6 +684,7 @@ async def asyncio_detailed(
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
     search: str | Unset = UNSET,
+    trader: list[str] | Unset = UNSET,
     market: str | Unset = UNSET,
     side: GetPerpsTradersSide | Unset = UNSET,
     tag: list[GetPerpsTradersTagItem] | Unset = UNSET,
@@ -734,6 +748,7 @@ async def asyncio_detailed(
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
         search (str | Unset):
+        trader (list[str] | Unset):
         market (str | Unset):
         side (GetPerpsTradersSide | Unset):
         tag (list[GetPerpsTradersTagItem] | Unset):
@@ -795,6 +810,7 @@ async def asyncio_detailed(
         unit=unit,
         scope=scope,
         search=search,
+        trader=trader,
         market=market,
         side=side,
         tag=tag,
@@ -856,6 +872,7 @@ async def asyncio(
     unit: GetPerpsTradersUnit | Unset = GetPerpsTradersUnit.USD,
     scope: GetPerpsTradersScope | Unset = UNSET,
     search: str | Unset = UNSET,
+    trader: list[str] | Unset = UNSET,
     market: str | Unset = UNSET,
     side: GetPerpsTradersSide | Unset = UNSET,
     tag: list[GetPerpsTradersTagItem] | Unset = UNSET,
@@ -920,6 +937,7 @@ async def asyncio(
         unit (GetPerpsTradersUnit | Unset):  Default: GetPerpsTradersUnit.USD.
         scope (GetPerpsTradersScope | Unset):
         search (str | Unset):
+        trader (list[str] | Unset):
         market (str | Unset):
         side (GetPerpsTradersSide | Unset):
         tag (list[GetPerpsTradersTagItem] | Unset):
@@ -983,6 +1001,7 @@ async def asyncio(
             unit=unit,
             scope=scope,
             search=search,
+            trader=trader,
             market=market,
             side=side,
             tag=tag,

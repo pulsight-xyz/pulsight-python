@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from ..models.pulsight_internal_core_domain_perps_money import (
         PulsightInternalCoreDomainPerpsMoney,
     )
+    from ..models.pulsight_internal_core_domain_perps_rates import (
+        PulsightInternalCoreDomainPerpsRates,
+    )
     from ..models.pulsight_internal_core_domain_perps_side_share import (
         PulsightInternalCoreDomainPerpsSideShare,
     )
@@ -45,6 +48,10 @@ class PulsightInternalCoreDomainPerpsMarket:
         name (str | Unset):
         open_interest_usd (int | None | Unset):
         price_venue (PulsightInternalCoreDomainPerpsVenue | Unset):
+        rates (None | PulsightInternalCoreDomainPerpsRates | Unset): The rates of the last hour on the venue that lists
+            the market. Null when several
+            venues are added up.
+        reopens_at (None | str | Unset): When the market takes orders again. Null while a venue takes them.
         side (PulsightInternalCoreDomainPerpsSideShare | Unset):
         symbol (str | Unset):
         traders_24h (int | Unset):
@@ -65,6 +72,8 @@ class PulsightInternalCoreDomainPerpsMarket:
     name: str | Unset = UNSET
     open_interest_usd: int | None | Unset = UNSET
     price_venue: PulsightInternalCoreDomainPerpsVenue | Unset = UNSET
+    rates: None | PulsightInternalCoreDomainPerpsRates | Unset = UNSET
+    reopens_at: None | str | Unset = UNSET
     side: PulsightInternalCoreDomainPerpsSideShare | Unset = UNSET
     symbol: str | Unset = UNSET
     traders_24h: int | Unset = UNSET
@@ -74,6 +83,10 @@ class PulsightInternalCoreDomainPerpsMarket:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.pulsight_internal_core_domain_perps_rates import (
+            PulsightInternalCoreDomainPerpsRates,
+        )
+
         change_24h: float | None | Unset
         if isinstance(self.change_24h, Unset):
             change_24h = UNSET
@@ -123,6 +136,20 @@ class PulsightInternalCoreDomainPerpsMarket:
         price_venue: str | Unset = UNSET
         if not isinstance(self.price_venue, Unset):
             price_venue = self.price_venue.value
+
+        rates: dict[str, Any] | None | Unset
+        if isinstance(self.rates, Unset):
+            rates = UNSET
+        elif isinstance(self.rates, PulsightInternalCoreDomainPerpsRates):
+            rates = self.rates.to_dict()
+        else:
+            rates = self.rates
+
+        reopens_at: None | str | Unset
+        if isinstance(self.reopens_at, Unset):
+            reopens_at = UNSET
+        else:
+            reopens_at = self.reopens_at
 
         side: dict[str, Any] | Unset = UNSET
         if not isinstance(self.side, Unset):
@@ -174,6 +201,10 @@ class PulsightInternalCoreDomainPerpsMarket:
             field_dict["open_interest_usd"] = open_interest_usd
         if price_venue is not UNSET:
             field_dict["price_venue"] = price_venue
+        if rates is not UNSET:
+            field_dict["rates"] = rates
+        if reopens_at is not UNSET:
+            field_dict["reopens_at"] = reopens_at
         if side is not UNSET:
             field_dict["side"] = side
         if symbol is not UNSET:
@@ -193,6 +224,9 @@ class PulsightInternalCoreDomainPerpsMarket:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pulsight_internal_core_domain_perps_money import (
             PulsightInternalCoreDomainPerpsMoney,
+        )
+        from ..models.pulsight_internal_core_domain_perps_rates import (
+            PulsightInternalCoreDomainPerpsRates,
         )
         from ..models.pulsight_internal_core_domain_perps_side_share import (
             PulsightInternalCoreDomainPerpsSideShare,
@@ -274,6 +308,34 @@ class PulsightInternalCoreDomainPerpsMarket:
         else:
             price_venue = PulsightInternalCoreDomainPerpsVenue(_price_venue)
 
+        def _parse_rates(
+            data: object,
+        ) -> None | PulsightInternalCoreDomainPerpsRates | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rates_type_1 = PulsightInternalCoreDomainPerpsRates.from_dict(data)
+
+                return rates_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PulsightInternalCoreDomainPerpsRates | Unset, data)
+
+        rates = _parse_rates(d.pop("rates", UNSET))
+
+        def _parse_reopens_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reopens_at = _parse_reopens_at(d.pop("reopens_at", UNSET))
+
         _side = d.pop("side", UNSET)
         side: PulsightInternalCoreDomainPerpsSideShare | Unset
         if isinstance(_side, Unset):
@@ -316,6 +378,8 @@ class PulsightInternalCoreDomainPerpsMarket:
             name=name,
             open_interest_usd=open_interest_usd,
             price_venue=price_venue,
+            rates=rates,
+            reopens_at=reopens_at,
             side=side,
             symbol=symbol,
             traders_24h=traders_24h,

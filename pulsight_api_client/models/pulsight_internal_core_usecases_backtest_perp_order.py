@@ -10,6 +10,9 @@ from typing_extensions import Self
 from ..models.pulsight_internal_core_domain_strategy_perp_side import (
     PulsightInternalCoreDomainStrategyPerpSide,
 )
+from ..models.pulsight_internal_core_domain_strategy_perp_venue import (
+    PulsightInternalCoreDomainStrategyPerpVenue,
+)
 from ..models.pulsight_internal_core_usecases_backtest_perp_act import (
     PulsightInternalCoreUsecasesBacktestPerpAct,
 )
@@ -51,6 +54,7 @@ class PulsightInternalCoreUsecasesBacktestPerpOrder:
         trader (str | Unset): The trader it follows, and the transaction it follows.
         ts (int | Unset): When it was filled, in epoch seconds.
         usd (float | Unset): The size of the order in dollars.
+        venue (PulsightInternalCoreDomainStrategyPerpVenue | Unset):
     """
 
     act: PulsightInternalCoreUsecasesBacktestPerpAct | Unset = UNSET
@@ -73,6 +77,7 @@ class PulsightInternalCoreUsecasesBacktestPerpOrder:
     trader: str | Unset = UNSET
     ts: int | Unset = UNSET
     usd: float | Unset = UNSET
+    venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -124,6 +129,10 @@ class PulsightInternalCoreUsecasesBacktestPerpOrder:
 
         usd = self.usd
 
+        venue: str | Unset = UNSET
+        if not isinstance(self.venue, Unset):
+            venue = self.venue.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -167,6 +176,8 @@ class PulsightInternalCoreUsecasesBacktestPerpOrder:
             field_dict["ts"] = ts
         if usd is not UNSET:
             field_dict["usd"] = usd
+        if venue is not UNSET:
+            field_dict["venue"] = venue
 
         return field_dict
 
@@ -240,6 +251,13 @@ class PulsightInternalCoreUsecasesBacktestPerpOrder:
 
         usd = d.pop("usd", UNSET)
 
+        _venue = d.pop("venue", UNSET)
+        venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset
+        if isinstance(_venue, Unset):
+            venue = UNSET
+        else:
+            venue = PulsightInternalCoreDomainStrategyPerpVenue(_venue)
+
         pulsight_internal_core_usecases_backtest_perp_order = cls(
             act=act,
             fee_usd=fee_usd,
@@ -261,6 +279,7 @@ class PulsightInternalCoreUsecasesBacktestPerpOrder:
             trader=trader,
             ts=ts,
             usd=usd,
+            venue=venue,
         )
 
         pulsight_internal_core_usecases_backtest_perp_order.additional_properties = d

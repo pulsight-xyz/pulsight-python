@@ -7,6 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.pulsight_internal_core_domain_strategy_perp_venue import (
+    PulsightInternalCoreDomainStrategyPerpVenue,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -26,12 +29,14 @@ class PulsightInternalCoreUsecasesBacktestPerpAlert:
         rule (PulsightInternalCoreUsecasesBacktestOrderRule | Unset):
         text (str | Unset):
         ts (int | Unset):
+        venue (PulsightInternalCoreDomainStrategyPerpVenue | Unset):
     """
 
     market: str | Unset = UNSET
     rule: PulsightInternalCoreUsecasesBacktestOrderRule | Unset = UNSET
     text: str | Unset = UNSET
     ts: int | Unset = UNSET
+    venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,6 +50,10 @@ class PulsightInternalCoreUsecasesBacktestPerpAlert:
 
         ts = self.ts
 
+        venue: str | Unset = UNSET
+        if not isinstance(self.venue, Unset):
+            venue = self.venue.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -56,6 +65,8 @@ class PulsightInternalCoreUsecasesBacktestPerpAlert:
             field_dict["text"] = text
         if ts is not UNSET:
             field_dict["ts"] = ts
+        if venue is not UNSET:
+            field_dict["venue"] = venue
 
         return field_dict
 
@@ -79,11 +90,19 @@ class PulsightInternalCoreUsecasesBacktestPerpAlert:
 
         ts = d.pop("ts", UNSET)
 
+        _venue = d.pop("venue", UNSET)
+        venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset
+        if isinstance(_venue, Unset):
+            venue = UNSET
+        else:
+            venue = PulsightInternalCoreDomainStrategyPerpVenue(_venue)
+
         pulsight_internal_core_usecases_backtest_perp_alert = cls(
             market=market,
             rule=rule,
             text=text,
             ts=ts,
+            venue=venue,
         )
 
         pulsight_internal_core_usecases_backtest_perp_alert.additional_properties = d

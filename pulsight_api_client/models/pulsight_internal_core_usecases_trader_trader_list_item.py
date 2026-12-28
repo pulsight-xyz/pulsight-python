@@ -135,6 +135,14 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         landed_txs_7d (int | Unset):
         landed_txs_all (int | Unset):
         last_active_timestamp (int | Unset):
+        losing_sells_1d (int | Unset): The sells of the last day that lost money in SOL.
+        losing_sells_1d_usd (int | Unset):
+        losing_sells_30d (int | Unset): The sells of the last 30 days that lost money in SOL.
+        losing_sells_30d_usd (int | Unset):
+        losing_sells_7d (int | Unset): The sells of the last 7 days that lost money in SOL.
+        losing_sells_7d_usd (int | Unset):
+        losing_sells_all (int | Unset): Every sell that lost money in SOL.
+        losing_sells_all_usd (int | Unset):
         median_buy_count_per_token (float | Unset):
         median_buy_impact_pct_30d (float | Unset): The median price move of the wallet's buys over the last 30 days, in
             percent.
@@ -275,6 +283,17 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         tx_fees_7d_usd (float | Unset):
         updated_at (str | Unset):
         wallet_address (str | Unset):
+        winning_sells_1d (int | Unset): The sells of the last day that made a profit in SOL. The `_usd` fields count
+            them in USD.
+        winning_sells_1d_usd (int | Unset):
+        winning_sells_30d (int | Unset): The sells of the last 30 days that made a profit in SOL. The `_usd` fields
+            count them in USD.
+        winning_sells_30d_usd (int | Unset):
+        winning_sells_7d (int | Unset): The sells of the last 7 days that made a profit in SOL. The `_usd` fields count
+            them in USD.
+        winning_sells_7d_usd (int | Unset):
+        winning_sells_all (int | Unset): Every sell that made a profit in SOL. The `_usd` fields count them in USD.
+        winning_sells_all_usd (int | Unset):
         winrate_1d (float | Unset):
         winrate_1d_usd (float | Unset):
         winrate_30d (float | Unset):
@@ -386,6 +405,14 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
     landed_txs_7d: int | Unset = UNSET
     landed_txs_all: int | Unset = UNSET
     last_active_timestamp: int | Unset = UNSET
+    losing_sells_1d: int | Unset = UNSET
+    losing_sells_1d_usd: int | Unset = UNSET
+    losing_sells_30d: int | Unset = UNSET
+    losing_sells_30d_usd: int | Unset = UNSET
+    losing_sells_7d: int | Unset = UNSET
+    losing_sells_7d_usd: int | Unset = UNSET
+    losing_sells_all: int | Unset = UNSET
+    losing_sells_all_usd: int | Unset = UNSET
     median_buy_count_per_token: float | Unset = UNSET
     median_buy_impact_pct_30d: float | Unset = UNSET
     median_buy_impact_pct_7d: float | Unset = UNSET
@@ -504,6 +531,14 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
     tx_fees_7d_usd: float | Unset = UNSET
     updated_at: str | Unset = UNSET
     wallet_address: str | Unset = UNSET
+    winning_sells_1d: int | Unset = UNSET
+    winning_sells_1d_usd: int | Unset = UNSET
+    winning_sells_30d: int | Unset = UNSET
+    winning_sells_30d_usd: int | Unset = UNSET
+    winning_sells_7d: int | Unset = UNSET
+    winning_sells_7d_usd: int | Unset = UNSET
+    winning_sells_all: int | Unset = UNSET
+    winning_sells_all_usd: int | Unset = UNSET
     winrate_1d: float | Unset = UNSET
     winrate_1d_usd: float | Unset = UNSET
     winrate_30d: float | Unset = UNSET
@@ -710,6 +745,22 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
         landed_txs_all = self.landed_txs_all
 
         last_active_timestamp = self.last_active_timestamp
+
+        losing_sells_1d = self.losing_sells_1d
+
+        losing_sells_1d_usd = self.losing_sells_1d_usd
+
+        losing_sells_30d = self.losing_sells_30d
+
+        losing_sells_30d_usd = self.losing_sells_30d_usd
+
+        losing_sells_7d = self.losing_sells_7d
+
+        losing_sells_7d_usd = self.losing_sells_7d_usd
+
+        losing_sells_all = self.losing_sells_all
+
+        losing_sells_all_usd = self.losing_sells_all_usd
 
         median_buy_count_per_token = self.median_buy_count_per_token
 
@@ -965,6 +1016,22 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
 
         wallet_address = self.wallet_address
 
+        winning_sells_1d = self.winning_sells_1d
+
+        winning_sells_1d_usd = self.winning_sells_1d_usd
+
+        winning_sells_30d = self.winning_sells_30d
+
+        winning_sells_30d_usd = self.winning_sells_30d_usd
+
+        winning_sells_7d = self.winning_sells_7d
+
+        winning_sells_7d_usd = self.winning_sells_7d_usd
+
+        winning_sells_all = self.winning_sells_all
+
+        winning_sells_all_usd = self.winning_sells_all_usd
+
         winrate_1d = self.winrate_1d
 
         winrate_1d_usd = self.winrate_1d_usd
@@ -1170,6 +1237,22 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
             field_dict["landed_txs_all"] = landed_txs_all
         if last_active_timestamp is not UNSET:
             field_dict["last_active_timestamp"] = last_active_timestamp
+        if losing_sells_1d is not UNSET:
+            field_dict["losing_sells_1d"] = losing_sells_1d
+        if losing_sells_1d_usd is not UNSET:
+            field_dict["losing_sells_1d_usd"] = losing_sells_1d_usd
+        if losing_sells_30d is not UNSET:
+            field_dict["losing_sells_30d"] = losing_sells_30d
+        if losing_sells_30d_usd is not UNSET:
+            field_dict["losing_sells_30d_usd"] = losing_sells_30d_usd
+        if losing_sells_7d is not UNSET:
+            field_dict["losing_sells_7d"] = losing_sells_7d
+        if losing_sells_7d_usd is not UNSET:
+            field_dict["losing_sells_7d_usd"] = losing_sells_7d_usd
+        if losing_sells_all is not UNSET:
+            field_dict["losing_sells_all"] = losing_sells_all
+        if losing_sells_all_usd is not UNSET:
+            field_dict["losing_sells_all_usd"] = losing_sells_all_usd
         if median_buy_count_per_token is not UNSET:
             field_dict["median_buy_count_per_token"] = median_buy_count_per_token
         if median_buy_impact_pct_30d is not UNSET:
@@ -1402,6 +1485,22 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
             field_dict["updated_at"] = updated_at
         if wallet_address is not UNSET:
             field_dict["wallet_address"] = wallet_address
+        if winning_sells_1d is not UNSET:
+            field_dict["winning_sells_1d"] = winning_sells_1d
+        if winning_sells_1d_usd is not UNSET:
+            field_dict["winning_sells_1d_usd"] = winning_sells_1d_usd
+        if winning_sells_30d is not UNSET:
+            field_dict["winning_sells_30d"] = winning_sells_30d
+        if winning_sells_30d_usd is not UNSET:
+            field_dict["winning_sells_30d_usd"] = winning_sells_30d_usd
+        if winning_sells_7d is not UNSET:
+            field_dict["winning_sells_7d"] = winning_sells_7d
+        if winning_sells_7d_usd is not UNSET:
+            field_dict["winning_sells_7d_usd"] = winning_sells_7d_usd
+        if winning_sells_all is not UNSET:
+            field_dict["winning_sells_all"] = winning_sells_all
+        if winning_sells_all_usd is not UNSET:
+            field_dict["winning_sells_all_usd"] = winning_sells_all_usd
         if winrate_1d is not UNSET:
             field_dict["winrate_1d"] = winrate_1d
         if winrate_1d_usd is not UNSET:
@@ -1673,6 +1772,22 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
 
         last_active_timestamp = d.pop("last_active_timestamp", UNSET)
 
+        losing_sells_1d = d.pop("losing_sells_1d", UNSET)
+
+        losing_sells_1d_usd = d.pop("losing_sells_1d_usd", UNSET)
+
+        losing_sells_30d = d.pop("losing_sells_30d", UNSET)
+
+        losing_sells_30d_usd = d.pop("losing_sells_30d_usd", UNSET)
+
+        losing_sells_7d = d.pop("losing_sells_7d", UNSET)
+
+        losing_sells_7d_usd = d.pop("losing_sells_7d_usd", UNSET)
+
+        losing_sells_all = d.pop("losing_sells_all", UNSET)
+
+        losing_sells_all_usd = d.pop("losing_sells_all_usd", UNSET)
+
         median_buy_count_per_token = d.pop("median_buy_count_per_token", UNSET)
 
         median_buy_impact_pct_30d = d.pop("median_buy_impact_pct_30d", UNSET)
@@ -1932,6 +2047,22 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
 
         wallet_address = d.pop("wallet_address", UNSET)
 
+        winning_sells_1d = d.pop("winning_sells_1d", UNSET)
+
+        winning_sells_1d_usd = d.pop("winning_sells_1d_usd", UNSET)
+
+        winning_sells_30d = d.pop("winning_sells_30d", UNSET)
+
+        winning_sells_30d_usd = d.pop("winning_sells_30d_usd", UNSET)
+
+        winning_sells_7d = d.pop("winning_sells_7d", UNSET)
+
+        winning_sells_7d_usd = d.pop("winning_sells_7d_usd", UNSET)
+
+        winning_sells_all = d.pop("winning_sells_all", UNSET)
+
+        winning_sells_all_usd = d.pop("winning_sells_all_usd", UNSET)
+
         winrate_1d = d.pop("winrate_1d", UNSET)
 
         winrate_1d_usd = d.pop("winrate_1d_usd", UNSET)
@@ -2042,6 +2173,14 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
             landed_txs_7d=landed_txs_7d,
             landed_txs_all=landed_txs_all,
             last_active_timestamp=last_active_timestamp,
+            losing_sells_1d=losing_sells_1d,
+            losing_sells_1d_usd=losing_sells_1d_usd,
+            losing_sells_30d=losing_sells_30d,
+            losing_sells_30d_usd=losing_sells_30d_usd,
+            losing_sells_7d=losing_sells_7d,
+            losing_sells_7d_usd=losing_sells_7d_usd,
+            losing_sells_all=losing_sells_all,
+            losing_sells_all_usd=losing_sells_all_usd,
             median_buy_count_per_token=median_buy_count_per_token,
             median_buy_impact_pct_30d=median_buy_impact_pct_30d,
             median_buy_impact_pct_7d=median_buy_impact_pct_7d,
@@ -2156,6 +2295,14 @@ class PulsightInternalCoreUsecasesTraderTraderListItem:
             tx_fees_7d_usd=tx_fees_7d_usd,
             updated_at=updated_at,
             wallet_address=wallet_address,
+            winning_sells_1d=winning_sells_1d,
+            winning_sells_1d_usd=winning_sells_1d_usd,
+            winning_sells_30d=winning_sells_30d,
+            winning_sells_30d_usd=winning_sells_30d_usd,
+            winning_sells_7d=winning_sells_7d,
+            winning_sells_7d_usd=winning_sells_7d_usd,
+            winning_sells_all=winning_sells_all,
+            winning_sells_all_usd=winning_sells_all_usd,
             winrate_1d=winrate_1d,
             winrate_1d_usd=winrate_1d_usd,
             winrate_30d=winrate_30d,

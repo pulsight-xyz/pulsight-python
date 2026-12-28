@@ -10,6 +10,9 @@ from typing_extensions import Self
 from ..models.pulsight_internal_core_domain_strategy_perp_side import (
     PulsightInternalCoreDomainStrategyPerpSide,
 )
+from ..models.pulsight_internal_core_domain_strategy_perp_venue import (
+    PulsightInternalCoreDomainStrategyPerpVenue,
+)
 from ..models.pulsight_internal_core_usecases_backtest_perp_decline_reason import (
     PulsightInternalCoreUsecasesBacktestPerpDeclineReason,
 )
@@ -38,6 +41,7 @@ class PulsightInternalCoreUsecasesBacktestPerpDecline:
         signature (str | Unset):
         trader (str | Unset):
         ts (int | Unset):
+        venue (PulsightInternalCoreDomainStrategyPerpVenue | Unset):
     """
 
     detail: str | Unset = UNSET
@@ -50,6 +54,7 @@ class PulsightInternalCoreUsecasesBacktestPerpDecline:
     signature: str | Unset = UNSET
     trader: str | Unset = UNSET
     ts: int | Unset = UNSET
+    venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -79,6 +84,10 @@ class PulsightInternalCoreUsecasesBacktestPerpDecline:
 
         ts = self.ts
 
+        venue: str | Unset = UNSET
+        if not isinstance(self.venue, Unset):
+            venue = self.venue.value
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -102,6 +111,8 @@ class PulsightInternalCoreUsecasesBacktestPerpDecline:
             field_dict["trader"] = trader
         if ts is not UNSET:
             field_dict["ts"] = ts
+        if venue is not UNSET:
+            field_dict["venue"] = venue
 
         return field_dict
 
@@ -147,6 +158,13 @@ class PulsightInternalCoreUsecasesBacktestPerpDecline:
 
         ts = d.pop("ts", UNSET)
 
+        _venue = d.pop("venue", UNSET)
+        venue: PulsightInternalCoreDomainStrategyPerpVenue | Unset
+        if isinstance(_venue, Unset):
+            venue = UNSET
+        else:
+            venue = PulsightInternalCoreDomainStrategyPerpVenue(_venue)
+
         pulsight_internal_core_usecases_backtest_perp_decline = cls(
             detail=detail,
             idx=idx,
@@ -158,6 +176,7 @@ class PulsightInternalCoreUsecasesBacktestPerpDecline:
             signature=signature,
             trader=trader,
             ts=ts,
+            venue=venue,
         )
 
         pulsight_internal_core_usecases_backtest_perp_decline.additional_properties = d

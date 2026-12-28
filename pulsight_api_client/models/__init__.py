@@ -86,6 +86,7 @@ from .get_perps_markets_venue import GetPerpsMarketsVenue
 from .get_perps_overview_period import GetPerpsOverviewPeriod
 from .get_perps_positioning_period import GetPerpsPositioningPeriod
 from .get_perps_positioning_venue import GetPerpsPositioningVenue
+from .get_perps_traded_markets_period import GetPerpsTradedMarketsPeriod
 from .get_perps_traders_by_wallet_closed_side import GetPerpsTradersByWalletClosedSide
 from .get_perps_traders_by_wallet_closed_venue import GetPerpsTradersByWalletClosedVenue
 from .get_perps_traders_by_wallet_fills_side import GetPerpsTradersByWalletFillsSide
@@ -173,6 +174,9 @@ from .internal_adapters_primary_http_handler_service_loyalty_row import (
 )
 from .internal_adapters_primary_http_handler_simulation_assumptions_response import (
     InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse,
+)
+from .internal_adapters_primary_http_handler_simulation_assumptions_response_perp_simulation_assumptions_by_venue import (
+    InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponsePerpSimulationAssumptionsByVenue,
 )
 from .internal_adapters_primary_http_handler_snapshot_response import (
     InternalAdaptersPrimaryHttpHandlerSnapshotResponse,
@@ -691,6 +695,12 @@ from .pulsight_internal_core_domain_perps_trade_filled_as import (
 from .pulsight_internal_core_domain_perps_trade_page import (
     PulsightInternalCoreDomainPerpsTradePage,
 )
+from .pulsight_internal_core_domain_perps_traded_market import (
+    PulsightInternalCoreDomainPerpsTradedMarket,
+)
+from .pulsight_internal_core_domain_perps_traded_markets import (
+    PulsightInternalCoreDomainPerpsTradedMarkets,
+)
 from .pulsight_internal_core_domain_perps_trader_markets import (
     PulsightInternalCoreDomainPerpsTraderMarkets,
 )
@@ -753,6 +763,12 @@ from .pulsight_internal_core_domain_strategy_node_kind import (
 )
 from .pulsight_internal_core_domain_strategy_perp_side import (
     PulsightInternalCoreDomainStrategyPerpSide,
+)
+from .pulsight_internal_core_domain_strategy_perp_venue import (
+    PulsightInternalCoreDomainStrategyPerpVenue,
+)
+from .pulsight_internal_core_domain_strategy_perp_venue_market import (
+    PulsightInternalCoreDomainStrategyPerpVenueMarket,
 )
 from .pulsight_internal_core_domain_strategy_record import (
     PulsightInternalCoreDomainStrategyRecord,
@@ -1088,6 +1104,7 @@ __all__ = (
     "GetPerpsOverviewPeriod",
     "GetPerpsPositioningPeriod",
     "GetPerpsPositioningVenue",
+    "GetPerpsTradedMarketsPeriod",
     "GetPerpsTradersByWalletClosedSide",
     "GetPerpsTradersByWalletClosedVenue",
     "GetPerpsTradersByWalletFillsSide",
@@ -1132,6 +1149,7 @@ __all__ = (
     "InternalAdaptersPrimaryHttpHandlerPickTokensResponse",
     "InternalAdaptersPrimaryHttpHandlerServiceLoyaltyRow",
     "InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponse",
+    "InternalAdaptersPrimaryHttpHandlerSimulationAssumptionsResponsePerpSimulationAssumptionsByVenue",
     "InternalAdaptersPrimaryHttpHandlerSnapshotResponse",
     "InternalAdaptersPrimaryHttpHandlerSnapshotRow",
     "InternalAdaptersPrimaryHttpHandlerSolPriceResponse",
@@ -1305,6 +1323,8 @@ __all__ = (
     "PulsightInternalCoreDomainPerpsTrade",
     "PulsightInternalCoreDomainPerpsTradeFilledAs",
     "PulsightInternalCoreDomainPerpsTradePage",
+    "PulsightInternalCoreDomainPerpsTradedMarket",
+    "PulsightInternalCoreDomainPerpsTradedMarkets",
     "PulsightInternalCoreDomainPerpsTraderMarkets",
     "PulsightInternalCoreDomainPerpsTraderPage",
     "PulsightInternalCoreDomainPerpsTraderPositions",
@@ -1326,6 +1346,8 @@ __all__ = (
     "PulsightInternalCoreDomainStrategyNode",
     "PulsightInternalCoreDomainStrategyNodeKind",
     "PulsightInternalCoreDomainStrategyPerpSide",
+    "PulsightInternalCoreDomainStrategyPerpVenue",
+    "PulsightInternalCoreDomainStrategyPerpVenueMarket",
     "PulsightInternalCoreDomainStrategyRecord",
     "PulsightInternalCoreDomainStrategyRecordLayout",
     "PulsightInternalCoreDomainStrategySameOperatorPair",

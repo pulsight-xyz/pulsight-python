@@ -24,6 +24,8 @@ def _get_kwargs(
     direction: str | Unset = "desc",
     window: GetTradersWindow | Unset = GetTradersWindow.VALUE_1,
     f: list[str] | Unset = UNSET,
+    search: str | Unset = UNSET,
+    wallet: list[str] | Unset = UNSET,
     favorites_only: bool | Unset = UNSET,
     tracked_only: bool | Unset = UNSET,
     extra_windows: str | Unset = UNSET,
@@ -56,6 +58,14 @@ def _get_kwargs(
         json_f = f
 
     params["f"] = json_f
+
+    params["search"] = search
+
+    json_wallet: list[str] | Unset = UNSET
+    if not isinstance(wallet, Unset):
+        json_wallet = wallet
+
+    params["wallet"] = json_wallet
 
     params["favorites_only"] = favorites_only
 
@@ -163,6 +173,8 @@ def sync_detailed(
     direction: str | Unset = "desc",
     window: GetTradersWindow | Unset = GetTradersWindow.VALUE_1,
     f: list[str] | Unset = UNSET,
+    search: str | Unset = UNSET,
+    wallet: list[str] | Unset = UNSET,
     favorites_only: bool | Unset = UNSET,
     tracked_only: bool | Unset = UNSET,
     extra_windows: str | Unset = UNSET,
@@ -184,6 +196,8 @@ def sync_detailed(
         direction (str | Unset):  Default: 'desc'.
         window (GetTradersWindow | Unset):  Default: GetTradersWindow.VALUE_1.
         f (list[str] | Unset):
+        search (str | Unset):
+        wallet (list[str] | Unset):
         favorites_only (bool | Unset):
         tracked_only (bool | Unset):
         extra_windows (str | Unset):
@@ -205,6 +219,8 @@ def sync_detailed(
         direction=direction,
         window=window,
         f=f,
+        search=search,
+        wallet=wallet,
         favorites_only=favorites_only,
         tracked_only=tracked_only,
         extra_windows=extra_windows,
@@ -228,6 +244,8 @@ def sync(
     direction: str | Unset = "desc",
     window: GetTradersWindow | Unset = GetTradersWindow.VALUE_1,
     f: list[str] | Unset = UNSET,
+    search: str | Unset = UNSET,
+    wallet: list[str] | Unset = UNSET,
     favorites_only: bool | Unset = UNSET,
     tracked_only: bool | Unset = UNSET,
     extra_windows: str | Unset = UNSET,
@@ -250,6 +268,8 @@ def sync(
         direction (str | Unset):  Default: 'desc'.
         window (GetTradersWindow | Unset):  Default: GetTradersWindow.VALUE_1.
         f (list[str] | Unset):
+        search (str | Unset):
+        wallet (list[str] | Unset):
         favorites_only (bool | Unset):
         tracked_only (bool | Unset):
         extra_windows (str | Unset):
@@ -272,6 +292,8 @@ def sync(
         direction=direction,
         window=window,
         f=f,
+        search=search,
+        wallet=wallet,
         favorites_only=favorites_only,
         tracked_only=tracked_only,
         extra_windows=extra_windows,
@@ -289,6 +311,8 @@ async def asyncio_detailed(
     direction: str | Unset = "desc",
     window: GetTradersWindow | Unset = GetTradersWindow.VALUE_1,
     f: list[str] | Unset = UNSET,
+    search: str | Unset = UNSET,
+    wallet: list[str] | Unset = UNSET,
     favorites_only: bool | Unset = UNSET,
     tracked_only: bool | Unset = UNSET,
     extra_windows: str | Unset = UNSET,
@@ -310,6 +334,8 @@ async def asyncio_detailed(
         direction (str | Unset):  Default: 'desc'.
         window (GetTradersWindow | Unset):  Default: GetTradersWindow.VALUE_1.
         f (list[str] | Unset):
+        search (str | Unset):
+        wallet (list[str] | Unset):
         favorites_only (bool | Unset):
         tracked_only (bool | Unset):
         extra_windows (str | Unset):
@@ -331,6 +357,8 @@ async def asyncio_detailed(
         direction=direction,
         window=window,
         f=f,
+        search=search,
+        wallet=wallet,
         favorites_only=favorites_only,
         tracked_only=tracked_only,
         extra_windows=extra_windows,
@@ -352,6 +380,8 @@ async def asyncio(
     direction: str | Unset = "desc",
     window: GetTradersWindow | Unset = GetTradersWindow.VALUE_1,
     f: list[str] | Unset = UNSET,
+    search: str | Unset = UNSET,
+    wallet: list[str] | Unset = UNSET,
     favorites_only: bool | Unset = UNSET,
     tracked_only: bool | Unset = UNSET,
     extra_windows: str | Unset = UNSET,
@@ -374,6 +404,8 @@ async def asyncio(
         direction (str | Unset):  Default: 'desc'.
         window (GetTradersWindow | Unset):  Default: GetTradersWindow.VALUE_1.
         f (list[str] | Unset):
+        search (str | Unset):
+        wallet (list[str] | Unset):
         favorites_only (bool | Unset):
         tracked_only (bool | Unset):
         extra_windows (str | Unset):
@@ -397,6 +429,8 @@ async def asyncio(
             direction=direction,
             window=window,
             f=f,
+            search=search,
+            wallet=wallet,
             favorites_only=favorites_only,
             tracked_only=tracked_only,
             extra_windows=extra_windows,
